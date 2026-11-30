@@ -208,12 +208,60 @@ export function parseMixedNumbers(text: string): string {
       const n = /^(a|an)$/i.test(numerator) ? 1 : UNIT_MAP[numerator.toLowerCase()];
       const d = FRACTION_DENOMINATORS[denominator.toLowerCase()];
       if (!n || n >= d) return match;
+      // "between twelve and twelve and a half": only the last number is
+      // the whole part; earlier numbers are left for parseNumbers.
+      const wholeSegments = /^\d/.test(whole) ? [] : splitAdjacentNumbers(whole);
+      if (wholeSegments.length > 1) {
+        const last = wholeSegments[wholeSegments.length - 1];
+        const prefix = whole.slice(0, last.start);
+        whole = last.text;
+        const lastValue = tryParseCardinal(whole.replace(/[\u2010\u2011]/g, '-'));
+        if (lastValue === null) return match;
+        return prefix + formatCardinal(lastValue) + (FRACTION_GLYPHS[`${n}/${d}`] ?? ` ${n}/${d}`);
+      }
       const value = /^\d/.test(whole) ? Number(whole.replace(/,/g, '')) : tryParseCardinal(whole.replace(/[\u2010\u2011]/g, '-'));
       if (value === null || !Number.isSafeInteger(value)) return match;
       const fraction = FRACTION_GLYPHS[`${n}/${d}`] ?? ` ${n}/${d}`;
       return formatCardinal(value) + fraction;
     });
   }).join('');
+}
+
+const TENS_WORDS: Record<string, number> = {
+  twenty: 20, thirty: 30, forty: 40, fifty: 50,
+  sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+};
+const UNIT_ORDINALS: Record<string, number> = {
+  first: 1, second: 2, third: 3, fourth: 4, fifth: 5,
+  sixth: 6, seventh: 7, eighth: 8, ninth: 9,
+};
+const COMPOUND_ORDINAL_PATTERN = new RegExp(
+  `\\b(one\\s+)?(${Object.keys(TENS_WORDS).join('|')})-` +
+  `(${Object.keys(UNIT_ORDINALS).join('|')}|[1-9](?:st|nd|rd|th))\\b(?=(\\s+of\\b)?)`,
+  'gi',
+);
+
+function ordinalSuffix(n: number): string {
+  const lastTwo = n % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return 'th';
+  return ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+}
+
+/**
+ * Convert hyphenated compound ordinals ("sixty-first", or "forty-8th" after
+ * the term table turned "eighth" into "8th") into one ordinal ("61st", "48th").
+ * Without this the cardinal parser glued the parts as "60-first" / "40-8th".
+ * "one sixty-fourth of" is a fraction and becomes "1/64th of".
+ */
+export function parseCompoundOrdinals(text: string): string {
+  return text.replace(COMPOUND_ORDINAL_PATTERN,
+    (match, one: string | undefined, tens: string, unit: string, of: string | undefined) => {
+      const u = UNIT_ORDINALS[unit.toLowerCase()] ?? Number(unit[0]);
+      const n = TENS_WORDS[tens.toLowerCase()] + u;
+      const ordinal = `${n}${ordinalSuffix(n)}`;
+      if (one && of) return `1/${ordinal}`;
+      return (one ?? '') + ordinal;
+    });
 }
 
 /**
@@ -225,11 +273,102 @@ export function parseMixedNumbers(text: string): string {
  */
 export function parseNumbers(text: string): string {
   return text.replace(NUMBER_SEQUENCE_PATTERN, (match) => {
-    // Skip standalone "one" / "two" — too ambiguous in prose.
-    const lower = match.toLowerCase().trim();
-    if (STANDALONE_EXCLUSIONS.has(lower)) return match;
+    const segments = splitAdjacentNumbers(match);
+    if (segments.length === 1) return convertSingleNumber(match);
 
-    const value = tryParseCardinal(match);
-    return value !== null ? formatCardinal(value) : match;
+    const gaps = segments.slice(1).map((s, i) =>
+      match.slice(segments[i].start + segments[i].text.length, s.start));
+    if (gaps.every(g => /\band\b/i.test(g))) {
+      // Separate numbers joined by "and" ("between twenty and sixty",
+      // "six and six"): convert each one on its own, never add them up.
+      // If any part is a standalone "one"/"two", keep the whole phrase in
+      // words so we don't print a half-converted "two and 3".
+      if (segments.some(s => STANDALONE_EXCLUSIONS.has(s.text.toLowerCase().trim()))) {
+        return match;
+      }
+      let out = '';
+      segments.forEach((s, i) => {
+        out += convertSingleNumber(s.text);
+        if (i < gaps.length) out += gaps[i];
+      });
+      return out;
+    }
+
+    // Numbers placed directly side by side ("seven thirty-day months"):
+    // keep the leading count(s) as words and convert only the final one,
+    // so the text reads "seven 30-day" rather than "37-day" or "7 30-day".
+    const last = segments[segments.length - 1];
+    return match.slice(0, last.start) + convertSingleNumber(last.text);
   });
+}
+
+function convertSingleNumber(match: string): string {
+  // Skip standalone "one" / "two" — too ambiguous in prose.
+  const lower = match.toLowerCase().trim();
+  if (STANDALONE_EXCLUSIONS.has(lower)) return match;
+
+  const value = tryParseCardinal(match);
+  return value !== null ? formatCardinal(value) : match;
+}
+
+type NumberWordKind = 'unit' | 'teen' | 'tens' | 'hundred' | 'large';
+
+function numberWordKind(word: string): NumberWordKind | null {
+  const w = word.toLowerCase();
+  if (w === 'hundred') return 'hundred';
+  if (MAGNITUDE_MAP[w] !== undefined) return 'large';
+  const v = UNIT_MAP[w];
+  if (v === undefined) return null;
+  if (v < 10) return 'unit';
+  if (v < 20) return 'teen';
+  return 'tens';
+}
+
+/**
+ * The sequence regex greedily joins any adjacent number words, so
+ * "seven thirty-day" was read as one number (37). Real English cardinals
+ * only allow certain word orders: tens + unit ("thirty-seven"), unit + "and"
+ * + tens for biblical inversions ("seven and thirty"), and anything around
+ * hundred/thousand. Split the match wherever two number words cannot belong
+ * to the same number. Returns one segment when the sequence is coherent.
+ */
+function splitAdjacentNumbers(match: string): { start: number; text: string }[] {
+  const wordRe = /[a-z]+/gi;
+  const words: { word: string; start: number; end: number }[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = wordRe.exec(match)) !== null) {
+    words.push({ word: m[0], start: m.index, end: m.index + m[0].length });
+  }
+
+  const segments: { start: number; text: string }[] = [];
+  let segStart = 0;
+  let prevKind: NumberWordKind | null = null;
+  let prevEnd = 0;
+  let sawAnd = false;
+
+  for (const w of words) {
+    const lower = w.word.toLowerCase();
+    if (lower === 'and') { sawAnd = true; continue; }
+    if (lower === 'a' || lower === 'an') continue;
+    const kind = numberWordKind(lower);
+    if (kind === null) return [{ start: 0, text: match }];
+
+    if (prevKind !== null && !canFollow(prevKind, kind, sawAnd)) {
+      segments.push({ start: segStart, text: match.slice(segStart, prevEnd) });
+      segStart = w.start;
+    }
+    prevKind = kind;
+    prevEnd = w.end;
+    sawAnd = false;
+  }
+  segments.push({ start: segStart, text: match.slice(segStart) });
+  return segments;
+}
+
+function canFollow(prev: NumberWordKind, next: NumberWordKind, viaAnd: boolean): boolean {
+  if (next === 'hundred' || next === 'large') return true;
+  if (prev === 'hundred' || prev === 'large') return true;
+  if (prev === 'tens' && next === 'unit') return true;        // thirty-seven
+  if (prev === 'unit' && next === 'tens' && viaAnd) return true; // seven and thirty
+  return false;
 }

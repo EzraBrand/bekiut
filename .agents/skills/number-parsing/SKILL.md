@@ -75,6 +75,15 @@ Rules in `ordinals_fractional` (term-replacements.json) can match ordinal contex
 Example: `"a fifth": "1/5th"` converted Bible's "a fifth day" to "1/5th day".
 Fix: Remove overly broad fractional rules. Keep specific forms like "one-fifth" or "one fifth".
 
+### Adjacent separate numbers summed together
+The sequence regex joins ANY adjacent number words, so "seven thirty-day" was once read as 37 and "between twenty and sixty" as 80. `parseNumbers` now splits a match wherever two words cannot belong to one English number (allowed: tens+unit, unit+"and"+tens inversion, anything around hundred/thousand). Pairs joined by "and" are converted separately ("20 and 60"), or kept in words if one part is a standalone one/two; side-by-side numbers keep the leading count in words ("seven 30-day"). `parseMixedNumbers` applies the same split ("twelve and twelve and a half" → "12 and 12½").
+
+### Hyphenated compound ordinals
+Only some compound ordinals are in term-replacements.json. `parseCompoundOrdinals` (run after the term table, before cardinals) handles every tens-unit hyphenated ordinal, including "forty-8th" left by ordinals_basic, and "one sixty-fourth of" → "1/64th of".
+
+### Corpus check
+To audit a change across the whole Bavli English (Steinsaltz/Davidson), download the per-tractate `William Davidson Edition - English.json` files from the `sefaria-export` GCS bucket (list via `storage.googleapis.com/storage/v1/b/sefaria-export/o?prefix=json/Talmud/Bavli/`), run `replaceTerms` on every segment before and after the change (a temporary vitest file works), and diff the outputs.
+
 ### False matches in prose
 The algorithmic parser excludes standalone "one" and "two" via `STANDALONE_EXCLUSIONS` in `number-parser.ts`. Add more words there if needed.
 

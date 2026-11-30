@@ -140,7 +140,7 @@ const ORPHAN_QUOTE_END_PATTERN = /(?<![,.\?!;''\u2018\u2019""\u201C\u201D])\n[""
 
 import termReplacementsConfig from './data/term-replacements.json';
 import { loadTermReplacements, buildCombinedPattern, TermReplacementsConfigSchema } from './term-replacements-schema';
-import { parseNumbers, parseMixedNumbers } from './number-parser';
+import { parseNumbers, parseMixedNumbers, parseCompoundOrdinals } from './number-parser';
 
 // Validate config at module load
 const validatedConfig = TermReplacementsConfigSchema.parse(termReplacementsConfig);
@@ -436,6 +436,11 @@ export function replaceTerms(text: string): string {
   // Run this after phrase replacements so "the Lord," becomes "YHWH,"
   // rather than the incorrect "the YHWH,". Deliberately case-sensitive.
   processedText = processedText.replace(LORD_COMMA_PATTERN, 'YHWH,');
+
+  // STEP 2b: Hyphenated compound ordinals the term table doesn't list
+  // ("sixty-first", "forty-8th") must be joined before the cardinal parser
+  // turns only the tens word into digits ("60-first").
+  processedText = parseCompoundOrdinals(processedText);
 
   // STEP 3: Algorithmic cardinal-number parser
   // Converts any remaining English number-word sequences to digits.
