@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -16,6 +16,49 @@ const globRequire = createRequire(tailwindRequire.resolve("fast-glob"));
 const globMatchRequire = createRequire(globRequire.resolve("micromatch"));
 const bracesPath = micromatchRequire.resolve("braces");
 const braces = micromatchRequire("braces");
+
+test("Google API consumers no longer pull in the vulnerable filesystem traversal chain", async () => {
+  const apiRequire = createRequire(
+    new URL("../../artifacts/api-server/package.json", import.meta.url),
+  );
+  const googleRequire = createRequire(apiRequire.resolve("googleapis"));
+  const commonRequire = createRequire(googleRequire.resolve("googleapis-common"));
+  const authRequire = createRequire(googleRequire.resolve("google-auth-library"));
+  const metadataRequire = createRequire(authRequire.resolve("gcp-metadata"));
+  const tokenRequire = createRequire(authRequire.resolve("gtoken"));
+
+  for (const consumer of [commonRequire, authRequire, metadataRequire, tokenRequire]) {
+    // Gaxios does not export package.json; locate it through the real parent.
+    const manifestPath = consumer.resolve.paths("gaxios")
+      ?.map((directory) => join(directory, "gaxios", "package.json"))
+      .find(existsSync);
+    assert.ok(manifestPath, "Unable to resolve the consumer's Gaxios manifest");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    const [major, minor, patch] = manifest.version.split(".").map(Number);
+    assert.ok(
+      major === 7 && (minor > 3 || (minor === 3 && patch >= 1)),
+      `Expected compatible gaxios >=7.3.1, got ${manifest.version}`,
+    );
+    assert.equal(manifest.dependencies.rimraf, undefined);
+    assert.equal(manifest.dependencies.glob, undefined);
+    assert.equal(manifest.dependencies.minimatch, undefined);
+  }
+
+  // Exercise the real transport without contacting Google or using credentials.
+  const { Gaxios } = commonRequire("gaxios");
+  const transport = new Gaxios({
+    adapter: async (config: unknown) => ({
+      config,
+      data: { ok: true },
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    }),
+  });
+  const response = await transport.request({ url: "https://example.test/health" });
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.data, { ok: true });
+});
 
 test("application and code-generation consumers resolve patched dependency versions", () => {
   const apiRequire = createRequire(

@@ -63,3 +63,25 @@ affected release.
 The dependency security tests check actual Express, AI SDK and Orval consumers,
 plus early rejection of oversized constrained Zod arrays. No advisory is
 suppressed and the existing local braces patch remains in place.
+
+## November 2026 globbing follow-up
+
+GHSA-3g3m-2fjr-6pw4 (`glob@10.5.0`) and GHSA-g3hv-75wg-m249
+(`minimatch@9.0.9`) came from `gaxios@7.1.3` through `rimraf@5`.
+The current compatible `googleapis-common@8.0.3` still pins that Gaxios version.
+A major-7-only Gaxios override requires 7.3.1 or newer, which no longer depends
+on rimraf, removing both affected packages rather than forcing breaking glob
+or minimatch upgrades. This keeps the existing Google API major version;
+Google's newest API client requires a separate major upgrade. Remove the
+override when the Google dependency chain no longer pins the affected version.
+
+The dependency security tests resolve Gaxios through the real Google API,
+authentication, metadata and token consumers, verify the unwanted filesystem
+dependencies are absent, and exercise the transport with a local test adapter.
+
+The two reported `picomatch@2.3.2` / `picomatch@4.0.7` findings share
+[GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf).
+GitHub has **withdrawn this advisory because it is not a security issue**.
+Both versions are the latest releases on their respective major lines as of
+2026-11-30. They are retained without scanner suppression or version spoofing;
+the fresh dependency audit no longer reports the withdrawn advisory.
