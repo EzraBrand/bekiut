@@ -39,6 +39,7 @@ export default function Changelog() {
           <div className="text-muted-foreground mb-4">
             <h3 className="font-medium text-foreground mb-2">Faster discovery in Bing (November 30)</h3>
             <p>Added IndexNow support, so Bing and other participating search engines are notified directly about Bekiut pages instead of waiting to recrawl the sitemap.</p>
+            <p className="mt-2">Pages now load faster: the site's scripts and styles are sent compressed (about a third of their former size). Also cleaned up a duplicate page heading that search engines saw on every page.</p>
           </div>
           <div className="text-muted-foreground mb-4">
             <h3 className="font-medium text-foreground mb-2">Talmud English: number fixes (November 30)</h3>

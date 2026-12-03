@@ -1,4 +1,5 @@
 import { CANONICAL_BASE_URL as PROD_BASE_URL } from "@workspace/shared-data/brand";
+import compression from "compression";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
@@ -218,6 +219,10 @@ const telemetryTimer = setInterval(() => {
   if (report) process.stdout.write(`${JSON.stringify(report)}\n`);
 }, Number(process.env.TELEMETRY_REPORT_INTERVAL_MS) || 60 * 60 * 1000);
 telemetryTimer.unref();
+
+// Compress text responses (JS, CSS, HTML, XML sitemaps, JSON). The bundles
+// were previously sent uncompressed, slowing first page load.
+app.use(compression());
 
 // Dynamic responses and HTML revalidate by default so a deployment is visible
 // immediately. Static resources override this below according to their URL
