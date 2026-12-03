@@ -8,6 +8,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "generate:talmud-excerpts": "tsx ./src/generate-talmud-excerpts.ts",
     "validate:talmud-excerpts": "tsx ./src/validate-talmud-excerpts.ts",
+    "indexnow": "tsx ./src/indexnow-submit.ts",
     "test": "tsx --test ./src/*.test.ts"
   },
   "devDependencies": {

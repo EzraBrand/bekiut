@@ -37,6 +37,10 @@ export default function Changelog() {
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">November 2026</SectionHeading>
           <div className="text-muted-foreground mb-4">
+            <h3 className="font-medium text-foreground mb-2">Faster discovery in Bing (November 30)</h3>
+            <p>Added IndexNow support, so Bing and other participating search engines are notified directly about Bekiut pages instead of waiting to recrawl the sitemap.</p>
+          </div>
+          <div className="text-muted-foreground mb-4">
             <h3 className="font-medium text-foreground mb-2">Talmud English: number fixes (November 30)</h3>
             <p>Separate numbers next to each other are no longer added together: “seven thirty-day months” now reads “seven 30-day months” (not “37-day”), and ranges like “between twenty and sixty” read “20 and 60” (not “80”). Compound ordinals such as “sixty-first” and “forty-eighth” now read “61st” and “48th”, and “one sixty-fourth of” reads “1/64th of”. About 125 places across the Bavli were corrected.</p>
           </div>

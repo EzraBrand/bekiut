@@ -41,3 +41,4 @@
 - [Dependency major upgrades](dependency-major-upgrades.md) — rebuild shared TypeScript declarations before diagnosing downstream errors after a schema-library major upgrade.
 - [Mixed fraction order](mixed-fraction-order.md) — consume complete mixed quantities before shorter fraction mappings can corrupt compound numbers.
 - [Upstream deadlines](upstream-request-deadlines.md) — bound body downloads as well as headers; optional continuation content must not delay primary reading.
+- [Search visibility baseline](search-visibility-baseline.md) — rebrand traffic still on chavrutai.com; bekiut pages 'crawled, not indexed'; redirects/sitemap are fine.
