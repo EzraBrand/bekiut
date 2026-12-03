@@ -131,6 +131,10 @@ function injectMeta(template: string, seoData: SeoMeta): string {
       `<meta property="og:description" content="${escapeHtmlAttr(seoData.ogDescription)}"`,
     )
     .replace(
+      /<meta name="twitter:description" content=".*?"/,
+      `<meta name="twitter:description" content="${escapeHtmlAttr(seoData.ogDescription)}"`,
+    )
+    .replace(
       /<meta property="og:url" content=".*?"/,
       `<meta property="og:url" content="${escapeHtmlAttr(seoData.canonical)}"`,
     )
@@ -401,7 +405,11 @@ app.use(async (req, res, next) => {
     res.locals.cacheOutcome = enhancementLoad.outcome;
     const enhancement = await enhancementLoad.value.catch(() => null);
     if (enhancement?.shareDescription) {
-      template = injectMeta(template, { ...seoData, ogDescription: enhancement.shareDescription });
+      template = injectMeta(template, {
+        ...seoData,
+        description: enhancement.shareDescription,
+        ogDescription: enhancement.shareDescription,
+      });
     }
     if (enhancement?.structuredData) {
       template = injectStructuredData(template, enhancement.structuredData);

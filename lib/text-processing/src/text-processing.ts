@@ -673,3 +673,21 @@ export function normalizeApiText(text: string | string[]): string {
 
 // Export version info for debugging
 export const TEXT_PROCESSING_VERSION = 'v2';
+
+/**
+ * Page-specific search/share description from a passage's opening English
+ * (raw Sefaria HTML): the first sentence, or a word-boundary cut at ~200 chars.
+ * Shared by the server (crawler meta) and the client (rendered meta) so both
+ * emit the same description.
+ */
+export function getOpeningDescription(englishHtml: string | null | undefined): string | null {
+  if (!englishHtml) return null;
+  const text = replaceTerms(englishHtml).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  if (!text) return null;
+  const firstSentence = text.match(/^.*?[.!?][”"’']?(?=\s|$)/u)?.[0];
+  if (firstSentence && firstSentence.length <= 200) return firstSentence;
+  if (text.length <= 200) return text;
+  const prefix = text.slice(0, 199);
+  const lastSpace = prefix.lastIndexOf(" ");
+  return `${lastSpace > 0 ? prefix.slice(0, lastSpace) : prefix}…`;
+}

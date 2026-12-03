@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -21,6 +21,7 @@ import type { TalmudLocation } from "@/types/talmud";
 import { sefariaAPI } from "@/lib/sefaria";
 import { normalizeDisplayTractateName, isValidTractate, getTractateSlug } from "@workspace/shared-data/tractates";
 import { isValidPage } from "@workspace/shared-data/talmud-navigation";
+import { getOpeningDescription } from "@workspace/text-processing";
 import NotFound from "@/pages/not-found";
 import { trackPublishingEvent } from "@/lib/publishing-analytics";
 
@@ -79,9 +80,6 @@ export default function TractateView() {
     }
   }, [tractate, folio]);
 
-  // Set up SEO - use noindex for dynamic content pages
-  useSEO(generateSEOData.folioPage(talmudLocation.tractate, talmudLocation.folio, talmudLocation.side));
-
   // Fetch current text (skip if invalid)
   const { 
     data: text, 
@@ -93,6 +91,18 @@ export default function TractateView() {
     queryFn: () => sefariaAPI.getText(talmudLocation),
     enabled: !isInvalidTractate && !isInvalidPage,
   });
+
+  // SEO: once the text loads, describe the page by its opening sentence —
+  // the same snippet the server sends crawlers — instead of the generic
+  // template, so the rendered page doesn't overwrite it.
+  const openingDescription = useMemo(
+    () => getOpeningDescription(text?.englishSections?.[0] ?? null),
+    [text],
+  );
+  const folioSEO = generateSEOData.folioPage(talmudLocation.tractate, talmudLocation.folio, talmudLocation.side);
+  useSEO(openingDescription
+    ? { ...folioSEO, description: openingDescription, ogDescription: openingDescription }
+    : folioSEO);
 
   useEffect(() => {
     if (!text) return;

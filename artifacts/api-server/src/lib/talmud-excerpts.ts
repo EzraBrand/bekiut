@@ -6,7 +6,7 @@ import {
   SEDER_TRACTATES,
   getTractateSlug,
 } from "@workspace/shared-data/tractates";
-import { processHebrewTextCore, replaceTerms } from "@workspace/text-processing";
+import { getOpeningDescription, processHebrewTextCore, replaceTerms } from "@workspace/text-processing";
 
 export interface TalmudExcerptSection {
   ref: string;
@@ -57,16 +57,7 @@ function escapeHtml(value: string): string {
 
 /** Keep link previews short, without changing the page's identifying title. */
 export function getTalmudShareDescription(excerpt: LoadedTalmudExcerpt): string | null {
-  const opening = excerpt.page.sections[0]?.english;
-  if (!opening) return null;
-  const text = replaceTerms(opening).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  if (!text) return null;
-  const firstSentence = text.match(/^.*?[.!?][”"’']?(?=\s|$)/u)?.[0];
-  if (firstSentence && firstSentence.length <= 200) return firstSentence;
-  if (text.length <= 200) return text;
-  const prefix = text.slice(0, 199);
-  const lastSpace = prefix.lastIndexOf(" ");
-  return `${lastSpace > 0 ? prefix.slice(0, lastSpace) : prefix}…`;
+  return getOpeningDescription(excerpt.page.sections[0]?.english);
 }
 
 export function renderTalmudExcerptHtml(excerpt: LoadedTalmudExcerpt): string | null {

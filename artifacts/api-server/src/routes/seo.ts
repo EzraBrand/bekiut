@@ -1272,7 +1272,7 @@ async function servePageWithMeta(req: express.Request, res: express.Response, ne
 
       const { bodyContent: crawlerContent, shareDescription } = await generateCrawlerBodyContent(req.path, seoData, new URL(req.originalUrl, baseUrl).searchParams);
       if (shareDescription) {
-        template = injectCoreMeta(template, { ...seoData, ogDescription: shareDescription });
+        template = injectCoreMeta(template, { ...seoData, description: shareDescription, ogDescription: shareDescription });
       }
       template = template.replace(
         '<div id="root"></div>',
@@ -1311,6 +1311,10 @@ function injectCoreMeta(
     .replace(
       /<meta property="og:description" content=".*?"/,
       `<meta property="og:description" content="${escapeHtmlAttr(seoData.ogDescription)}"`
+    )
+    .replace(
+      /<meta name="twitter:description" content=".*?"/,
+      `<meta name="twitter:description" content="${escapeHtmlAttr(seoData.ogDescription)}"`
     )
     .replace(
       /<meta property="og:url" content=".*?"/,
