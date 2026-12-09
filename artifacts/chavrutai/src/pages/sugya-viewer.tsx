@@ -575,7 +575,7 @@ ${cleanHtml}
               {hebrewText && (
                 <div 
                   dir="rtl" 
-                  className="text-gray-900"
+                  className="text-foreground"
                   style={{ 
                     fontFamily: 'Assistant, sans-serif', 
                     fontSize: '12pt',
@@ -591,7 +591,7 @@ ${cleanHtml}
               
               {englishText && (
                 <div 
-                  className="text-gray-800"
+                  className="text-foreground"
                   style={{ 
                     fontFamily: 'Roboto, sans-serif', 
                     fontSize: '11pt',

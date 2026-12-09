@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod/v4";
 import { textSearchRequestSchema, type SearchResult, type TextSearchResponse } from "@workspace/db";
+import { trimHighlight } from "../lib/search-snippet";
 
 export function createSearchRouter(): Router {
   const router = Router();
@@ -67,8 +68,11 @@ export function createSearchRouter(): Router {
           pre_tags: ["<mark>"],
           post_tags: ["</mark>"],
           fields: {
+            // Highlight the whole passage and trim it around the first match
+            // ourselves: with fixed-size fragments, a phrase match could be
+            // split across two fragments and only the first was shown.
             exact: {
-              fragment_size: 200
+              number_of_fragments: 0
             }
           }
         },
@@ -119,7 +123,8 @@ export function createSearchRouter(): Router {
           type = "bible";
         }
         
-        const highlight = hit.highlight?.exact?.[0] || "";
+        const fullHighlight = hit.highlight?.exact?.[0] || "";
+        const highlight = fullHighlight ? trimHighlight(fullHighlight) : "";
         const text = source.exact || "";
         
         return {

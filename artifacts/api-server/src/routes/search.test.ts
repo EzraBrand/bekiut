@@ -62,3 +62,21 @@ it("rejects fractional pagination", async () => {
   expect((await realFetch(`${base}?query=test&page=1.5`)).status).toBe(400);
   expect(upstream).not.toHaveBeenCalled();
 });
+
+it("highlights whole passages and keeps a phrase match in the snippet", async () => {
+  const lead = "I have long held this opinion, ".repeat(10);
+  upstream.mockImplementation(async (_url, options) => {
+    const body = JSON.parse(options.body);
+    expect(body.highlight.fields.exact).toEqual({ number_of_fragments: 0 });
+    return Response.json({
+      hits: { hits: [{
+        _source: { ref: "Berakhot 12b:23", path: "Talmud/Bavli/Seder Zeraim/Berakhot", exact: "text" },
+        highlight: { exact: [`${lead}until <mark>Ben</mark> <mark>Zoma</mark> interpreted it.`] }
+      }] },
+      aggregations: { unique_refs: { value: 1 } }
+    });
+  });
+  const response = await realFetch(`${base}?query=ben%20Zoma&exact=true`);
+  const data = textSearchResponseSchema.parse(await response.json());
+  expect(data.results[0].highlight).toContain("<mark>Ben</mark> <mark>Zoma</mark> interpreted it.");
+});
