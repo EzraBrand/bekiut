@@ -1,3 +1,4 @@
+import { recordFailure } from "./lib/sefaria-guard";
 import { fetchSefaria as fetch } from "./lib/sefaria-fetch";
 import { type User, type InsertUser, type Text, type InsertText, type Bookmark, type InsertBookmark, type DictionaryEntry, type SearchRequest } from "@workspace/db";
 import { hasJastrowHomograph, jastrowLookupForm, selectJastrowHomograph } from "./lib/jastrow-homograph";
@@ -352,6 +353,7 @@ export class SefariaAPI {
       const url = `${this.baseURL}/v3/texts/${encodeURIComponent(`BDB, ${form}`)}`;
       const r = await fetch(url);
       if (!r.ok) {
+        if (r.status !== 404) throw new DictionaryUnavailableError();
         this.bdbSupplementalEntryCache.set(form, null);
         return null;
       }
@@ -392,8 +394,7 @@ export class SefariaAPI {
       this.bdbSupplementalEntryCache.set(form, entry);
       return entry;
     } catch {
-      this.bdbSupplementalEntryCache.set(form, null);
-      return null;
+      throw new DictionaryUnavailableError();
     }
   }
 
@@ -503,7 +504,7 @@ export class SefariaAPI {
             throw new DictionaryUnavailableError();
           }
           const data = await response.json();
-          if (!Array.isArray(data)) return [];
+          if (!Array.isArray(data)) throw new DictionaryUnavailableError();
           return data
             .filter((entry: any) =>
               entry.parent_lexicon === lexiconName &&
@@ -513,7 +514,7 @@ export class SefariaAPI {
             )
             .map(this.mapEntry);
         } catch (error) {
-          console.log(`[${lexiconName}] Error searching for suggestion:`, headword, error);
+          recordFailure("dictionary", "suggestion-failed");
           throw new DictionaryUnavailableError();
         }
       });
@@ -526,7 +527,7 @@ export class SefariaAPI {
       return uniqueEntries;
 
     } catch (error) {
-      console.error(`[${lexiconName}] Search API error:`, error);
+      if (!(error instanceof DictionaryUnavailableError)) recordFailure("dictionary", "lookup-failed");
       throw new DictionaryUnavailableError();
     }
   }

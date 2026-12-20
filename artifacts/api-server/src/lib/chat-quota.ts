@@ -23,7 +23,7 @@ export async function takeQuota(
 }
 
 let ready: Promise<QuotaClient> | undefined;
-async function quotaClient(): Promise<QuotaClient> {
+export async function quotaClient(): Promise<QuotaClient> {
   if (!ready) {
     ready = (async () => {
       const { pool } = await import("@workspace/db");

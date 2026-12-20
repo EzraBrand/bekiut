@@ -102,7 +102,7 @@ export default function Home() {
 
   const { data: dafYomi } = useQuery<DafYomiData>({ queryKey: ["/api/daf-yomi"] });
   const { data: parsha, isPending: parshaLoading, isError: parshaError } = useGetWeeklyParsha({
-    query: { staleTime: 5 * 60 * 1000, refetchInterval: 5 * 60 * 1000, retry: 1 },
+    query: { staleTime: 5 * 60 * 1000, refetchInterval: 5 * 60 * 1000, retry: false },
   });
   const parsedDaf = dafYomi ? parseDafYomiRef(dafYomi.ref) : null;
   const dafLink = parsedDaf ? `/talmud/${parsedDaf.tractate}/${parsedDaf.folio}` : "/talmud";

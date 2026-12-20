@@ -1,3 +1,4 @@
+import { DictionaryCache } from "../lib/dictionary-cache";
 import { Router } from "express";
 import { storage } from "../storage";
 import { searchRequestSchema } from "@workspace/db";
@@ -5,6 +6,7 @@ import { DictionaryUnavailableError } from "../lib/dictionary-recovery";
 
 export function createBdbRouter() {
   const router = Router();
+  const cache = new DictionaryCache<Awaited<ReturnType<typeof storage.searchEntries>>[number]>();
 
   router.get("/api/bdb/search", async (req, res) => {
     try {
@@ -12,10 +14,11 @@ export function createBdbRouter() {
       if (!result.success) {
         res.status(400).json({ message: "Invalid search query", errors: result.error.issues }); return;
       }
-      const entries = await storage.searchBdbEntries(result.data);
+      const entries = await cache.lookup(JSON.stringify(result.data), () => storage.searchBdbEntries(result.data));
       res.json(entries);
     } catch (error) {
       if (error instanceof DictionaryUnavailableError) {
+        res.set("Cache-Control", "no-store");
         res.status(503).json({ code: "DICTIONARY_UNAVAILABLE", message: error.message }); return;
       }
       console.error("BDB search error:", error);

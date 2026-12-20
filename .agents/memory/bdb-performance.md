@@ -9,11 +9,11 @@ Treat dictionary mapping objects as immutable; replace the object if runtime edi
 
 **How to apply:** Keep static imported mappings stable. A future live mapping editor must supply a new mapping object or explicitly invalidate the compiled cache.
 
-Do not add BDB result caching until search can distinguish successful complete responses from upstream failures and partial suggestion results.
+Cache only complete, nonempty BDB successes. Treat partial suggestion results as failures, not misses.
 
 **Why:** Caching an apparent empty success can prolong a transient Sefaria outage. Network caching was intentionally excluded from the main-thread performance fix for this reason.
 
-**How to apply:** First define failure propagation, then implement bounded TTL and in-flight deduplication without persisting failures as misses.
+**How to apply:** Preserve explicit failure propagation through every lookup stage so stale successes can cover temporary outages without hiding genuine misses.
 
 For Jastrow, cache only nonempty successful lookup results; do not turn empty responses into durable misses.
 

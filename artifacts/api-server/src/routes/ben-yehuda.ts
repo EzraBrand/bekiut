@@ -1,3 +1,4 @@
+import { DictionaryUnavailableError } from "../lib/dictionary-recovery";
 import { Router } from "express";
 import { searchBenYehuda } from "../lib/ben-yehuda";
 import { SearchBenYehudaQueryParams, SearchBenYehudaResponse } from "@workspace/api-zod";
@@ -15,7 +16,7 @@ export function createBenYehudaRouter() {
     try {
       res.json(SearchBenYehudaResponse.parse(await searchBenYehuda(query, rid)));
     } catch (error) {
-      req.log.warn({ err: error }, "Ben-Yehuda lookup unavailable");
+      if (!(error instanceof DictionaryUnavailableError)) req.log.error({ err: error }, "Unexpected Ben-Yehuda failure");
       res.set("Cache-Control", "no-store");
       res.status(503).json({ code: "DICTIONARY_UNAVAILABLE", message: "Sefaria could not supply this entry. Please retry shortly." });
     }

@@ -1,3 +1,4 @@
+import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import yerushalmiShapes from "@workspace/shared-data/data/yerushalmi-shapes.json";
 import { getYerushalmiTractateInfo, YERUSHALMI_TRACTATES } from "@workspace/shared-data/yerushalmi-data";
@@ -136,6 +137,10 @@ export function createYerushalmiRouter(): Router {
 
       const guggenheimVersion = "versionTitle=The%20Jerusalem%20Talmud%2C%20translation%20and%20commentary%20by%20Heinrich%20W.%20Guggenheimer&versionTitleInHebrew=%D9%AA";
       const halResponse = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halakhahNum}?lang=bi&commentary=0&${guggenheimVersion}`);
+      if (halResponse.status === 429 || halResponse.status >= 500) {
+        res.status(503).json({ error: "Yerushalmi temporarily unavailable" });
+        return;
+      }
       const halData: any = halResponse.ok ? await halResponse.json() : null;
 
       const heSegs: string[] = halData && Array.isArray(halData.he) ? halData.he : (halData && halData.he ? [halData.he] : []);
@@ -209,12 +214,21 @@ export function createYerushalmiRouter(): Router {
 
       const guggenheimVersion = "versionTitle=The%20Jerusalem%20Talmud%2C%20translation%20and%20commentary%20by%20Heinrich%20W.%20Guggenheimer&versionTitleInHebrew=%D9%AA";
 
-      const halakhotResponses: any[] = await Promise.all(
+      const halakhotResponses = await Promise.all(
         halakhotSegmentCounts.map((_, halIdx) =>
           fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halIdx + 1}?lang=bi&commentary=0&${guggenheimVersion}`)
-            .then(r => r.ok ? r.json() : null)
+            .then(r => {
+              if (r.status === 429 || r.status >= 500) throw new Error("Upstream unavailable");
+              return r.ok ? r.json() as Promise<{ he?: string | string[]; text?: string | string[] }> : null;
+            })
         )
-      );
+      ).catch(() => null);
+      // The shared fetch layer already counts upstream failures. Never serve
+      // an incomplete chapter or log a second stack for each deferred request.
+      if (!halakhotResponses) {
+        res.status(503).json({ error: "Yerushalmi temporarily unavailable" });
+        return;
+      }
 
       const allHebrew: string[] = [];
       const allEnglish: string[] = [];

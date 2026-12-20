@@ -44,6 +44,10 @@ export class AsyncTtlLruCache<T> {
     }
   }
 
+  delete(key: string): void {
+    this.entries.delete(key);
+  }
+
   values(): T[] {
     const values: T[] = [];
     for (const key of [...this.entries.keys()]) {

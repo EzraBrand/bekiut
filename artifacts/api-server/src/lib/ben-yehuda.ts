@@ -2,9 +2,10 @@ import type { BenYehudaEntry } from "@workspace/shared-data/ben-yehuda";
 import { fetchSefaria } from "./sefaria-fetch";
 import { AsyncTtlLruCache } from "./async-ttl-lru-cache";
 import { DictionaryUnavailableError } from "./dictionary-recovery";
-import { logger } from "./logger";
+import { DictionaryCache } from "./dictionary-cache";
+import { recordFailure } from "./sefaria-guard";
 
-const cache = new AsyncTtlLruCache<BenYehudaEntry[]>(96, 120_000);
+const cache = new DictionaryCache<BenYehudaEntry>();
 const linkedCache = new AsyncTtlLruCache<string[] | null>(96, 120_000);
 const normalize = (value: string) => value.normalize("NFC").trim();
 const unpointed = (value: string) => normalize(value).replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, "");
@@ -61,7 +62,7 @@ export async function linkedBenYehudaDefinition(entry: BenYehudaEntry): Promise<
     } catch (error) {
       // Citation enrichment is optional: keep the complete source available on outage.
       // Cache this outcome briefly too, avoiding repeated slow upstream calls.
-      logger.warn({ err: error, rid: entry.rid }, "Ben-Yehuda citation enrichment unavailable; serving source markup");
+      recordFailure('dictionary', 'citation-fallback');
       return null;
     }
   }).value;
@@ -70,7 +71,7 @@ export async function linkedBenYehudaDefinition(entry: BenYehudaEntry): Promise<
 
 export async function searchBenYehuda(query: string, rid?: string): Promise<BenYehudaEntry[]> {
   const q = normalize(query);
-  const entries = await cache.load(q, async () => {
+  const entries = await cache.lookup(q, async () => {
     async function lookup(word: string) {
       const response = await fetchSefaria(`https://www.sefaria.org/api/words/${encodeURIComponent(word)}`);
       if (response.status === 404) return [];
@@ -90,7 +91,7 @@ export async function searchBenYehuda(query: string, rid?: string): Promise<BenY
       if (error instanceof DictionaryUnavailableError) throw error;
       throw new DictionaryUnavailableError();
     }
-  }).value;
+  });
   const selected = selectBenYehudaEntries(entries, q, rid);
   return Promise.all(selected.map(linkedBenYehudaDefinition));
 }

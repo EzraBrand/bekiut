@@ -28,7 +28,11 @@ it('bounds retries and pauses prefetch on a rate limit', async () => {
   const limited = new TextLoadError(429, 5000);
   expect(textRetryDelay(0, limited)).toBe(5000);
   expect(textRetryDelay(1, limited)).toBeGreaterThan(5000);
-  expect(retryText(1, limited)).toBe(true);
+  expect(retryText(0, limited)).toBe(false);
+  expect(retryText(0, new TextLoadError(429, 0))).toBe(false);
+  expect(retryText(0, new TextLoadError(503, 0))).toBe(false);
+  expect(retryText(0, new TextLoadError(502, 0))).toBe(true);
+  expect(retryText(1, new TextLoadError(502, 0))).toBe(false);
   expect(retryText(2, limited)).toBe(false);
   expect(retryText(0, new TextLoadError(404, 0))).toBe(false);
   expect(retryText(0, new TextLoadError(429, 60000))).toBe(false);

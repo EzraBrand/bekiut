@@ -1,6 +1,12 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { SefariaAPI } from "../storage";
-import { cleanDictionaryQuery, DictionaryUnavailableError } from "./dictionary-recovery";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+let SefariaAPI: typeof import("../storage").SefariaAPI;
+let DictionaryUnavailableError: typeof import("./dictionary-recovery").DictionaryUnavailableError;
+beforeEach(async () => {
+  vi.resetModules();
+  ({ SefariaAPI } = await import("../storage"));
+  ({ DictionaryUnavailableError } = await import("./dictionary-recovery"));
+});
+import { cleanDictionaryQuery } from "./dictionary-recovery";
 afterEach(() => vi.unstubAllGlobals());
 const response = (data: unknown, status = 200) => Response.json(data, { status });
 const entry = (headword: string, lexicon: string) => ({

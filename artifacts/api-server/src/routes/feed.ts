@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { getWeeklyParsha } from "../lib/weekly-parsha";
+import { recordFailure } from "../lib/sefaria-guard";
+import { getDafYomi, getWeeklyParsha } from "../lib/weekly-parsha";
 
 export function createFeedRouter(): Router {
   const router = Router();
@@ -76,27 +77,10 @@ export function createFeedRouter(): Router {
 
   router.get("/api/daf-yomi", async (req, res) => {
     try {
-      const response = await fetch("https://www.sefaria.org/api/calendars");
-      const data: any = await response.json();
-      
-      const dafYomi = data.calendar_items?.find(
-        (item: any) => item.title?.en === "Daf Yomi"
-      );
-      
-      if (dafYomi) {
-        res.json({
-          titleEn: dafYomi.displayValue?.en || "",
-          titleHe: dafYomi.displayValue?.he || "",
-          ref: dafYomi.ref || "",
-          url: dafYomi.url || "",
-          date: data.date || new Date().toISOString().split("T")[0]
-        });
-      } else {
-        res.status(404).json({ error: "Daf Yomi not found in calendar" });
-      }
-    } catch (error) {
-      console.error("Daf Yomi fetch error:", error);
-      res.status(500).json({ error: "Failed to fetch Daf Yomi" });
+      res.json(await getDafYomi());
+    } catch {
+      recordFailure('calendar', 'daf-unavailable');
+      res.status(503).json({ error: "Daf Yomi temporarily unavailable" });
     }
   });
 
@@ -104,7 +88,7 @@ export function createFeedRouter(): Router {
     try {
       res.json(await getWeeklyParsha());
     } catch (error) {
-      console.error("Weekly parsha fetch error:", error);
+      recordFailure('calendar', 'parsha-unavailable');
       res.status(502).json({ error: "Weekly Torah portion temporarily unavailable" });
     }
   });

@@ -169,3 +169,12 @@ describe("TalmudExcerptLoader", () => {
     expect(html).toContain('href="https://www.sefaria.org/Berakhot.2a?lang=en"');
   });
 });
+it('skips only reviewed omissions without trying to open missing files', async () => {
+  const read = vi.fn();
+  const log = { error: vi.fn() };
+  const loader = new TalmudExcerptLoader('/unused',log,read,new Set(['Nazir 33b','Chullin 30b']));
+  expect(await loader.get('Nazir','33b')).toBeNull();
+  expect(await loader.get('Chullin','30b')).toBeNull();
+  expect(read).not.toHaveBeenCalled();
+  expect(log.error).not.toHaveBeenCalled();
+});

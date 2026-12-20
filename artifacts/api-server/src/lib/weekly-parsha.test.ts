@@ -24,3 +24,25 @@ describe("weekly parsha", () => {
     expect(() => parseWeeklyParsha({ calendar_items: [{ ...item, ref: "bad" }] })).toThrow();
   });
 });
+
+it('shares one daily fetch between widgets, rolls over at Jerusalem midnight and discards failures', async () => {
+  const {vi} = await import('vitest');
+  const {getWeeklyParsha,getDafYomi} = await import('./weekly-parsha');
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2026-12-20T21:59:00Z'));
+  const request = vi.fn().mockImplementation(async () => Response.json({calendar_items:[
+    {title:{en:'Daf Yomi'},displayValue:{en:'Berakhot 2a'},ref:'Berakhot 2a'},
+    {title:{en:'Parashat Hashavua'},displayValue:{en:'Test',he:'א'},ref:'Genesis 1:1',heRef:'א'},
+  ]}));
+  request.mockResolvedValueOnce(Response.json({}));
+  vi.stubGlobal('fetch',request);
+  try {
+    await expect(getDafYomi()).rejects.toThrow();
+    await Promise.all([getWeeklyParsha(), getDafYomi()]);
+    expect((await getDafYomi()).date).toBe('2026-12-20');
+    expect(request).toHaveBeenCalledTimes(2);
+    vi.advanceTimersByTime(120000);
+    expect((await getDafYomi()).date).toBe('2026-12-21');
+    expect(request).toHaveBeenCalledTimes(3);
+  } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+});

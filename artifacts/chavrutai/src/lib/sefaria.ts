@@ -20,9 +20,9 @@ export class TextLoadError extends Error {
 // Only foreground queries retry. Long server-requested delays go straight to
 // the manual retry UI rather than keeping a reader on a loading screen.
 export function retryText(attempt: number, error: Error) {
-  if (attempt >= 2) return false;
+  if (attempt >= 1) return false;
   if (error instanceof TextLoadError) {
-    return error.wait <= 10_000 && [408, 429, 500, 502, 503, 504].includes(error.status);
+    return error.wait === 0 && [408, 500, 502, 504].includes(error.status);
   }
   return error instanceof TypeError; // fetch network error
 }
@@ -47,7 +47,7 @@ class SefariaAPIClient implements SefariaAPI {
     const response = await fetch(`/api/text?${params}`, { credentials: "include" });
     if (!response.ok) {
       const wait = retryAfterMs(response.headers.get("Retry-After"));
-      if (response.status === 429) {
+      if (response.status === 429 || response.status >= 500) {
         pausePrefetchUntil = Math.max(pausePrefetchUntil, Date.now() + Math.max(wait, 30_000));
       }
       throw new TextLoadError(response.status, wait);

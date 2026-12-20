@@ -69,6 +69,9 @@ export function createTalmudRouter(): Router {
             const hebrewSections = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
             const englishSections = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];
             
+            if (![...hebrewSections, ...englishSections].some(s => typeof s === 'string' && s.trim())) {
+              throw new SefariaTextResponseError(502, 'Empty text', null);
+            }
             const processedHebrewSections = hebrewSections.map((section: string) => processHebrewText(section || ''));
             const processedEnglishSections = englishSections.map((section: string) => processEnglishText(section || ''));
             
@@ -120,7 +123,9 @@ export function createTalmudRouter(): Router {
         try {
           text = await load.value;
         } catch (sefariaError) {
-          console.error('Error fetching from Sefaria:', sefariaError);
+          if (!(sefariaError instanceof SefariaTimeoutError || sefariaError instanceof SefariaTextResponseError || sefariaError instanceof TypeError)) {
+            req.log.error({ err: sefariaError }, "Unexpected text load failure");
+          }
           if (sefariaError instanceof SefariaTimeoutError) {
             res.status(504).json({ error: sefariaError.message, message: sefariaError.message });
           } else if (sefariaError instanceof SefariaTextResponseError) {
@@ -279,7 +284,11 @@ export function createTalmudRouter(): Router {
           console.log(`Fetching from Sefaria: ${sefariaRef}`);
           const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
           
-          if (response.ok) {
+          if (!response.ok) {
+            res.status(response.status).json({ error: "Could not load the complete passage" });
+            return;
+          }
+          {
             const sefariaData: any = await response.json();
             const pageHebrew = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
             const pageEnglish = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];

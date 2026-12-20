@@ -99,7 +99,7 @@ export function createBibleRouter(): Router {
         return;
       }
       if (error instanceof SefariaResponseError) {
-        console.error(error.message);
+        // The shared Sefaria guard reports upstream status once per window.
         res.status(error.status).json({ error: `Failed to fetch ${error.language} Bible text from Sefaria` });
         return;
       }

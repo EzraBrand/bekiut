@@ -1,3 +1,4 @@
+import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import { getMishnahTractateInfo, MISHNAH_ONLY_TRACTATES } from "@workspace/shared-data/tractates";
 import { processHebrewTextCore as processHebrewText, processEnglishText } from "@workspace/text-processing";

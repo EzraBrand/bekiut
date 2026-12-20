@@ -1,3 +1,4 @@
+import manifest from "../data/talmud-excerpts/manifest.json";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -201,6 +202,7 @@ export class TalmudExcerptLoader {
     private readonly dataDir = defaultDataDir(),
     private readonly log: Log = console,
     private readonly readTextFile: ReadTextFile = readFile,
+    private readonly omissions: ReadonlySet<string> = new Set(),
   ) {}
 
   async get(tractateSlug: string, folio: string): Promise<LoadedTalmudExcerpt | null> {
@@ -225,6 +227,7 @@ export class TalmudExcerptLoader {
       return null;
     }
 
+    if (this.omissions.has(`${tractate} ${folio}`)) return null;
     let filePromise = this.cache.get(tractateSlug);
     if (!filePromise) {
       const filePath = path.join(this.dataDir, `${tractateSlug}.json`);
@@ -254,4 +257,6 @@ export class TalmudExcerptLoader {
   }
 }
 
-export const talmudExcerptLoader = new TalmudExcerptLoader();
+// Only skip omissions explicitly reviewed for this generated snapshot.
+export const talmudExcerptLoader = new TalmudExcerptLoader(undefined, console, readFile,
+  new Set(manifest.exceptions.filter(e => e.kind === "unpopulated").map(e => e.ref)));

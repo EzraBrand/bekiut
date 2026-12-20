@@ -1,3 +1,4 @@
+import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import { z } from "zod/v4";
 import { textSearchRequestSchema, type SearchResult, type TextSearchResponse } from "@workspace/db";
@@ -92,11 +93,10 @@ export function createSearchRouter(): Router {
           "Content-Type": "application/json"
         },
         body: JSON.stringify(esQuery),
-        signal: AbortSignal.timeout(30000)
-      });
+      }, 30_000);
 
       if (!response.ok) {
-        console.error(`Sefaria search error: ${response.status} ${response.statusText}`);
+        if (response.headers.has("Retry-After")) res.set("Retry-After", response.headers.get("Retry-After")!);
         res.status(response.status).json({ error: "Search request failed" });
         return;
       }
