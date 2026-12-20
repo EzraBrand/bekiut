@@ -14,6 +14,7 @@ class SefariaTextResponseError extends Error {
   constructor(
     readonly status: number,
     readonly statusText: string,
+    readonly retryAfter: string | null,
   ) {
     super(`Sefaria returned ${status} ${statusText}`);
   }
@@ -113,7 +114,7 @@ export function createTalmudRouter(): Router {
             
             return storage.createText(newText);
           }
-          throw new SefariaTextResponseError(response.status, response.statusText);
+          throw new SefariaTextResponseError(response.status, response.statusText, response.headers.get("retry-after"));
         });
         res.locals.cacheOutcome = load.outcome;
         try {
@@ -123,6 +124,7 @@ export function createTalmudRouter(): Router {
           if (sefariaError instanceof SefariaTimeoutError) {
             res.status(504).json({ error: sefariaError.message, message: sefariaError.message });
           } else if (sefariaError instanceof SefariaTextResponseError) {
+            if (sefariaError.retryAfter) res.set("Retry-After", sefariaError.retryAfter);
             res.status(sefariaError.status).json({ error: "Failed to fetch text from Sefaria" });
           } else {
             res.status(502).json({ error: "Failed to fetch text from Sefaria" });

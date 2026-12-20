@@ -94,6 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   app.get('/', servePageWithMeta);
   app.get('/about', servePageWithMeta);
+  app.get('/external-links', servePageWithMeta);
   app.get('/talmud', servePageWithMeta);
   app.get('/suggested-pages', servePageWithMeta);
   app.get('/privacy', servePageWithMeta);

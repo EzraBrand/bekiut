@@ -107,6 +107,20 @@ const STATIC_MAP: Record<string, SEOEntry> = {
       "Read any continuous Talmud passage by selecting a custom range of folios on Bekiut.",
     robots: "index, follow",
   },
+  "/external-links": {
+    title: "External Links - Talmud Cross-References | Bekiut",
+    description: "Find external links to Talmud pages on Sefaria, Al HaTorah, Wikisource, and Daf Yomi resources. Cross-reference any tractate, page, and section.",
+    ogTitle: "External Links - Talmud Cross-References",
+    ogDescription: "Cross-reference a Talmud passage on Sefaria, Al HaTorah, Wikisource and Daf Yomi sites.",
+    robots: "index, follow",
+  },
+  "/outline/sanhedrin/10": {
+    title: "Sanhedrin Chapter 10 - Talmud Outline | Bekiut",
+    description: "Explore Sanhedrin chapter 10 with a topic-by-topic outline of its discussions, themes and rabbinic debates in the Babylonian Talmud.",
+    ogTitle: "Sanhedrin Chapter 10 - Talmud Outline",
+    ogDescription: "Browse the discussions and debates in Sanhedrin chapter 10 by topic.",
+    robots: "index, follow",
+  },
   "/suggested-pages": {
     title:
       "Famous Talmud Pages - Essential Teachings & Stories | Bekiut",

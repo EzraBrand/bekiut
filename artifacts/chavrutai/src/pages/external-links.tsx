@@ -1,3 +1,4 @@
+import { getStaticSEO } from "@workspace/shared-data/seo-data";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
@@ -94,12 +95,7 @@ function LinkRow({
 }
 
 function ExternalLinksPage() {
-  useSEO({
-    title: "External Links - Talmud Cross-References | Bekiut",
-    description: "Find external links to Talmud pages on Sefaria, Al HaTorah, Wikisource, and Daf Yomi resources. Cross-reference any tractate, page, and section.",
-    canonical: `${window.location.origin}/external-links`,
-    robots: "index, follow",
-  });
+  useSEO(getStaticSEO("/external-links", window.location.origin)!);
 
   const [location] = useLocation();
   const [tractate, setTractate] = useState<string>("Shabbat");

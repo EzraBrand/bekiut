@@ -1,6 +1,9 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { offerChunkRefresh } from "./lib/chunk-recovery";
 import "./index.css";
+
+window.addEventListener("vite:preloadError", offerChunkRefresh);
 
 createRoot(document.getElementById("root")!).render(<App />);
 

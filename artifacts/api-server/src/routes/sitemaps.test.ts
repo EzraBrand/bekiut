@@ -105,3 +105,30 @@ describe("production-style sitemap routing", () => {
     expect(dictionariesXml).toContain("/ben-yehuda/abbreviations</loc>");
   });
 });
+it('lists each URL once and keeps featured folios and corrected canonicals discoverable', async () => {
+  const { renderSeoEnhancement } = await import('./seo');
+  const { SUGGESTED_PAGES } = await import('@workspace/shared-data/suggested-pages');
+  const paths = new Set<string>();
+  for (const child of SITEMAP_CHILD_PATHS) {
+    const xml = await (await fetch(baseUrl + child)).text();
+    for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const { pathname, search } = new URL(loc);
+      const path = pathname + search;
+      if (paths.has(path)) throw new Error(`Duplicate sitemap entry: ${path}`);
+      paths.add(path);
+    }
+  }
+  for (const path of ['/external-links', '/outline/sanhedrin/10']) {
+    expect(paths.has(path)).toBe(true);
+    expect(getPageSEO(path, new URLSearchParams(), baseUrl).canonical).toBe(baseUrl + path);
+  }
+  const home = (await renderSeoEnhancement('/')).bodyContent;
+  for (const path of ['/mishnah', '/mishnah-map', '/yerushalmi', '/rambam', '/jastrow', '/bdb', '/ben-yehuda']) {
+    expect(paths.has(path)).toBe(true);
+    expect(home).toContain(`href="${path}"`);
+  }
+  const featured = (await renderSeoEnhancement('/suggested-pages')).bodyContent;
+  const links = [...featured.matchAll(/href="(\/talmud\/[^"/]+\/\d+[ab])"/g)];
+  expect(links).toHaveLength(SUGGESTED_PAGES.length);
+  for (const [, path] of links) expect(paths.has(path), path).toBe(true);
+});

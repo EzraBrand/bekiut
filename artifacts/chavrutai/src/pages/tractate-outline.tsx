@@ -1,3 +1,4 @@
+import { getStaticSEO } from "@workspace/shared-data/seo-data";
 import { useParams } from 'wouter';
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { Link } from "wouter";
@@ -73,11 +74,8 @@ export default function TractateOutlinePage() {
 
   // SEO optimization
   useSEO({
-    title: `Outline of ${outline.tractate} ${outline.chapter}${outline.chapterName ? ` (${outline.chapterName})` : ''}`,
-    description: `Detailed topic-based outline and analysis of ${outline.tractate} chapter ${outline.chapter}. Navigate through key discussions, themes, and rabbinic debates with structured organization.`,
+    ...getStaticSEO("/outline/sanhedrin/10", window.location.origin)!,
     keywords: `Talmud outline, Talmud table of contents, ${outline.tractate}, Jewish learning, Talmudic analysis`,
-    canonical: `${window.location.origin}/outline/${outline.tractate.toLowerCase()}/${outline.chapter}`,
-    robots: 'index, follow',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "Article",

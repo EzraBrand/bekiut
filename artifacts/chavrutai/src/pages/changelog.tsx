@@ -33,6 +33,11 @@ export default function Changelog() {
 
       {/* Changelog Content */}
       <div>
+        <div className="py-8 border-t border-border">
+          <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Faster text downloads and reader recovery (December 20)</h3>
+          <p className="text-muted-foreground">Text downloads now use compression. The Bavli reader retries temporary failures and offers a Retry button if the text is still unavailable. Improved search links for featured folios, external references and the Sanhedrin outline.</p>
+        </div>
 
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">November 2026</SectionHeading>

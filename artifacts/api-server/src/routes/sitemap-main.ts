@@ -43,21 +43,6 @@ export function generateMainSitemap(req: Request, res: Response) {
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>${baseUrl}/jastrow</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>${baseUrl}/ben-yehuda</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/bdb</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>${baseUrl}/term-index</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
@@ -69,26 +54,6 @@ export function generateMainSitemap(req: Request, res: Response) {
   </url>
   <url>
     <loc>${baseUrl}/outline/sanhedrin/10</loc>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>${baseUrl}/mishnah</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>${baseUrl}/yerushalmi</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>${baseUrl}/rambam</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>${baseUrl}/mishnah-map</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>

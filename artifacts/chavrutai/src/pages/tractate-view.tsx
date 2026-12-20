@@ -18,7 +18,7 @@ import { useSEO, generateSEOData } from "@/hooks/use-seo";
 import { usePrefetchAdjacentPages } from "@/hooks/use-prefetch";
 import { preloadChapterData } from "@/lib/chapter-data";
 import type { TalmudLocation } from "@/types/talmud";
-import { sefariaAPI } from "@/lib/sefaria";
+import { sefariaAPI, retryText, textRetryDelay, TextLoadError } from "@/lib/sefaria";
 import { normalizeDisplayTractateName, isValidTractate, getTractateSlug } from "@workspace/shared-data/tractates";
 import { isValidPage } from "@workspace/shared-data/talmud-navigation";
 import { getOpeningDescription } from "@workspace/text-processing";
@@ -51,8 +51,6 @@ export default function TractateView() {
   const passageRoot = useRef<HTMLDivElement>(null);
   const engagedTextRef = useRef("");
   
-  // Prefetch adjacent pages for faster navigation
-  usePrefetchAdjacentPages(talmudLocation);
 
   // Preload chapter data for current tractate (dynamic import)
   useEffect(() => {
@@ -90,7 +88,10 @@ export default function TractateView() {
     queryKey: ['/api/text', talmudLocation.work, talmudLocation.tractate, talmudLocation.chapter, talmudLocation.folio, talmudLocation.side],
     queryFn: () => sefariaAPI.getText(talmudLocation),
     enabled: !isInvalidTractate && !isInvalidPage,
+    retry: retryText,
+    retryDelay: textRetryDelay,
   });
+  usePrefetchAdjacentPages(talmudLocation, !!text && !error);
 
   // SEO: once the text loads, describe the page by its opening sentence —
   // the same snippet the server sends crawlers — instead of the generic
@@ -251,7 +252,7 @@ export default function TractateView() {
           <Alert className="mb-6 border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>
-              Failed to load text. Please try again.
+              {error instanceof TextLoadError ? error.message : "Failed to load text. Please try again."}
               <Button 
                 variant="outline" 
                 size="sm" 

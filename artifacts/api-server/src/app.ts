@@ -1,3 +1,4 @@
+import compression from "compression";
 import express, { type Express } from "express";
 import { apiCors, enforceApiOrigin } from "./lib/api-origin";
 import pinoHttp from "pino-http";
@@ -27,6 +28,14 @@ app.use(
     },
   }),
 );
+// Only compress ordinary data responses. Chat and event streams must flush immediately.
+app.use(compression({
+  filter(req, res) {
+    return req.method === "GET" && !req.path.startsWith("/api/chat") &&
+      /^application\/(json|xml)\b/i.test(String(res.getHeader("Content-Type"))) &&
+      compression.filter(req, res);
+  },
+}));
 app.use(requestTelemetry);
 app.use(enforceApiOrigin);
 app.use(apiCors);

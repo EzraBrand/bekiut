@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { sefariaAPI } from "@/lib/sefaria";
+import { prefetchPaused, sefariaAPI } from "@/lib/sefaria";
 import type { TalmudLocation } from "@/types/talmud";
 import { getNextPage, getPreviousPage, type TalmudPage } from "@workspace/shared-data/talmud-navigation";
 
@@ -30,12 +30,14 @@ function getPrevLocation(location: TalmudLocation): TalmudLocation | null {
   return { ...location, folio: prev.folio, side: prev.side };
 }
 
-export function usePrefetchAdjacentPages(location: TalmudLocation) {
+export function usePrefetchAdjacentPages(location: TalmudLocation, enabled = true) {
   const queryClient = useQueryClient();
 
   useEffect(() => {
+    if (!enabled || prefetchPaused()) return;
     const prefetchWithDelay = (loc: TalmudLocation, delay: number) => {
       const timeoutId = setTimeout(() => {
+        if (prefetchPaused()) return;
         const queryKey = ['/api/text', loc.work, loc.tractate, loc.chapter, loc.folio, loc.side];
         
         const existingData = queryClient.getQueryData(queryKey);
@@ -65,5 +67,5 @@ export function usePrefetchAdjacentPages(location: TalmudLocation) {
     return () => {
       timeouts.forEach(clearTimeout);
     };
-  }, [location.work, location.tractate, location.folio, location.side, queryClient]);
+  }, [enabled, location.work, location.tractate, location.folio, location.side, queryClient]);
 }

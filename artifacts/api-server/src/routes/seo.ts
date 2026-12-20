@@ -1,3 +1,4 @@
+import { SUGGESTED_PAGES } from "@workspace/shared-data/suggested-pages";
 import { CANONICAL_BASE_URL } from '@workspace/shared-data/brand';
 import express from "express";
 import fs from "fs";
@@ -674,18 +675,39 @@ async function generateCrawlerBodyContent(
   let complete = true;
   let shareDescription: string | null = null;
 
+  const featuredLinks = (pages: typeof SUGGESTED_PAGES) => pages.map(page => {
+    const slug = safeSlug(getTractateSlug(page.tractate));
+    const label = `${page.tractate} ${page.folio}: ${page.title}`;
+    return `<li><a href="/talmud/${slug}/${page.folio}">${escapeHtml(label)}</a></li>`;
+  }).join('');
+
   if (urlPath === '/') {
     heading = 'Bekiut — Study Talmud Online';
     body = `<p>${escapeHtml(seoData.description)}</p>`;
     nav = `<nav aria-label="Main navigation"><h2>Explore</h2><ul>` +
       `<li><a href="/talmud">Browse All Tractates</a></li>` +
       `<li><a href="/bible">Hebrew Bible (Tanach)</a></li>` +
+      `<li><a href="/mishnah">Mishnah</a></li>` +
+      `<li><a href="/yerushalmi">Jerusalem Talmud</a></li>` +
+      `<li><a href="/rambam">Mishneh Torah</a></li>` +
+      `<li><a href="/ben-yehuda">Ben-Yehuda Hebrew Dictionary</a></li>` +
+      `<li><a href="/places">Biblical and Talmudic Places Map</a></li>` +
+      `<li><a href="/mishnah-map">Mishnah Map</a></li>` +
+      `<li><a href="/biblical-index">Biblical Citations in the Talmud</a></li>` +
+      `<li><a href="/term-index">Term Index</a></li>` +
+      `<li><a href="/external-links">Talmud Cross-References</a></li>` +
+      `<li><a href="/outline/sanhedrin/10">Sanhedrin Chapter 10 Outline</a></li>` +
       `<li><a href="/suggested-pages">Famous Talmud Pages</a></li>` +
       `<li><a href="/jastrow">Jastrow Talmud Dictionary</a></li>` +
       `<li><a href="/bdb">BDB Hebrew Bible Dictionary</a></li>` +
       `<li><a href="/search">Search</a></li>` +
       `<li><a href="/about">About</a></li>` +
       `</ul></nav>`;
+    nav += `<nav aria-label="Featured folios"><h2>Featured folios</h2><ul>${featuredLinks(SUGGESTED_PAGES.slice(0, 4))}</ul></nav>`;
+  } else if (urlPath === '/suggested-pages') {
+    heading = 'Famous Talmud Pages';
+    body = `<p>${escapeHtml(seoData.description)}</p>`;
+    nav = `<nav aria-label="Famous Talmud Pages"><ul>${featuredLinks(SUGGESTED_PAGES)}</ul></nav>`;
   } else if (urlPath === '/places' || urlPath === '/places/') {
     heading = 'Biblical & Talmudic Places Map';
     breadcrumbs = `<nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Places</nav>`;

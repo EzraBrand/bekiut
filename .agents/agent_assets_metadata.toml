@@ -574,3 +574,17 @@ mtime_ms = 1794992080136
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:d45a8400-c767-4411-ae94-e845d0995313/06bd9d72-7b9a-41c8-a7e4-797f8e727536/aa5a8df0-c62f-4c2b-847c-6bbd00abb1f3"
 storage_version_token = "1794992136390470"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "v4Gql67uEr-9qhhQH4wUH"
+uri = "file://docs/performance-seo-audit-2026-12-20.md"
+type = "text"
+title = "Bekiut performance and SEO audit"
+description = "December 20 baseline, all three rounds of recommendations and verification measures."
+logical_id = "b5c1f5a2-c48a-4b5d-b317-515b8215b323"
+content_hash = "sha256:34d83799de7d715cab73b8929eb6b2f960b56864f9105b387bf7ae042dcc9f74"
+size = 6495
+mtime_ms = 1797779721452
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:d45a8400-c767-4411-ae94-e845d0995313/b5c1f5a2-c48a-4b5d-b317-515b8215b323/88cad470-99de-466d-8127-cacd4abc812a"
+storage_version_token = "1797779945867160"
+content_type = "text/markdown"
