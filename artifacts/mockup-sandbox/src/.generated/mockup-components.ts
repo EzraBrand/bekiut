@@ -4,8 +4,8 @@ export const modules: ModuleMap = {
   "./components/mockups/bekiut-nav/Described.tsx": () => import("../components/mockups/bekiut-nav/Described.tsx"),
   "./components/mockups/bekiut-nav/Grouped.tsx": () => import("../components/mockups/bekiut-nav/Grouped.tsx"),
   "./components/mockups/bekiut-nav/Refined.tsx": () => import("../components/mockups/bekiut-nav/Refined.tsx"),
+  "./components/mockups/favicon-options/FaviconOptions.tsx": () => import("../components/mockups/favicon-options/FaviconOptions.tsx"),
   "./components/mockups/bekiut-og/Icon.tsx": () => import("../components/mockups/bekiut-og/Icon.tsx"),
   "./components/mockups/bekiut-og/Tagline.tsx": () => import("../components/mockups/bekiut-og/Tagline.tsx"),
-  "./components/mockups/bekiut-og/Wordmark.tsx": () => import("../components/mockups/bekiut-og/Wordmark.tsx"),
-  "./components/mockups/favicon-options/FaviconOptions.tsx": () => import("../components/mockups/favicon-options/FaviconOptions.tsx")
+  "./components/mockups/bekiut-og/Wordmark.tsx": () => import("../components/mockups/bekiut-og/Wordmark.tsx")
 };
