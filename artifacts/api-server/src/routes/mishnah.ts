@@ -1,3 +1,4 @@
+import { chapterCounts, chapterEditions, mishnahTitle, readChapter } from '../lib/chapter-reader';
 import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import { getMishnahTractateInfo, MISHNAH_ONLY_TRACTATES } from "@workspace/shared-data/tractates";
@@ -30,6 +31,11 @@ export function createMishnahRouter(): Router {
         return;
       }
 
+      const counts = chapterCounts(mishnahTitle(tractateInfo.sefaria));
+      if (counts?.length === tractateInfo.chapters) {
+        res.set('X-Text-Source', 'snapshot').json({tractate: tractateInfo.name, chapters: counts.length, mishnayotPerChapter: counts});
+        return;
+      }
       const cacheKey = tractateInfo.name;
       if (mishnahInfoCache.has(cacheKey)) {
         res.json(mishnahInfoCache.get(cacheKey));
@@ -106,14 +112,26 @@ export function createMishnahRouter(): Router {
       }
 
       const sefariaRef = `${tractateInfo.sefaria}.${chapterNum}`;
-      const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
-
-      if (!response.ok) {
-        res.status(502).json({ error: "Failed to fetch from Sefaria" });
-        return;
+      const title = mishnahTitle(tractateInfo.sefaria);
+      const editions = chapterEditions(title, chapterNum);
+      const snapshot = await readChapter(title, chapterNum);
+      let sefariaData: { he: string[] | string; text: string[] | string };
+      if (snapshot) {
+        sefariaData = snapshot;
+      } else {
+        const params = new URLSearchParams({lang:'bi', commentary:'0'});
+        if (editions) {
+          params.set('vhe', editions.hebrew[0]);
+          params.set('ven', editions.english[0]);
+        }
+        const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?${params}`);
+        if (!response.ok) {
+          res.status(502).json({error:'Failed to fetch from Sefaria'});
+          return;
+        }
+        sefariaData = await response.json() as typeof sefariaData;
       }
-
-      const sefariaData: any = await response.json();
+      res.set('X-Text-Source', snapshot ? 'snapshot' : 'sefaria');
       const hebrewSections = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
       const englishSections = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];
 
@@ -124,6 +142,7 @@ export function createMishnahRouter(): Router {
         tractate: tractateInfo.name,
         chapter: chapterNum,
         totalChapters: tractateInfo.chapters,
+        editions,
         hebrewSections: processedHebrewSections,
         englishSections: processedEnglishSections,
         sefariaRef: sefariaRef.replace(/_/g, ' '),

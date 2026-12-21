@@ -1,6 +1,7 @@
 import index from '../data/bavli-index.json';
 import { AsyncTtlLruCache } from './async-ttl-lru-cache';
-import { decodeBook, type BavliPages } from './bavli-format';
+import { downloadBook } from './download-book';
+import type { BavliPages } from './bavli-format';
 import { bavliFile } from './bavli-storage';
 import { logger } from './logger';
 
@@ -10,20 +11,7 @@ const gaps = new Set<string>(index.missing);
 
 async function download(title: keyof typeof index.books) {
   const meta = index.books[title];
-  const stream = bavliFile(meta.digest).createReadStream({decompress:false});
-  const timer = setTimeout(() => stream.destroy(new Error('Storage deadline exceeded')), 6000);
-  try {
-    const parts: Buffer[] = [];
-    let size = 0;
-    for await (const part of stream) {
-      size += part.length;
-      if (size > meta.bytes) throw new Error('Unexpected object length');
-      parts.push(part);
-    }
-    return decodeBook(Buffer.concat(parts), meta.digest, title, meta.count);
-  } finally {
-    clearTimeout(timer);
-  }
+  return downloadBook(bavliFile(meta.digest), title, meta, meta.count);
 }
 
 export function cachedBavliPage(title: string, key: string) {

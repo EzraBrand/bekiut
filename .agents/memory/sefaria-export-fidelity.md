@@ -20,3 +20,9 @@ Keep full text corpora out of Git, including future collections.
 **Why:** The user specifically requested that corpora be gitignored.
 
 **How to apply:** Use App Storage for durable copies. Keep temporary downloads in ignored locations and distinguish full exports from required reader indexes and crawler excerpts. Sefaria's Niddah export uses “Seder Tahorot”, not the app's “Tohorot”; recheck current edition licenses rather than relying on historical gaps.
+
+Use Torat Emet for the stored Hebrew Mishnah, not the live API's default Kehati edition.
+
+**Why:** The user chose Torat Emet when told that Kehati is marked Copyright and not available for redistribution in the public exports.
+
+**How to apply:** Recheck exceptional chapters separately. Torat Emet stops at Bikkurim 3; identify any alternate source explicitly rather than attributing chapter 4 to Torat Emet.

@@ -1,3 +1,4 @@
+import { ChapterAttribution } from "@/components/chapter-attribution";
 import { useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -235,6 +236,7 @@ export default function BibleChapterPage() {
               </>
             )}
             <BibleTextDisplay text={text} />
+            {text.editions && <ChapterAttribution editions={text.editions} source={text.sefariaRef} />}
           </div>
         )}
 

@@ -35,6 +35,8 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Mishnah and Tanakh availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Mishnah and Tanakh chapters now load from Bekiut’s stored editions, with Sefaria as a backup. Each chapter lists its Hebrew and English sources. The Mishnah reader uses Torat Emet 357, except for Bikkurim 4.</p>
           <h3 className="font-medium text-foreground mb-2">Bavli text availability (December 21)</h3>
           <p className="text-muted-foreground mb-4">Bekiut now keeps its own copy of the bilingual William Davidson edition across all 37 Bavli tractates. The reader can open 5,349 pages without a live Sefaria request. It still checks Sefaria if a page is missing or the stored copy is unavailable.</p>
           <h3 className="font-medium text-foreground mb-2">Bavli reader recovery (December 21)</h3>

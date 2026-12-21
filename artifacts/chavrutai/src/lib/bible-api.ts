@@ -9,19 +9,14 @@ export interface BibleAPI {
 
 class BibleAPIClient implements BibleAPI {
   async getText(location: BibleLocation): Promise<BibleText | null> {
-    try {
-      const params = new URLSearchParams({
-        book: location.book,
-        chapter: location.chapter.toString(),
-      });
+    const params = new URLSearchParams({
+      book: location.book,
+      chapter: location.chapter.toString(),
+    });
 
-      const response = await apiRequest('GET', `/api/bible/text?${params}`);
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error('Error fetching Bible text:', error);
-      return null;
-    }
+    const response = await apiRequest('GET', `/api/bible/text?${params}`);
+    const data = await response.json();
+    return data;
   }
 
   async getBooks(): Promise<{ books: BibleBook[]; sections: any }> {
