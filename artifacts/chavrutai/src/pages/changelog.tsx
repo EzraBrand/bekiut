@@ -35,6 +35,8 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Bavli text availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Bekiut now keeps its own copy of the bilingual William Davidson edition across all 37 Bavli tractates. The reader can open 5,349 pages without a live Sefaria request. It still checks Sefaria if a page is missing or the stored copy is unavailable.</p>
           <h3 className="font-medium text-foreground mb-2">Bavli reader recovery (December 21)</h3>
           <p className="text-muted-foreground mb-4">Dictionary rate limits no longer pause the text reader. The reader prioritizes the page you open, shows the wait time when requests are limited, and retries once automatically.</p>
           <h3 className="font-medium text-foreground mb-2">Text and dictionary availability (December 20)</h3>

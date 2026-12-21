@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T06:56:03.494Z",
+  "english": "William Davidson Edition - English",
+  "hebrew": "William Davidson Edition - Vocalized Aramaic",
+  "license": "CC-BY-NC",
+  "total": 5349,
+  "missing": [
+    "Nazir 33b"
+  ],
+  "endings": 312,
+  "books": {
+    "Berakhot": {
+      "digest": "4931b45dc46a8523ba8b072109ff0b6cde19f8c485c0d1a9f9b6db4be62d3156",
+      "count": 125,
+      "bytes": 689260,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Zeraim/Berakhot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Zeraim/Berakhot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Shabbat": {
+      "digest": "a77e67952fcdcdbe1e9a7d3ecf7a41ed00c8b78686e915e15d4f71e791172c59",
+      "count": 312,
+      "bytes": 1189367,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Shabbat/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Shabbat/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Eruvin": {
+      "digest": "63cec5cd2bac761944f3a34f0d752aa6fb2807514ec02ad3fb58c2664e6a56b5",
+      "count": 207,
+      "bytes": 741929,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Eruvin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Pesachim": {
+      "digest": "5d29f2685c10b41242fdd0ff5b975cc9c8fc24a663a3fbaa1ffaf0bf594f2184",
+      "count": 240,
+      "bytes": 893248,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Pesachim/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Rosh Hashanah": {
+      "digest": "c814beb8d17be03780cb064b4c4818009f3547104ea4cfa7362cf6f5e35b6b9c",
+      "count": 67,
+      "bytes": 249979,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Yoma": {
+      "digest": "efb6a9f6ead4c439262e45f226bbc8a2f5270ff9cebf0556c964a56d3888bfd1",
+      "count": 173,
+      "bytes": 633293,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Yoma/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Sukkah": {
+      "digest": "2c5fc01d48c3bd132ed79218ebbb7035d53597e2089716e3dd9f9a6ab3eb34ef",
+      "count": 110,
+      "bytes": 350313,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Sukkah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Beitzah": {
+      "digest": "1c90a1eb5d56c8a66e38fb60507abecb55af87fff5975a6d410f7c3476c2f9e7",
+      "count": 78,
+      "bytes": 284117,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Beitzah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Taanit": {
+      "digest": "4e5ae16b2eb184b7ccb2e8f7f27f466e232a9b4b7e1ea53a7e9fcb7d33d36912",
+      "count": 59,
+      "bytes": 263416,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Taanit/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Megillah": {
+      "digest": "f00e916e6452bea23f4784937f74790f5eb3f72ff932e12dcbd34380aff5551a",
+      "count": 61,
+      "bytes": 320185,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Megillah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Moed Katan": {
+      "digest": "f402e0238d9b79c6a8d1577138dbed0b3faeba30d41a962f6f02b884f2d2b73d",
+      "count": 55,
+      "bytes": 243569,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Moed%20Katan/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Chagigah": {
+      "digest": "f34ce45e69ab85a61a40f0526c015ad4329e7082a155aadbc075bd0380057f5d",
+      "count": 51,
+      "bytes": 205486,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Chagigah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Yevamot": {
+      "digest": "8166068652db1fb5f315aa89fae243c2e349fb650d59be33caef9b6332326659",
+      "count": 242,
+      "bytes": 961681,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Yevamot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Ketubot": {
+      "digest": "f9a4d836786298e794c523daadaabe2bfb5184ac596f7e8926c1f8519248450d",
+      "count": 222,
+      "bytes": 786484,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Ketubot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Nedarim": {
+      "digest": "8c97d1709905cdc8acc73cd8e682816ebe3964d71c584e1116783ea88f972fb3",
+      "count": 180,
+      "bytes": 368618,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Nedarim/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Nedarim/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Nazir": {
+      "digest": "d3571a3fb30926a8e5ad6debd14c4bcab6bd4fe5eb36b8f6ff77097cab7f6021",
+      "count": 129,
+      "bytes": 309470,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Nazir/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Sotah": {
+      "digest": "501d49aa743c1a0621ee99901d7d0762bab2b88f213bb1a6139c90dbb5e37926",
+      "count": 96,
+      "bytes": 422207,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Sotah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Sotah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Gittin": {
+      "digest": "0a6c2649ba4b9658da52ac0b01553636c87e329a2b45933cd5ee65cab224f3fc",
+      "count": 178,
+      "bytes": 666858,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Gittin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Kiddushin": {
+      "digest": "2b0abf62327a5df6aed516219177c2175d2bef95767a14ee86cf4bb0279bb4f1",
+      "count": 162,
+      "bytes": 630932,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Kiddushin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Bava Kamma": {
+      "digest": "a451a612e76784f9793f0072bc1348db4b7311dff4f6d00a3f57b7d26a547204",
+      "count": 236,
+      "bytes": 929279,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Bava Metzia": {
+      "digest": "4b35ff6382d71ee0c4f4d1053af2e0bdcdfc43f3afd7b593fdab1fcca12f76af",
+      "count": 235,
+      "bytes": 879562,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Bava Batra": {
+      "digest": "fe23887adcf6b980850f5a530e8f7f595b831b4f00e2ebc48d3c2672c78f1bd4",
+      "count": 350,
+      "bytes": 936670,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Sanhedrin": {
+      "digest": "32fb1abd291daabd7e30ae5a67fa32f7a889507a9a90c34636b9b229e53af7ba",
+      "count": 224,
+      "bytes": 1086994,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Sanhedrin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Makkot": {
+      "digest": "5056b845f4d8ff8577ddf00dd6933815cdfa0c062ba5de8b8142d78c0cca4484",
+      "count": 46,
+      "bytes": 190462,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Makkot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Shevuot": {
+      "digest": "f485ce915ed72b884be988e658a9c0df62b7665a76d90fa06452411bdac51d23",
+      "count": 96,
+      "bytes": 335371,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Shevuot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Avodah Zarah": {
+      "digest": "9dae60e62ad20d51a761d989cb80caf471ef000915b9195247fba59e916a740e",
+      "count": 150,
+      "bytes": 526412,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Horayot": {
+      "digest": "7265305069a79e9435ab8cce8d4c645827f835795d811e84f00061f780af108f",
+      "count": 25,
+      "bytes": 120504,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Horayot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Nezikin/Horayot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Zevachim": {
+      "digest": "1fc6f38b4a59bf7bdac1f2fd960fba160263fb1ec4dd42fbd71a9df1cf2220a8",
+      "count": 238,
+      "bytes": 790304,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Zevachim/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Zevachim/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Menachot": {
+      "digest": "e6529689d40cf7a8468adbe082b400cd14596690d3f1488a595fba75cbf22f6b",
+      "count": 217,
+      "bytes": 829760,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Menachot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Menachot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Chullin": {
+      "digest": "f4c598d21af7d62ccc5a6383fb124e1d44358e279755e2c2d41dac90ff022815",
+      "count": 281,
+      "bytes": 974715,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Chullin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Bekhorot": {
+      "digest": "2e26aaa1b0cf193e8a367a75d47f8cb8e11a79019694d92d4df52e7b5ac760d7",
+      "count": 119,
+      "bytes": 452744,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Bekhorot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Bekhorot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Arakhin": {
+      "digest": "87ec9bd77b7271c9cd18b2d6bc437e660db2d68c8fca84bb2ca344bb8eeec226",
+      "count": 65,
+      "bytes": 272694,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Arakhin/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Arakhin/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Temurah": {
+      "digest": "64aad97e7f39dc8c6a9e6ccc86f55052c622be95bf92e96320ed37de96152c7b",
+      "count": 65,
+      "bytes": 259535,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Temurah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Temurah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Keritot": {
+      "digest": "d142c8f7c99a00910f745266dd120171af6e4f09efa75cb9f8ae337abe72ef8f",
+      "count": 54,
+      "bytes": 275570,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Keritot/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Keritot/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Meilah": {
+      "digest": "bba3824053863306703a3456e6170d9d8fc447fe56659634a15b0ca9bfcd10a9",
+      "count": 41,
+      "bytes": 105218,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Meilah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Meilah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Tamid": {
+      "digest": "32cd1d184ebc52f46963c3c7f9d1d4e149192120f827b6f294d424e1d3387954",
+      "count": 17,
+      "bytes": 59304,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Tamid/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Kodashim/Tamid/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    },
+    "Niddah": {
+      "digest": "67083988ed8574778e6aa24a0429f99b88368a537bae82d24efc5e822f26e4a1",
+      "count": 143,
+      "bytes": 592537,
+      "english": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Tahorot/Niddah/English/William%20Davidson%20Edition%20-%20English.json",
+      "hebrew": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/William%20Davidson%20Edition%20-%20Vocalized%20Aramaic.json"
+    }
+  }
+}

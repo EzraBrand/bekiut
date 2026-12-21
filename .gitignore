@@ -56,3 +56,16 @@ docs/reviews/
 /scripts/ancient-places-blogpost.md
 /scripts/ancient-places-results.csv
 /generated-artifacts/
+
+# Full text corpora belong in App Storage. Keep small reader indexes and SEO excerpts.
+corpora/
+corpuses/
+corpus/
+corpus-exports/
+corpus-snapshots/
+sefaria-export/
+Sefaria-Export/
+*.English.json
+*.Hebrew.json
+William Davidson Edition - *.json
+*.json.gz

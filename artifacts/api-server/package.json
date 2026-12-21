@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.77",
+    "@google-cloud/storage": "^7.22.0",
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",
     "@workspace/shared-data": "workspace:*",
@@ -22,6 +23,7 @@
     "cors": "^2.8.6",
     "drizzle-orm": "catalog:",
     "express": "^5.3.0",
+    "google-auth-library": "^9.15.1",
     "googleapis": "^173.0.0",
     "openai": "^6.45.0",
     "pino": "^9.14.0",

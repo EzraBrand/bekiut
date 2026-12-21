@@ -14,3 +14,9 @@ For crawler excerpts, keep snapshot generation offline rather than making crawle
 **Why:** The user chose predictable crawler responses and no database dependency over on-demand population. Warm reader-cache results are not evidence that a cold crawler request will receive substantive text. This addresses content availability, not a proven cause of lost Google visibility or a guarantee of ranking recovery.
 
 **How to apply:** Treat publication as the boundary for a validated snapshot. Operational download failures must not be accepted as newly missing text; known source gaps need explicit evidence and must not be silently filled from another edition.
+
+Keep full text corpora out of Git, including future collections.
+
+**Why:** The user specifically requested that corpora be gitignored.
+
+**How to apply:** Use App Storage for durable copies. Keep temporary downloads in ignored locations and distinguish full exports from required reader indexes and crawler excerpts. Sefaria's Niddah export uses “Seder Tahorot”, not the app's “Tohorot”; recheck current edition licenses rather than relying on historical gaps.

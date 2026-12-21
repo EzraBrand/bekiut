@@ -327,6 +327,17 @@ export default function TractateView() {
             <ReferencePanel
               englishSections={text.englishSections || [text.englishText]}
             />
+            {text.edition === 'davidson' && (
+              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                William Davidson digital edition of the{" "}
+                <a className="underline" href="https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1">Koren Noé Talmud</a>,
+                with commentary by Rabbi Adin Even-Israel Steinsaltz. Aramaic vocalization by Dicta.{" "}
+                English and vocalized Aramaic via{" "}
+                <a className="underline" href={`https://www.sefaria.org/${encodeURIComponent(text.sefariaRef ?? '')}`}>Sefaria</a>
+                {" "}(<a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a>).
+                Wording, punctuation and layout adapted by Bekiut.
+              </p>
+            )}
           </div>
         )}
 
