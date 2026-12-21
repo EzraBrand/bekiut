@@ -360,7 +360,7 @@ export default function Jastrow() {
                   <li>
                     <strong>Browse by Hebrew letter.</strong> Each letter button shows a per-letter
                     headword count and goes straight to the full filtered headword index for that
-                    letter (30,756 entries total).
+                    letter (32,508 entries total).
                   </li>
                   <li>
                     <strong>Cognate-script transliteration.</strong> Greek, Arabic, and Syriac runs

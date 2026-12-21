@@ -74,7 +74,7 @@ describe("Ben-Yehuda dedicated HTML policy", () => {
   });
   it("loads the lazy index and finds pointed or unpointed suggestions", async () => {
     const index = await loadLexiconIndex("ben-yehuda");
-    expect(index.total).toBe(21999);
+    expect(index.total).toBe(22248);
     expect(index.headwords.indexOf("אֲבִי")).toBeLessThan(index.headwords.indexOf("אֱגוֹד"));
     expect(searchHeadwords(index, "שלום", 50).some(s => s.voweled === "שָׁלוֹם")).toBe(true);
     expect(searchHeadwords(index, "אָב I").some(s => s.voweled === "אָב I")).toBe(true);

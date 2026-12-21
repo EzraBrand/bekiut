@@ -660,7 +660,7 @@ export default function Bdb() {
                   <li>
                     <strong>Browse by Hebrew letter.</strong> Each letter button shows a per-letter
                     headword count and goes straight to the full filtered headword index for that
-                    letter (5,250 entries total).
+                    letter (11,015 entries total).
                   </li>
                   <li>
                     <strong>Cognate-script transliteration.</strong> Greek, Arabic, Syriac, and

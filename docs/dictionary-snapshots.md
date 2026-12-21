@@ -41,3 +41,7 @@ Six Jastrow records have no definition: A01175, A01345, H00049, P01112, Q00078 a
 Suggested announcement after publishing:
 
 > Bekiut now searches 65,769 entries in Jastrow, BDB and Ben-Yehuda from its own stored copies. Look up a word with or without vowel points, follow citations and compare definitions even when Sefaria is limiting requests. https://bekiut.com/
+
+## Browse lists and autocomplete
+
+After a refresh, run `scripts/node_modules/.bin/tsx artifacts/api-server/scripts/headwords.ts corpus/dictionaries/lexicon_entry.bson` from the root. This compares the previous indexes by Unicode-normalized identity, including homograph suffixes, and emits `generated-artifacts/new-dictionary-entries.csv` when there are additions. Review any source removals separately. Do not refresh the reader from the old scoped completion scripts: those lists are partial. Two Jastrow headwords previously listed without definitions remain available for live recovery; four additional empty records were not added.

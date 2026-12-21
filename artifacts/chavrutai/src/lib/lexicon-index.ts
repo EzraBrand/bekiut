@@ -23,7 +23,7 @@ const NIQQUD_RE = /[\u0591-\u05C7]/g;
 const FINAL_RE = /[\u05DA\u05DD\u05DF\u05E3\u05E5]/g;
 
 export function normalizeHebrew(s: string): string {
-  return s.replace(NIQQUD_RE, "").replace(FINAL_RE, (c) => FINAL_TO_REGULAR[c] ?? c);
+  return s.replace(NIQQUD_RE, "").replace(/^[^א-ת]+(?=[א-ת])/, "").replace(FINAL_RE, (c) => FINAL_TO_REGULAR[c] ?? c);
 }
 
 const cache: Partial<Record<LexiconKey, Promise<LexiconIndex>>> = {};

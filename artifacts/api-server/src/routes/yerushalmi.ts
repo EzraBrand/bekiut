@@ -1,3 +1,4 @@
+import { studyBook, studyCounts, studyEditions } from "../lib/study-reader";
 import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import yerushalmiShapes from "@workspace/shared-data/data/yerushalmi-shapes.json";
@@ -34,6 +35,11 @@ export function createYerushalmiRouter(): Router {
         return;
       }
 
+      const counts = studyCounts(tractateInfo.sefaria);
+      if (counts) {
+        res.set('X-Text-Source', 'snapshot').json({tractate: tractateInfo.name, chapters: tractateInfo.chapters, halakhotPerChapter: counts});
+        return;
+      }
       const cacheKey = tractateInfo.name;
       if (yerushalmiInfoCache.has(cacheKey)) {
         res.json(yerushalmiInfoCache.get(cacheKey));
@@ -136,15 +142,22 @@ export function createYerushalmiRouter(): Router {
       }
 
       const guggenheimVersion = "versionTitle=The%20Jerusalem%20Talmud%2C%20translation%20and%20commentary%20by%20Heinrich%20W.%20Guggenheimer&versionTitleInHebrew=%D9%AA";
-      const halResponse = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halakhahNum}?lang=bi&commentary=0&${guggenheimVersion}`);
-      if (halResponse.status === 429 || halResponse.status >= 500) {
-        res.status(503).json({ error: "Yerushalmi temporarily unavailable" });
-        return;
+      const stored = (await studyBook(sefariaBase))?.[`${chapterNum}.${halakhahNum}`];
+      let halData: {he: string | string[]; text: string | string[]} | undefined = stored;
+      if (!stored) {
+        const halResponse = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halakhahNum}?lang=bi&commentary=0&${guggenheimVersion}`);
+        if (!halResponse.ok) {
+          res.status(503).json({ error: "Yerushalmi temporarily unavailable" });
+          return;
+        }
+        halData = await halResponse.json() as {he: string | string[]; text: string | string[]};
       }
-      const halData: any = halResponse.ok ? await halResponse.json() : null;
+      res.set('X-Text-Source', stored ? 'snapshot' : 'live');
 
-      const heSegs: string[] = halData && Array.isArray(halData.he) ? halData.he : (halData && halData.he ? [halData.he] : []);
-      const enSegs: string[] = halData && Array.isArray(halData.text) ? halData.text : (halData && halData.text ? [halData.text] : []);
+      const he = halData?.he;
+      const en = halData?.text;
+      const heSegs = Array.isArray(he) ? he : he ? [he] : [];
+      const enSegs = Array.isArray(en) ? en : en ? [en] : [];
       const count = Math.max(heSegs.length, enSegs.length);
 
       const allHebrew: string[] = [];
@@ -163,6 +176,7 @@ export function createYerushalmiRouter(): Router {
         tractate: tractateInfo.name,
         chapter: chapterNum,
         halakhah: halakhahNum,
+        editions: stored ? studyEditions(sefariaBase, chapterNum) : undefined,
         totalChapters: tractateInfo.chapters,
         totalHalakhotInChapter,
         hebrewSections: processedHebrewSections,
@@ -214,14 +228,20 @@ export function createYerushalmiRouter(): Router {
 
       const guggenheimVersion = "versionTitle=The%20Jerusalem%20Talmud%2C%20translation%20and%20commentary%20by%20Heinrich%20W.%20Guggenheimer&versionTitleInHebrew=%D9%AA";
 
+      const book = await studyBook(sefariaBase);
+      let usedLive = false;
       const halakhotResponses = await Promise.all(
-        halakhotSegmentCounts.map((_, halIdx) =>
-          fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halIdx + 1}?lang=bi&commentary=0&${guggenheimVersion}`)
+        halakhotSegmentCounts.map((_, halIdx) => {
+          const stored = book?.[`${chapterNum}.${halIdx + 1}`];
+          if (stored) return stored;
+          if (isYerushalmiHalakhahMissing(tractateInfo.name, chapterNum, halIdx + 1)) return null;
+          usedLive = true;
+          return fetch(`${sefariaAPIBaseURL}/texts/${sefariaBase}.${chapterNum}.${halIdx + 1}?lang=bi&commentary=0&${guggenheimVersion}`)
             .then(r => {
-              if (r.status === 429 || r.status >= 500) throw new Error("Upstream unavailable");
-              return r.ok ? r.json() as Promise<{ he?: string | string[]; text?: string | string[] }> : null;
-            })
-        )
+              if (!r.ok) throw new Error("Upstream unavailable");
+              return r.json() as Promise<{ he?: string | string[]; text?: string | string[] }>;
+            });
+        })
       ).catch(() => null);
       // The shared fetch layer already counts upstream failures. Never serve
       // an incomplete chapter or log a second stack for each deferred request.
@@ -234,6 +254,7 @@ export function createYerushalmiRouter(): Router {
       const allEnglish: string[] = [];
       const sectionRefs: string[] = [];
 
+      res.set("X-Text-Source", usedLive ? (book ? "mixed" : "live") : "snapshot");
       halakhotResponses.forEach((halData, halIdx) => {
         if (!halData) return;
         const heSegs: string[] = Array.isArray(halData.he) ? halData.he : [halData.he || ''];

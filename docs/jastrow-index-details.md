@@ -5,13 +5,7 @@ Each letter loads a separate compact metadata file, never one request per entry.
 
 ## Regeneration and provenance
 
-Run `pnpm --filter @workspace/scripts exec tsx src/generate-jastrow-index-details.ts`.
-The generator uses pinned raw JSONL from
-https://github.com/UniquePixels/jastrow/tree/05c8a79bbf2408f3909151d08d71a6f3e33e9ead/data/raw,
-a Sefaria-derived dataset attributed as CC-BY-NC by that repository.
-Raw downloads are cached in ignored scripts/.cache/jastrow-bulk, not shipped.
-Only counts, stable IDs, and cross-reference headwords are retained in the
-published shards. This source is not covered by Bekiut's code license.
+From the workspace root, run `scripts/node_modules/.bin/tsx artifacts/api-server/scripts/headwords.ts corpus/dictionaries/lexicon_entry.bson` after verifying the dictionary snapshot. This refreshes all three indexes and Jastrow details using Sefaria’s public-domain Jastrow edition. See [dictionary sources](dictionary-snapshots.md). The older JSONL generator only applies to the October snapshot.
 
 Counts are approximate Unicode word counts of original definitions, nested
 senses, quotations and citations. They exclude HTML and headwords and remain
@@ -25,10 +19,7 @@ Target links retain the referenced headword, not an inferred target ID.
 
 ## Coverage
 
-October 24, 2026: 30,744 resolved headwords, 7,311 clear pointer records,
-3 unresolved headwords across 22 letters. Nine source-index records begin with
-non-letter characters and were already outside the letter browse lists.
-The headword index itself is unchanged.
+December 21, 2026: 32,508 listed headwords, including two previously listed records without stored definitions. The first Hebrew letter determines grouping, even when a headword has an editorial prefix.
 
 Tests cover counts, conservative classification, exact homograph identities,
 all-letter coverage, the default-off state, toggle behavior, and BDB exclusion.

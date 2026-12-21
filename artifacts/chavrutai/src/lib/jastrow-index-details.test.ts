@@ -1,10 +1,11 @@
+import { normalizeHebrew } from "./lexicon-index";
 import { expect, it } from "vitest";
 import { buildEntryDetail, selectExactEntry, type SourceEntry } from "@workspace/shared-data/jastrow-index-details";
 import snapshot from "@/shared/data/lexicon-headwords/jastrow-entry-details/ל.json";
 import index from "@/shared/data/lexicon-headwords/jastrow.json";
 
 it("accounts for every ל headword without merging homographs", () => {
-  expect(Object.keys(snapshot.entries).sort()).toEqual(index.headwords.filter(word => word.startsWith("ל")).sort());
+  expect(Object.keys(snapshot.entries).sort()).toEqual(index.headwords.filter(word => normalizeHebrew(word).startsWith("ל")).sort());
   expect(snapshot.entries["לֶקֶט"].rid).toBe("L00679");
   expect(snapshot.entries["לֶקֶט ²"].rid).toBe("L00680");
   expect(snapshot.entries["לֶקֶט"].words).not.toBe(snapshot.entries["לֶקֶט ²"].words);
@@ -16,7 +17,7 @@ it("covers all 22 letters and all alphabetic headwords", () => {
   );
   expect(Object.keys(files)).toHaveLength(22);
   const keys = Object.values(files).flatMap(file => Object.keys(file.default.entries));
-  const expected = index.headwords.filter(word => /^[א-ת]/.test(word.replace(/[\u0591-\u05c7]/g, "")));
+  const expected = [...index.headwords];
   expect(keys.sort()).toEqual(expected.sort());
 });
 

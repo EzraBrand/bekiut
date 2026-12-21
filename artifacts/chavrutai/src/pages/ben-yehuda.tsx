@@ -83,8 +83,7 @@ export default function BenYehuda() {
               <li><strong>Previous and next entries.</strong> Step through neighboring headwords in dictionary order.</li>
               <li><strong>Collapsible notes.</strong> Footnotes stay folded until opened, or can be shown inline.</li>
               <li>
-                <strong>Browse by Hebrew letter.</strong> The headword index is a 21,999-entry autocomplete
-                snapshot; it is not guaranteed to list every entry, so search for words you do not find there.
+                <strong>Browse by Hebrew letter.</strong> Browse 22,248 headwords, including distinct entries for words with the same spelling.
               </li>
             </ul>
             <p className="text-xs text-muted-foreground">

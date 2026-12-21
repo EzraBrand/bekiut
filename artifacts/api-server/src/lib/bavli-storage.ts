@@ -24,7 +24,7 @@ export function bavliFile(digest: string) {
   return corpusFile('bavli', digest);
 }
 
-export function corpusFile(collection: 'bavli' | 'tanakh' | 'mishnah' | 'dictionaries', digest: string) {
+export function corpusFile(collection: 'bavli' | 'tanakh' | 'mishnah' | 'dictionaries' | 'rambam' | 'yerushalmi', digest: string) {
   const dir = process.env.PRIVATE_OBJECT_DIR;
   if (!dir || !/^\/[a-z0-9._-]+\/.+/.test(dir) || !/^[a-f0-9]{64}$/.test(digest)) {
     throw new Error('Invalid corpus storage configuration');

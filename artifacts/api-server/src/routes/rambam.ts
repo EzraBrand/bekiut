@@ -1,3 +1,4 @@
+import { studyBook, studyCounts, studyEditions } from "../lib/study-reader";
 import { fetchSefaria as fetch } from "../lib/sefaria-fetch";
 import { Router } from "express";
 import { getRambamHilchotInfo, RAMBAM_INTRODUCTION } from "@workspace/shared-data/rambam-data";
@@ -18,6 +19,11 @@ export function createRambamRouter(): Router {
         return;
       }
 
+      const counts = studyCounts(info.sefaria);
+      if (counts) {
+        res.set('X-Text-Source', 'snapshot').json({hilchot: info.displayName, chapters: info.chapters, halachotPerChapter: counts});
+        return;
+      }
       const cacheKey = info.slug;
       if (rambamInfoCache.has(cacheKey)) {
         res.json(rambamInfoCache.get(cacheKey));
@@ -98,16 +104,19 @@ export function createRambamRouter(): Router {
 
       const sefariaKey = info.sefaria.replace(/ /g, '_').replace(/,/g, ',');
       const sefariaRef = info.isFlat ? sefariaKey : `${sefariaKey}.${chapterNum}`;
-      const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
-
-      if (!response.ok) {
-        res.status(502).json({ error: "Failed to fetch from Sefaria" });
-        return;
+      const stored = (await studyBook(info.sefaria))?.[chapterNum];
+      let sefariaData = stored;
+      if (!sefariaData) {
+        const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
+        if (!response.ok) {
+          res.status(502).json({ error: "Failed to fetch from Sefaria" });
+          return;
+        }
+        sefariaData = await response.json() as {he:string[];text:string[]};
       }
-
-      const sefariaData: any = await response.json();
+      res.set('X-Text-Source', stored ? 'snapshot' : 'live');
       const hebrewSections = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
-      const englishSections: string[] = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];
+      const englishSections: string[] = Array.isArray(sefariaData.text) ? [...sefariaData.text] : [sefariaData.text || ''];
 
       if (info.isFlat && englishSections.length > 0) {
         englishSections[0] = englishSections[0]
@@ -124,6 +133,7 @@ export function createRambamRouter(): Router {
       res.json({
         hilchot: info.displayName,
         chapter: chapterNum,
+        editions: stored ? studyEditions(info.sefaria, chapterNum) : undefined,
         totalChapters: info.chapters,
         hebrewSections: processedHebrewSections,
         englishSections,

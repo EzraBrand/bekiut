@@ -35,6 +35,10 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Mishneh Torah and Yerushalmi availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Bekiut now stores 1,003 Mishneh Torah chapters and 2,201 Yerushalmi halakhot, with source credits below the text. Passages that use multiple editions still load from Sefaria.</p>
+          <h3 className="font-medium text-foreground mb-2">Expanded dictionary indexes (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Autocomplete and letter browsing now include 5,754 more BDB headwords, 1,752 more Jastrow headwords, and 249 more Ben-Yehuda headwords. Editorial marks stay visible without affecting the letter grouping.</p>
           <h3 className="font-medium text-foreground mb-2">Dictionary availability (December 21)</h3>
           <p className="text-muted-foreground mb-4">Jastrow, BDB, and Ben-Yehuda now search stored editions first. You can look up headwords with or without vowel points even when Sefaria limits requests. Unmatched searches still check Sefaria.</p>
           <h3 className="font-medium text-foreground mb-2">Daily and weekly study links (December 21)</h3>
