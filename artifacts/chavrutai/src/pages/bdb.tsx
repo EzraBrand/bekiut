@@ -631,9 +631,8 @@ export default function Bdb() {
                   <strong>BDB</strong> is shorthand for Francis Brown, S. R. Driver, and Charles
                   Briggs's <em>A Hebrew and English Lexicon of the Old Testament</em> (Oxford, 1906),
                   the standard scholarly dictionary for biblical Hebrew. It covers every Hebrew root
-                  in the Tanakh. This reader pulls live entries from Sefaria's{" "}
-                  <code className="text-xs bg-muted px-1 rounded">/api/words</code> endpoint and renders
-                  them with a modernized presentation layer.
+                  in the Tanakh. Bekiut searches a stored copy of Sefaria’s public-domain edition and
+                  checks Sefaria directly for entries it cannot find locally.
                 </p>
                 <p className="font-medium">What this reader adds on top of the raw text:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">

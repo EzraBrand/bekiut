@@ -1,3 +1,4 @@
+import { localEntries } from "../lib/dictionary-reader";
 import { DictionaryUnavailableError } from "../lib/dictionary-recovery";
 import { Router } from "express";
 import { searchBenYehuda } from "../lib/ben-yehuda";
@@ -14,7 +15,9 @@ export function createBenYehudaRouter() {
       return;
     }
     try {
-      res.json(SearchBenYehudaResponse.parse(await searchBenYehuda(query, rid)));
+      const stored = await localEntries("ben-yehuda", query, rid);
+      res.set("X-Dictionary-Source", stored ? "snapshot" : "live");
+      res.json(SearchBenYehudaResponse.parse(stored ?? await searchBenYehuda(query, rid)));
     } catch (error) {
       if (!(error instanceof DictionaryUnavailableError)) req.log.error({ err: error }, "Unexpected Ben-Yehuda failure");
       res.set("Cache-Control", "no-store");

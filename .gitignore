@@ -69,3 +69,7 @@ Sefaria-Export/
 *.Hebrew.json
 William Davidson Edition - *.json
 *.json.gz
+
+# Raw Sefaria database exports
+*.bson
+dump_small.tar.gz

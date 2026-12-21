@@ -1,3 +1,4 @@
+import { localEntries } from "../lib/dictionary-reader";
 import { DictionaryCache } from "../lib/dictionary-cache";
 import { Router } from "express";
 import { storage } from "../storage";
@@ -17,7 +18,9 @@ export function createJastrowRouter() {
       if (rid !== undefined && (typeof rid !== "string" || !/^[A-Za-z0-9_-]{1,80}$/.test(rid))) {
         res.status(400).json({ message: "Invalid entry identifier" }); return;
       }
-      const entries = await cache.lookup(JSON.stringify(result.data), () => storage.searchEntries(result.data));
+      const stored = await localEntries("jastrow", result.data.query, rid || undefined);
+      res.set("X-Dictionary-Source", stored ? "snapshot" : "live");
+      const entries = stored ?? await cache.lookup(JSON.stringify(result.data), () => storage.searchEntries(result.data));
       res.json(rid ? entries.filter(entry => entry.rid === rid) : entries);
     } catch (error) {
       if (error instanceof DictionaryUnavailableError) {

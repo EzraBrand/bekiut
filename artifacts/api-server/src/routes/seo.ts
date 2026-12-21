@@ -1,3 +1,4 @@
+import { localEntries } from "../lib/dictionary-reader";
 import { SUGGESTED_PAGES } from "@workspace/shared-data/suggested-pages";
 import { CANONICAL_BASE_URL } from '@workspace/shared-data/brand';
 import express from "express";
@@ -1029,13 +1030,13 @@ async function generateCrawlerBodyContent(
   } else if (urlPath === '/ben-yehuda' || urlPath.startsWith('/ben-yehuda/headwords')) {
     heading = "Ben-Yehuda Historical Hebrew Dictionary";
     breadcrumbs = `<nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/ben-yehuda">Ben-Yehuda</a></nav>`;
-    body = `<p>Historical Hebrew dictionary by Eliezer Ben-Yehuda. Digitized by Project Ben-Yehuda, served by Sefaria. Browse a snapshot of 21,999 headwords across 22 letters.</p>`;
+    body = `<p>Historical Hebrew dictionary by Eliezer Ben-Yehuda. From Project Ben-Yehuda’s public-domain edition via Sefaria. Browse a snapshot of 21,999 headwords across 22 letters.</p>`;
     nav = buildHebrewLetterNav('/ben-yehuda/headwords', 'Browse headwords by first letter');
     nav += `<p><a href="/ben-yehuda/abbreviations">Ben-Yehuda Abbreviations</a></p>`;
     const query = searchParams.get("q");
     if (urlPath === '/ben-yehuda' && query) {
       const rid = searchParams.get("rid") || undefined;
-      const entries = await searchBenYehuda(query, rid).catch(() => { complete = false; return null; });
+      const entries = await localEntries("ben-yehuda", query, rid) ?? await searchBenYehuda(query, rid).catch(() => { complete = false; return null; });
       heading = `${query} — Ben-Yehuda Dictionary`;
       // Escape source content, never inject upstream markup into crawler HTML.
       body += entries === null ? `<p>Dictionary temporarily unavailable. Please retry.</p>` : entries.map(entry => `<section dir="rtl" lang="he"><h2>${escapeHtml(entry.headword)}</h2>${

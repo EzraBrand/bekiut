@@ -75,7 +75,7 @@ export default function BenYehuda() {
               Hebrew across its biblical, rabbinic, medieval, and modern periods. Entries are written in
               Hebrew. The text was digitized by{" "}
               <a href="https://benyehuda.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Project Ben-Yehuda</a>{" "}
-              and is served live by Sefaria; this reader presents it with Bekiut's dictionary layout.
+              and published by Sefaria. Bekiut searches a stored copy of this public-domain edition and checks Sefaria directly for missing entries.
             </p>
             <p className="font-medium">What this reader offers:</p>
             <ul className="list-disc list-inside space-y-1 ml-2">

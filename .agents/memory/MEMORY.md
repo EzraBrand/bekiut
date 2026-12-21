@@ -1,4 +1,4 @@
-- [Ben-Yehuda sources](ben-yehuda-source.md) — bulk headwords via scoped completion with a positive limit; source HTML needs its own sanitizer policy.
+- [Ben-Yehuda sources](ben-yehuda-source.md) — public Mongo backup for all three lexicons; scoped completion is partial. Check citation offsets and HTML policy.
 - [Ben-Yehuda reading conventions](ben-yehuda-reader-preferences.md) — user requires bounded entry width, RTL navigation, and default-on em-dash splitting.
 - [Archived side projects](archived-projects.md) — demo, guide preview and design sandbox are retired; preserve source/media without auto-restoring or publishing.
 - [Analytics provider](analytics-provider.md) — PostHog retired by owner request; retain native Replit analytics and browser opt-out.

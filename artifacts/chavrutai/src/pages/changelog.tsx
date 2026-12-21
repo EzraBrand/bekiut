@@ -35,6 +35,8 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Dictionary availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Jastrow, BDB, and Ben-Yehuda now search stored editions first. You can look up headwords with or without vowel points even when Sefaria limits requests. Unmatched searches still check Sefaria.</p>
           <h3 className="font-medium text-foreground mb-2">Daily and weekly study links (December 21)</h3>
           <p className="text-muted-foreground mb-4">Bekiut now calculates Daf Yomi and the weekly Torah reading locally with Hebcal, using Jerusalem time and the Israeli reading schedule. The links no longer depend on Sefaria’s calendar service.</p>
           <h3 className="font-medium text-foreground mb-2">Mishnah and Tanakh availability (December 21)</h3>
