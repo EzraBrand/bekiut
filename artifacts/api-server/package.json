@@ -13,6 +13,9 @@
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.77",
     "@google-cloud/storage": "^7.22.0",
+    "@hebcal/core": "^6.17.1",
+    "@hebcal/learning": "^6.13.2",
+    "@hebcal/leyning": "^10.1.1",
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",
     "@workspace/shared-data": "workspace:*",

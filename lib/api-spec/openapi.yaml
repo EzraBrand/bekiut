@@ -75,10 +75,31 @@ paths:
         "400": { description: Invalid input }
         "429": { description: Usage limit reached }
         "503": { description: Chat unavailable }
+  /daf-yomi:
+    get:
+      operationId: getDafYomi
+      summary: Daily study page for the Jerusalem civil date
+      responses:
+        "200":
+          description: Current daf and its Bekiut reading link
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [titleEn, titleHe, ref, url, date, href]
+                properties:
+                  titleEn: { type: string }
+                  titleHe: { type: string }
+                  ref: { type: string }
+                  url: { type: string }
+                  date: { type: string }
+                  href: { type: string }
+        "503":
+          description: Calendar unavailable
   /weekly-parsha:
     get:
       operationId: getWeeklyParsha
-      summary: Weekly Torah portion from Sefaria's Israel calendar
+      summary: Upcoming Shabbat Torah reading in Israel, calculated locally
       responses:
         "200":
           description: Current weekly portion

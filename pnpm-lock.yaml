@@ -199,6 +199,15 @@ importers:
       '@google-cloud/storage':
         specifier: ^7.22.0
         version: 7.22.0
+      '@hebcal/core':
+        specifier: ^6.17.1
+        version: 6.17.1
+      '@hebcal/learning':
+        specifier: ^6.13.2
+        version: 6.13.2
+      '@hebcal/leyning':
+        specifier: ^10.1.1
+        version: 10.1.1
       '@workspace/api-zod':
         specifier: workspace:*
         version: link:../../lib/api-zod
@@ -958,6 +967,25 @@ packages:
 
   '@google-cloud/storage@7.22.0':
     resolution: {integrity: sha512-W98gTQOAntEeEQ7/pZxSQXxfUO5CiQcXJRsxBpUa6UU25n8YN/VtogPBi0H+MAmUrn/6bY/sBhFansoWEsr2/g==}
+    engines: {node: '>=18'}
+
+  '@hebcal/core@6.17.1':
+    resolution: {integrity: sha512-M/Cez/pU18kfGtQdsaeF4K5LM5pasQz5vute1Bm1DE/hAU3+TZFzYS79XIJxycu63SraY7buYLUQnbTP2YSdnA==}
+    engines: {node: '>= 22'}
+
+  '@hebcal/hdate@0.23.3':
+    resolution: {integrity: sha512-bTxDuC5DqTn0oXZGCh38oP24+9l3vSezo7CwQ6royERhYrWJS6+BKwTFCdqJpMOXgVj8dtdrqzqMtAQ6i98myg==}
+
+  '@hebcal/learning@6.13.2':
+    resolution: {integrity: sha512-KLQfl9HQtXdHoyvbDaGjXQObLYfw4uJehRDN4gzmEyYUcYseDFtRbGmNrwr72QbESyY0eauACYqB9ngxS0ZmJA==}
+    engines: {node: '>= 18.0.0'}
+
+  '@hebcal/leyning@10.1.1':
+    resolution: {integrity: sha512-vuJIZv2lSlVIzmvEp0y5Rvf2mXyRAg+KFkoKsgkEtWSbmO/XYBWlPRdvsLHXh+y0GDKdRQ5onPGE5A6fPq9L9Q==}
+    engines: {node: '>=18'}
+
+  '@hebcal/noaa@0.12.4':
+    resolution: {integrity: sha512-M7bkeWUP54+h34OMlkyuu0ZuUV9URnEbG9dxakeA1totMhvIvHrVEVzKznmpykMbKkystC4C3BDg1fG7Qfl2pA==}
     engines: {node: '>=18'}
 
   '@hookform/resolvers@3.10.0':
@@ -3776,6 +3804,10 @@ packages:
   quick-format-unescaped@4.0.4:
     resolution: {integrity: sha512-tYC1Q1hgyRuHgloV/YXs2w15unPVh8qfu/qCTfhTYamaw7fyhumKa2yGpdSo87vY32rIclj+4fWYQXUMs9EHvg==}
 
+  quick-lru@8.0.0:
+    resolution: {integrity: sha512-wuV1TowawrTfnwGvYbjYE1vwKAO0yO0rcEgHz0y9/Lz+v79WqQtRLLpLYYCZJY/tacCb9zVDMDJCJ04DKVZgfg==}
+    engines: {node: '>=22'}
+
   range-parser@1.2.1:
     resolution: {integrity: sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==}
     engines: {node: '>= 0.6'}
@@ -4138,6 +4170,15 @@ packages:
   teeny-request@9.0.0:
     resolution: {integrity: sha512-resvxdc6Mgb7YEThw6G6bExlXKkv6+YbuzGg9xuXxSgxJF7Ozs+o8Y9+2R3sArdWdW8nOokoQb1yrpFB0pQK2g==}
     engines: {node: '>=14'}
+
+  temporal-polyfill@1.0.9:
+    resolution: {integrity: sha512-DPZZyb4Q8fwVUtWCN0Ugj4ZEHC0BfNHJxqRkNKpCSC9A0m7KowVRBz6mq8SjVvafMG+f7y8uioOICCNmj+j84Q==}
+
+  temporal-spec@1.0.1:
+    resolution: {integrity: sha512-wxVoanmDeavXie1vu2JaQ3WIc3JZnWAOYFBsJyATaVsXsycKYUflGsyBmrRSnoCpZJpwPyr38VpgSUlQ8CbFxg==}
+
+  temporal-utils@1.0.5:
+    resolution: {integrity: sha512-8gRTzLbYDO3e4riWZ+wbKQ70Q8A5j8EI7fpSPgni151f/dDg26mPwfin1d/xk0TssDGuPE3hNfUwWsZf9DZi3A==}
 
   thenify-all@1.6.0:
     resolution: {integrity: sha512-RNxQH/qI8/t3thXJDwcstUO4zeqo64+Uy/+sNVRBx4Xn2OX+OZ9oP+iJnNFqplFra2ZUVeKCSa2oVWi3T4uVmA==}
@@ -4694,6 +4735,30 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
+
+  '@hebcal/core@6.17.1':
+    dependencies:
+      '@hebcal/hdate': 0.23.3
+      '@hebcal/noaa': 0.12.4
+      quick-lru: 8.0.0
+      temporal-polyfill: 1.0.9
+
+  '@hebcal/hdate@0.23.3': {}
+
+  '@hebcal/learning@6.13.2':
+    dependencies:
+      '@hebcal/core': 6.17.1
+      '@hebcal/hdate': 0.23.3
+      quick-lru: 8.0.0
+
+  '@hebcal/leyning@10.1.1':
+    dependencies:
+      '@hebcal/core': 6.17.1
+      '@hebcal/hdate': 0.23.3
+
+  '@hebcal/noaa@0.12.4':
+    dependencies:
+      temporal-polyfill: 1.0.9
 
   '@hookform/resolvers@3.10.0(react-hook-form@7.80.0(react@19.1.2))':
     dependencies:
@@ -7681,6 +7746,8 @@ snapshots:
 
   quick-format-unescaped@4.0.4: {}
 
+  quick-lru@8.0.0: {}
+
   range-parser@1.2.1: {}
 
   raw-body@3.0.2:
@@ -8139,6 +8206,15 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
+
+  temporal-polyfill@1.0.9:
+    dependencies:
+      temporal-spec: 1.0.1
+      temporal-utils: 1.0.5
+
+  temporal-spec@1.0.1: {}
+
+  temporal-utils@1.0.5: {}
 
   thenify-all@1.6.0:
     dependencies:

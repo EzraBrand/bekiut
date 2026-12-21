@@ -1,37 +1,15 @@
 import { Link } from "wouter";
-import { getTractateSlug } from "@workspace/shared-data/tractates";
-import { useQuery } from "@tanstack/react-query";
+import { useTodaysDaf } from "@/hooks/use-study-calendar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-
-interface DafYomiData {
-  titleEn: string;
-  titleHe: string;
-  ref: string;
-  url: string;
-  date: string;
-}
 
 interface DafYomiWidgetProps {
   className?: string;
   compact?: boolean;
 }
 
-function parseDafYomiRef(ref: string): { tractate: string; folio: string } | null {
-  const match = ref.match(/^([A-Za-z\s]+)\s+(\d+)([ab])?$/);
-  if (match) {
-    const tractate = getTractateSlug(match[1].trim());
-    const folioNum = match[2];
-    const side = match[3] || 'a';
-    return { tractate, folio: `${folioNum}${side}` };
-  }
-  return null;
-}
-
 export function DafYomiWidget({ className = "", compact = false }: DafYomiWidgetProps) {
-  const { data: dafYomi, isLoading } = useQuery<DafYomiData>({
-    queryKey: ["/api/daf-yomi"],
-  });
+  const { data: dafYomi, isLoading } = useTodaysDaf();
 
   if (compact) {
     if (isLoading) {
@@ -57,11 +35,6 @@ export function DafYomiWidget({ className = "", compact = false }: DafYomiWidget
       );
     }
 
-    const parsed = parseDafYomiRef(dafYomi.ref);
-    const studyLink = parsed 
-      ? `/talmud/${parsed.tractate}/${parsed.folio}`
-      : `/talmud`;
-
     return (
       <Card className={`hover:shadow-lg transition-shadow duration-200 ${className}`}>
         <CardContent className="p-4 flex flex-col h-full" data-testid="daf-yomi-widget">
@@ -69,7 +42,7 @@ export function DafYomiWidget({ className = "", compact = false }: DafYomiWidget
           <p className="text-muted-foreground text-sm mb-3 flex-1" data-testid="daf-yomi-title-en">
             {dafYomi.titleEn}
           </p>
-          <Link href={studyLink} className="block">
+          <Link href={dafYomi.href} className="block">
             <Button variant="outline" className="w-full" data-testid="daf-yomi-study-link">
               Study It Now
             </Button>
@@ -100,11 +73,6 @@ export function DafYomiWidget({ className = "", compact = false }: DafYomiWidget
     );
   }
 
-  const parsed = parseDafYomiRef(dafYomi.ref);
-  const studyLink = parsed 
-    ? `/talmud/${parsed.tractate}/${parsed.folio}`
-    : `/talmud`;
-
   return (
     <div className={`bg-secondary/30 rounded-lg p-6 ${className}`} data-testid="daf-yomi-widget">
       <h3 className="text-lg font-semibold text-foreground mb-4">Today's Daf Yomi</h3>
@@ -118,7 +86,7 @@ export function DafYomiWidget({ className = "", compact = false }: DafYomiWidget
           </p>
         </div>
         <Link
-          href={studyLink}
+          href={dafYomi.href}
           className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
           data-testid="daf-yomi-study-link"
         >
