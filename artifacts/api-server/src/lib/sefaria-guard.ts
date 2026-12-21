@@ -30,15 +30,15 @@ export function recordFailure(group: Group | 'quota', status: number | string) {
 // Separate, fixed keys in the existing atomic quota store. No user identifiers
 // or text are persisted. Do not alter chat's limits or its fail-closed policy.
 type Client = Awaited<ReturnType<typeof quotaClient>>;
-export async function sharePause(client: Client, seconds: number) {
+export async function sharePause(client: Client, group: Group, seconds: number) {
   await client.query(`INSERT INTO chat_usage_limits (key, used, resets_at)
-    VALUES ('sefaria:pause', 1, clock_timestamp() + $1 * interval '1 second')
-    ON CONFLICT (key) DO UPDATE SET resets_at = greatest(chat_usage_limits.resets_at, excluded.resets_at)`, [seconds]);
+    VALUES ($2, 1, clock_timestamp() + $1 * interval '1 second')
+    ON CONFLICT (key) DO UPDATE SET resets_at = greatest(chat_usage_limits.resets_at, excluded.resets_at)`, [seconds, `sefaria:pause:${group}`]);
 }
 export async function reserve(client: Client, group: Group): Promise<number> {
   const result = await client.query(`WITH pause AS (
     SELECT ceil(extract(epoch FROM resets_at - clock_timestamp())) AS delay
-    FROM chat_usage_limits WHERE key = 'sefaria:pause' AND resets_at > clock_timestamp()
+    FROM chat_usage_limits WHERE key = $3 AND resets_at > clock_timestamp()
   ), admitted AS (
     INSERT INTO chat_usage_limits AS q (key, used, resets_at)
     SELECT $1, 1, clock_timestamp() + interval '10 seconds' WHERE NOT EXISTS (SELECT FROM pause)
@@ -47,7 +47,7 @@ export async function reserve(client: Client, group: Group): Promise<number> {
       resets_at = CASE WHEN q.resets_at <= clock_timestamp() THEN excluded.resets_at ELSE q.resets_at END
     WHERE q.resets_at <= clock_timestamp() OR q.used < $2 RETURNING used
   ) SELECT coalesce((SELECT delay FROM pause), CASE WHEN EXISTS (SELECT FROM admitted) THEN 0 ELSE 10 END) AS wait`,
-    [`sefaria:${group}`, limits[group]]);
+    [`sefaria:${group}`, limits[group], `sefaria:pause:${group}`]);
   return Number(result.rows[0].wait);
 }
 
@@ -68,20 +68,40 @@ async function coordinate(action: (client: Client) => Promise<number | void>) {
 }
 
 export class SefariaGuard {
-  private budgets = new Map<Group, { end: number; used: number }>();
+  private groups = new Map<Group, GroupGuard>();
+
+  private forGroup(group: Group) {
+    let guard = this.groups.get(group);
+    if (!guard) {
+      guard = new GroupGuard(group);
+      this.groups.set(group, guard);
+    }
+    return guard;
+  }
+
+  admit(group: Group) { return this.forGroup(group).admit(); }
+  finish(group: Group, status: number, retryAfter?: string | null) {
+    return this.forGroup(group).finish(status, retryAfter);
+  }
+}
+
+class GroupGuard {
+  constructor(private readonly group: Group) {}
+  private bucket = { end: 0, used: 0 };
   private until = 0;
   private probing = false;
   private failures: number[] = [];
   private strikes = 0;
 
-  async admit(group: Group) {
+  async admit() {
+    const group = this.group;
     const now = Date.now();
     if (this.until > now) return Math.ceil((this.until - now) / 1000);
     if (this.probing) return 5;
-    let bucket = this.budgets.get(group);
-    if (!bucket || now >= bucket.end) {
+    let bucket = this.bucket;
+    if (now >= bucket.end) {
       bucket = { end: now + 10_000, used: 0 };
-      this.budgets.set(group, bucket);
+      this.bucket = bucket;
     }
     if (++bucket.used > limits[group]) return Math.ceil((bucket.end - now) / 1000);
     // After a pause, let one request per instance check for recovery.
@@ -94,7 +114,8 @@ export class SefariaGuard {
     return 0;
   }
 
-  finish(group: Group, status: number, retryAfter?: string | null) {
+  finish(status: number, retryAfter?: string | null) {
+    const group = this.group;
     const now = Date.now();
     const probe = this.probing;
     this.probing = false;
@@ -109,10 +130,10 @@ export class SefariaGuard {
     const seconds = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter)
       : Math.ceil((Date.parse(retryAfter || '') - now) / 1000) || 0;
     if (this.until <= now) this.strikes = Math.min(this.strikes + 1, 4);
-    const delay = Math.max((status === 429 ? 30 : 10) * 2 ** (this.strikes - 1), Number.isSafeInteger(seconds) ? seconds : 0);
+    const delay = Math.max((status === 429 ? 5 : 3) * 2 ** (this.strikes - 1), Number.isSafeInteger(seconds) ? seconds : 0);
     if (now + delay * 1000 > this.until) {
       this.until = now + delay * 1000;
-      void coordinate(client => sharePause(client, delay));
+      void coordinate(client => sharePause(client, group, delay));
     }
     return Math.ceil((this.until - now) / 1000);
   }

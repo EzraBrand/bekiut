@@ -35,6 +35,8 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Bavli reader recovery (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Dictionary rate limits no longer pause the text reader. The reader prioritizes the page you open, shows the wait time when requests are limited, and retries once automatically.</p>
           <h3 className="font-medium text-foreground mb-2">Text and dictionary availability (December 20)</h3>
           <p className="text-muted-foreground mb-4">Bekiut now pauses requests when Sefaria is overloaded. Recent dictionary results can still be available during interruptions, and Daf Yomi and the weekly Torah portion share a daily update.</p>
           <h3 className="font-medium text-foreground mb-2">Faster text downloads and reader recovery (December 20)</h3>

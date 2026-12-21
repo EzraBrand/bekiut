@@ -37,16 +37,15 @@ export function usePrefetchAdjacentPages(location: TalmudLocation, enabled = tru
     if (!enabled || prefetchPaused()) return;
     const prefetchWithDelay = (loc: TalmudLocation, delay: number) => {
       const timeoutId = setTimeout(() => {
-        if (prefetchPaused()) return;
+        if (prefetchPaused() || document.hidden || queryClient.isFetching({queryKey: ['/api/text']})) return;
         const queryKey = ['/api/text', loc.work, loc.tractate, loc.chapter, loc.folio, loc.side];
         
         const existingData = queryClient.getQueryData(queryKey);
         if (!existingData) {
-          queryClient.prefetchQuery({
-            queryKey,
-            queryFn: () => sefariaAPI.getText(loc),
-            staleTime: 5 * 60 * 1000,
-          });
+          // Don't coalesce a foreground navigation with a cache-only miss.
+          void sefariaAPI.getText(loc, true).then(text => {
+            if (text && !queryClient.getQueryState(queryKey)) queryClient.setQueryData(queryKey, text);
+          }).catch(() => { /* Optional cache warming never retries. */ });
         }
       }, delay);
       return timeoutId;

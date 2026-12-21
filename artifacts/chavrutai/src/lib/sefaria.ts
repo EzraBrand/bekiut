@@ -11,24 +11,29 @@ function retryAfterMs(header: string | null) {
 }
 
 export class TextLoadError extends Error {
+  readonly retryAt: number;
   constructor(readonly status: number, readonly wait: number) {
-    super(status === 429 ? "Sefaria is limiting requests. Please wait before retrying."
+    super(status === 429 ? "Text requests are temporarily limited."
       : "Unable to load this page. Please try again.");
+    this.retryAt = Date.now() + textRetryDelay(0, this);
   }
 }
 
-// Only foreground queries retry. Long server-requested delays go straight to
-// the manual retry UI rather than keeping a reader on a loading screen.
+// One foreground retry. Avoid overflowing the browser's signed timer range.
 export function retryText(attempt: number, error: Error) {
   if (attempt >= 1) return false;
   if (error instanceof TextLoadError) {
+    if (error.status === 429 || (error.status === 503 && error.wait > 0)) {
+      return error.wait <= 2_147_483_647;
+    }
     return error.wait === 0 && [408, 500, 502, 504].includes(error.status);
   }
   return error instanceof TypeError; // fetch network error
 }
 
 export function textRetryDelay(attempt: number, error: Error) {
-  const initial = error instanceof TextLoadError && error.status === 429 ? 3000 : 1000;
+  if (error instanceof TextLoadError && error.status === 429) return error.wait || 5000;
+  const initial = 1000;
   return Math.max(initial * 2 ** attempt, error instanceof TextLoadError ? error.wait : 0);
 }
 
@@ -39,12 +44,16 @@ export interface SefariaAPI {
 }
 
 class SefariaAPIClient implements SefariaAPI {
-  async getText(location: TalmudLocation): Promise<TalmudText> {
+  getText(location: TalmudLocation): Promise<TalmudText>;
+  getText(location: TalmudLocation, cacheOnly: true): Promise<TalmudText | null>;
+  async getText(location: TalmudLocation, cacheOnly = false): Promise<TalmudText | null> {
     const params = new URLSearchParams({
       work: location.work, tractate: location.tractate,
       chapter: String(location.chapter), folio: String(location.folio), side: location.side,
     });
+    if (cacheOnly) params.set("cacheOnly", "1");
     const response = await fetch(`/api/text?${params}`, { credentials: "include" });
+    if (cacheOnly && response.status === 204) return null;
     if (!response.ok) {
       const wait = retryAfterMs(response.headers.get("Retry-After"));
       if (response.status === 429 || response.status >= 500) {

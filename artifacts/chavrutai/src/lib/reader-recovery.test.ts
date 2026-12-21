@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { Window } from 'happy-dom';
+import { QueryClient } from '@tanstack/react-query';
 import { offerChunkRefresh } from './chunk-recovery';
 import { prefetchPaused, retryText, sefariaAPI, TextLoadError, textRetryDelay } from './sefaria';
 
@@ -27,15 +28,46 @@ it('bounds retries and pauses prefetch on a rate limit', async () => {
   expect(prefetchPaused()).toBe(false);
   const limited = new TextLoadError(429, 5000);
   expect(textRetryDelay(0, limited)).toBe(5000);
-  expect(textRetryDelay(1, limited)).toBeGreaterThan(5000);
-  expect(retryText(0, limited)).toBe(false);
-  expect(retryText(0, new TextLoadError(429, 0))).toBe(false);
+  expect(retryText(0, limited)).toBe(true);
+  expect(retryText(1, limited)).toBe(false);
+  expect(retryText(0, new TextLoadError(429, 0))).toBe(true);
+  expect(textRetryDelay(0, new TextLoadError(429, 0))).toBe(5000);
   expect(retryText(0, new TextLoadError(503, 0))).toBe(false);
   expect(retryText(0, new TextLoadError(502, 0))).toBe(true);
   expect(retryText(1, new TextLoadError(502, 0))).toBe(false);
   expect(retryText(2, limited)).toBe(false);
   expect(retryText(0, new TextLoadError(404, 0))).toBe(false);
-  expect(retryText(0, new TextLoadError(429, 60000))).toBe(false);
+  expect(retryText(0, new TextLoadError(429, 60000))).toBe(true);
+  expect(textRetryDelay(0, new TextLoadError(429, 60000))).toBe(60000);
+});
+
+it('waits for Retry-After before recovering the open folio automatically', async () => {
+  vi.useFakeTimers();
+  const client = new QueryClient();
+  const fetch = vi.fn().mockResolvedValueOnce(new Response(null, {status: 429, headers: {'Retry-After':'18'}}))
+    .mockResolvedValueOnce(Response.json({englishText:'From when?'}));
+  vi.stubGlobal('fetch', fetch);
+  const queryKey = ['reader-recovery'];
+  const result = client.fetchQuery({
+    queryKey, queryFn: () => sefariaAPI.getText(page), retry: retryText, retryDelay: textRetryDelay,
+  });
+  await vi.advanceTimersByTimeAsync(17_999);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(client.getQueryState(queryKey)?.fetchFailureReason).toMatchObject({status:429, wait:18000});
+  await vi.advanceTimersByTimeAsync(1);
+  await expect(result).resolves.toHaveProperty('englishText', 'From when?');
+  expect(fetch).toHaveBeenCalledTimes(2);
+  client.clear();
+});
+
+it('does not mistake a speculative miss for a foreground result', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(new Response(null, { status: 204 }))
+    .mockResolvedValueOnce(Response.json({englishText:'From when?'}));
+  vi.stubGlobal('fetch', fetch);
+  await expect(sefariaAPI.getText(page, true)).resolves.toBeNull();
+  expect(fetch.mock.calls[0][0]).toContain('cacheOnly=1');
+  await expect(sefariaAPI.getText(page)).resolves.toHaveProperty('englishText');
+  expect(fetch.mock.calls[1][0]).not.toContain('cacheOnly');
 });
 
 it('offers a single user-controlled refresh even after repeated chunk errors', () => {

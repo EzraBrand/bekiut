@@ -17,23 +17,25 @@ it('summarizes identical failures without logging each request', () => {
   expect(logger.warn).toHaveBeenLastCalledWith({counts:{'text:429':100}}, expect.any(String));
 });
 
-it('coalesces GETs, honors Retry-After across routes and probes once before recovery', async () => {
+it('coalesces GETs, honors Retry-After within a group and probes once before recovery', async () => {
   vi.useFakeTimers();
   const upstream = vi.fn().mockResolvedValueOnce(new Response('', { status: 429, headers: {'Retry-After':'75'} }))
+    .mockResolvedValueOnce(Response.json(['Arakhin 34a']))
     .mockResolvedValueOnce(Response.json(['recovered'])).mockResolvedValueOnce(Response.json(['ok']));
   vi.stubGlobal('fetch', upstream);
   const url = 'https://www.sefaria.org/api/';
   const pair = await Promise.all([fetchSefaria(url+'words/a'), fetchSefaria(url+'words/a')]);
   expect(pair.map(r => r.status)).toEqual([429,429]);
   vi.advanceTimersByTime(60_000);
-  expect((await fetchSefaria(url+'texts/b')).headers.get('Retry-After')).toBe('15');
-  expect(upstream).toHaveBeenCalledTimes(1);
+  expect(await (await fetchSefaria(url+'texts/Arakhin.34a')).json()).toEqual(['Arakhin 34a']);
+  expect((await fetchSefaria(url+'words/b')).headers.get('Retry-After')).toBe('15');
+  expect(upstream).toHaveBeenCalledTimes(2);
   vi.advanceTimersByTime(15_001);
-  const [probe, other] = await Promise.all([fetchSefaria(url+'texts/b'),fetchSefaria(url+'words/c')]);
+  const [probe, other] = await Promise.all([fetchSefaria(url+'words/b'),fetchSefaria(url+'words/c')]);
   expect(await probe.json()).toEqual(['recovered']);
   expect(other.status).toBe(429);
   expect((await fetchSefaria(url+'words/c')).ok).toBe(true);
-  expect(upstream).toHaveBeenCalledTimes(3);
+  expect(upstream).toHaveBeenCalledTimes(4);
 });
 
 it('opens on recent failures, increases the delay for failed probes and ignores 404s', async () => {
@@ -43,10 +45,11 @@ it('opens on recent failures, increases the delay for failed probes and ignores 
     expect(await gate.admit('text')).toBe(0);
     gate.finish('text', status);
   }
-  expect(await gate.admit('calendar')).toBe(10);
+  expect(await gate.admit('calendar')).toBe(0);
+  expect(await gate.admit('text')).toBe(3);
   vi.advanceTimersByTime(10_000);
-  expect(await gate.admit('search')).toBe(0);
-  expect(gate.finish('search',429,'0')).toBe(60);
+  expect(await gate.admit('text')).toBe(0);
+  expect(gate.finish('text',429,'0')).toBe(10);
 });
 
 it('limits dictionary work separately without charging reader requests', async () => {
@@ -81,9 +84,10 @@ describe.skipIf(!process.env.DATABASE_URL)('shared production admission SQL', ()
       for (let i=0;i<4;i++) expect(await reserve(client,'calendar')).toBe(0);
       expect(await reserve(client,'calendar')).toBe(10);
       expect(await reserve(client,'text')).toBe(0);
-      await sharePause(client,80);
-      await sharePause(client,10);
+      await sharePause(client,'dictionary',80);
+      await sharePause(client,'dictionary',10);
       expect(await reserve(client,'dictionary')).toBeGreaterThan(70);
+      expect(await reserve(client,'text')).toBe(0);
       await client.query("UPDATE pg_temp.chat_usage_limits SET resets_at=clock_timestamp()-interval '1 second'");
       expect(await reserve(client,'calendar')).toBe(0);
     } finally {

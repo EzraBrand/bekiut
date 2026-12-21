@@ -52,6 +52,11 @@ export function createTalmudRouter(): Router {
       
       let text = await storage.getText(work, tractate, chapter, folio, side);
       res.locals.cacheOutcome = text ? "hit" : "miss";
+      // Speculative navigation must never spend the reader's upstream budget.
+      if (!text && req.query.cacheOnly === "1") {
+        res.set("Cache-Control", "no-store").status(204).end();
+        return;
+      }
       
       if (!text) {
         const cacheKey = `${work}:${tractate}:${chapter}:${folio}:${side}`;

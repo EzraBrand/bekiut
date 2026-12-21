@@ -25,6 +25,31 @@ import { getOpeningDescription } from "@workspace/text-processing";
 import NotFound from "@/pages/not-found";
 import { trackPublishingEvent } from "@/lib/publishing-analytics";
 
+function ReaderRetry({ error, automatic, retry }: { error: Error; automatic: boolean; retry: () => void }) {
+  const until = error instanceof TextLoadError && (error.status === 429 || error.wait > 0)
+    ? error.retryAt : 0;
+  const [now, setNow] = useState(Date.now);
+  const seconds = Math.max(0, Math.ceil((until - now) / 1000));
+  useEffect(() => {
+    if (!seconds) return;
+    const timer = setTimeout(() => setNow(Date.now()), Math.min(1000, Math.max(0, until - Date.now())));
+    return () => clearTimeout(timer);
+  }, [now, seconds, until]);
+  return (
+    <Alert className="mb-6">
+      <AlertCircle className="h-4 w-4" />
+      <AlertDescription>
+        {error instanceof TextLoadError ? error.message : "Failed to load text."}{" "}
+        {automatic ? (seconds ? `Retrying automatically in ${seconds}s.` : "Retrying…") : (
+          <Button variant="outline" size="sm" disabled={seconds > 0} onClick={retry} className="ml-2">
+            {seconds ? `Retry in ${seconds}s` : "Retry"}
+          </Button>
+        )}
+      </AlertDescription>
+    </Alert>
+  );
+}
+
 export default function TractateView() {
   const { tractate, folio } = useParams<{ tractate: string; folio: string }>();
   const [location, setLocation] = useLocation();
@@ -82,6 +107,8 @@ export default function TractateView() {
   const { 
     data: text, 
     isLoading, 
+    failureReason,
+    isFetching,
     error, 
     refetch 
   } = useQuery({
@@ -91,7 +118,9 @@ export default function TractateView() {
     retry: retryText,
     retryDelay: textRetryDelay,
   });
-  usePrefetchAdjacentPages(talmudLocation, !!text && !error);
+  const waiting = isFetching && failureReason instanceof TextLoadError &&
+    (failureReason.status === 429 || failureReason.wait > 0) ? failureReason : null;
+  usePrefetchAdjacentPages(talmudLocation, !!text && !error && !isFetching);
 
   // SEO: once the text loads, describe the page by its opening sentence —
   // the same snippet the server sends crawlers — instead of the generic
@@ -248,25 +277,11 @@ export default function TractateView() {
         <BreadcrumbNavigation items={breadcrumbHelpers.tractateView(talmudLocation.tractate, talmudLocation.folio, talmudLocation.side)} />
 
         {/* Error State */}
-        {error && (
-          <Alert className="mb-6 border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription>
-              {error instanceof TextLoadError ? error.message : "Failed to load text. Please try again."}
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => refetch()} 
-                className="ml-2"
-              >
-                Retry
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
+        {waiting ? <ReaderRetry error={waiting} automatic retry={refetch} /> :
+          error && !isFetching && <ReaderRetry error={error} automatic={false} retry={refetch} />}
 
         {/* Loading State */}
-        {isLoading && (
+        {isLoading && !waiting && (
           <div className="space-y-4 mb-6">
             <div className="h-4 bg-muted rounded animate-pulse"></div>
             <div className="h-4 bg-muted rounded animate-pulse w-3/4"></div>
