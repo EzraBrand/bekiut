@@ -7,7 +7,7 @@ export const useAnalytics = () => {
   
   useEffect(() => {
     if (location !== prevLocationRef.current) {
-      // Retain navigation scroll behavior; Replit handles pageview tracking.
+      // Retain navigation scroll behavior; lib/analytics.ts starts the page counter.
       // Scroll to top on page navigation unless there's an anchor tag
       if (!window.location.hash) {
         window.scrollTo(0, 0);

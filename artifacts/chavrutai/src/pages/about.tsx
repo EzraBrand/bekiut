@@ -564,19 +564,6 @@ export default function About() {
                   </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="ai">
-                  <AccordionTrigger className="text-left">
-                    Where is the AI?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    The AI features are still in beta. You can try the beta version on the{" "}
-                    <Link href="/sugya-viewer" className="text-primary hover:underline">
-                      Sugya Viewer page
-                    </Link>
-                    . After you select a page (or range), the AI chat option will appear there.
-                  </AccordionContent>
-                </AccordionItem>
-
                 <AccordionItem value="roadmap">
                   <AccordionTrigger className="text-left">
                     What major features are on the roadmap?
