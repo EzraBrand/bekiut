@@ -14,7 +14,7 @@ const EXPORT_URL = "https://storage.googleapis.com/sefaria-export/json/Talmud/Ba
 const KNOWN_GAPS = ["Nazir 33b"];
 const PARALLEL_TRACTATES = 4;
 
-async function download(url: string): Promise<any> {
+export async function download(url: string): Promise<any> {
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(45_000) });

@@ -1,11 +1,12 @@
-// Assembles cloudflare-trial/dist: the built app, the sitemaps, the text of each
-// Talmud page, and one small file of crawler content for each. The crawler content comes from the
+// Assembles cloudflare-trial/dist: the built app, the sitemaps, the texts, and
+// one small file of crawler content for each Talmud page. The crawler content comes from the
 // live site's own code (renderSeoEnhancement), so it is not written twice, and
 // the Worker does not spend its 10 ms of CPU time on it.
 import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { renderSeoEnhancement } from "../artifacts/api-server/src/routes/seo";
 import { sitemapRoutes } from "../artifacts/api-server/src/routes/sitemaps";
+import { writeChapterFiles } from "./chapter-files.mts";
 import { writeTalmudFiles } from "./talmud-files.mts";
 
 const here = import.meta.dirname;
@@ -33,6 +34,7 @@ function renderSitemap(route: string): string {
 await rm(dist, { recursive: true, force: true });
 await cp(app, dist, { recursive: true });
 await writeTalmudFiles(dist);
+await writeChapterFiles(dist);
 
 const talmudPaths = new Set<string>(["/", "/talmud"]);
 for (const route of Object.keys(sitemapRoutes)) {

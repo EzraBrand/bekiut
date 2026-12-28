@@ -19,6 +19,12 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  if (method === "GET" && /^\/api\/(bible|mishnah|yerushalmi|rambam)\//.test(url)) {
+    const { storedAnswer } = await import("./stored-texts");
+    const answer = await storedAnswer(url);
+    if (answer) return Response.json(answer);
+  }
+
   const res = await fetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},

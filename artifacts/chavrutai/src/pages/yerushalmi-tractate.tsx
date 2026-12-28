@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/layout/page-shell";
 import { useSEO } from "@/hooks/use-seo";
+import { apiRequest } from "@/lib/queryClient";
 import { getStaticSEO, getYerushalmiTractateSEO } from "@workspace/shared-data/seo-data";
 import { BreadcrumbNavigation } from "@/components/navigation/breadcrumb-navigation";
 import {
@@ -30,7 +31,7 @@ export default function YerushalmiTractate() {
 
   const { data: shapeData } = useQuery<{ shapes: number[][] }>({
     queryKey: ["/api/yerushalmi", tractateParam, "shape"],
-    queryFn: () => fetch(`/api/yerushalmi/${tractateParam}/shape`).then(r => r.json()),
+    queryFn: () => apiRequest("GET", `/api/yerushalmi/${encodeURIComponent(tractateParam)}/shape`).then(r => r.json()),
     enabled: !!tractateParam && !!tractateDisplayName,
     staleTime: Infinity,
   });
