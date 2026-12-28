@@ -12,6 +12,7 @@ export interface BibleVerse {
 }
 
 export interface BibleText {
+  editions?: import("@/components/chapter-attribution").ChapterEditions;
   work: "Bible";
   book: string;
   chapter: number;

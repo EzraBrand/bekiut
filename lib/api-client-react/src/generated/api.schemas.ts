@@ -41,6 +41,15 @@ query: string;
 rid?: string;
 };
 
+export type GetDafYomi200 = {
+  titleEn: string;
+  titleHe: string;
+  ref: string;
+  url: string;
+  date: string;
+  href: string;
+};
+
 export type GetWeeklyParsha200 = {
   titleEn: string;
   titleHe: string;

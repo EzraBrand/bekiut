@@ -22,6 +22,7 @@ import type {
 
 import type {
   BenYehudaEntry,
+  GetDafYomi200,
   GetWeeklyParsha200,
   HealthStatus,
   SearchBenYehudaParams
@@ -162,6 +163,107 @@ export function useSearchBenYehuda<TData = Awaited<ReturnType<typeof searchBenYe
 
 
 
+export const getGetDafYomiUrl = () => {
+
+
+
+
+  return `/api/daf-yomi`
+}
+
+/**
+ * @summary Daily study page for the Jerusalem civil date
+ */
+export const getDafYomi = async ( options?: Parameters<typeof customFetch>[1]): Promise<GetDafYomi200> => {
+
+  return customFetch<GetDafYomi200>(getGetDafYomiUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDafYomiQueryKey = () => {
+    return [
+    `/api/daf-yomi`
+    ] as const;
+    }
+
+
+export const getGetDafYomiQueryOptions = <TData = Awaited<ReturnType<typeof getDafYomi>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDafYomiQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDafYomi>>> = ({ signal }) => getDafYomi({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDafYomiQueryResult = NonNullable<Awaited<ReturnType<typeof getDafYomi>>>
+export type GetDafYomiQueryError = ErrorType<void>
+
+
+export function useGetDafYomi<TData = Awaited<ReturnType<typeof getDafYomi>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDafYomi>>,
+          TError,
+          Awaited<ReturnType<typeof getDafYomi>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDafYomi<TData = Awaited<ReturnType<typeof getDafYomi>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDafYomi>>,
+          TError,
+          Awaited<ReturnType<typeof getDafYomi>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDafYomi<TData = Awaited<ReturnType<typeof getDafYomi>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Daily study page for the Jerusalem civil date
+ */
+
+export function useGetDafYomi<TData = Awaited<ReturnType<typeof getDafYomi>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDafYomi>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDafYomiQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getGetWeeklyParshaUrl = () => {
 
 
@@ -171,7 +273,7 @@ export const getGetWeeklyParshaUrl = () => {
 }
 
 /**
- * @summary Weekly Torah portion from Sefaria's Israel calendar
+ * @summary Upcoming Shabbat Torah reading in Israel, calculated locally
  */
 export const getWeeklyParsha = async ( options?: Parameters<typeof customFetch>[1]): Promise<GetWeeklyParsha200> => {
 
@@ -242,7 +344,7 @@ export function useGetWeeklyParsha<TData = Awaited<ReturnType<typeof getWeeklyPa
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Weekly Torah portion from Sefaria's Israel calendar
+ * @summary Upcoming Shabbat Torah reading in Israel, calculated locally
  */
 
 export function useGetWeeklyParsha<TData = Awaited<ReturnType<typeof getWeeklyParsha>>, TError = ErrorType<void>>(

@@ -1,0 +1,2460 @@
+{
+  "titles": {
+    "torat363": [
+      "Torat Emet 363",
+      "CC-BY-NC"
+    ],
+    "torat370": [
+      "Torat Emet 370",
+      "CC-BY-NC"
+    ],
+    "wiki": [
+      "Wikisource Mishneh Torah",
+      "CC-BY-SA"
+    ],
+    "touger": [
+      "Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007",
+      "CC-BY-NC"
+    ],
+    "nataf": [
+      "Sefaria Edition. Translated by R. Francis Nataf, 2019",
+      "CC-BY"
+    ],
+    "gugHe": [
+      "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "CC-BY"
+    ],
+    "gugEn": [
+      "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "CC-BY"
+    ]
+  },
+  "books": {
+    "Mishneh Torah, Transmission of the Oral Law": {
+      "digest": "3bf6858d312ed6f382fbdbf95e31f02313ff9a27d75001787499aa64221c7070",
+      "count": 1,
+      "bytes": 20592,
+      "counts": [
+        45
+      ],
+      "he": "wiki",
+      "en": "touger"
+    },
+    "Mishneh Torah, Positive Mitzvot": {
+      "digest": "b8023e717d2f8a3b62fe2741ceb4756769a055bbff164a20c418e7dd2d2d2fb9",
+      "count": 1,
+      "bytes": 21748,
+      "counts": [
+        248
+      ],
+      "he": "wiki",
+      "en": "touger"
+    },
+    "Mishneh Torah, Negative Mitzvot": {
+      "digest": "ce4d4d405634e6f27f30f325021740e16eb12db5ee861ad227205594a763d397",
+      "count": 1,
+      "bytes": 32078,
+      "counts": [
+        370
+      ],
+      "he": "wiki",
+      "en": "touger"
+    },
+    "Mishneh Torah, Foundations of the Torah": {
+      "digest": "d07e0be585c20192be28718ad15344f052b00520d0cd22961029ed7cd85377ea",
+      "count": 10,
+      "bytes": 58191,
+      "counts": [
+        12,
+        12,
+        11,
+        13,
+        11,
+        9,
+        7,
+        3,
+        5,
+        5
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Human Dispositions": {
+      "digest": "08aaca6384b97f8b6c338e7fe204ba8ab9c8cd9a3ce42453d275c48bef7d54f6",
+      "count": 7,
+      "bytes": 87205,
+      "counts": [
+        7,
+        7,
+        3,
+        23,
+        13,
+        10,
+        8
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Torah Study": {
+      "digest": "3318437c97246af1bd999917cc68878ab90b4eea553a9b3460961639d35979a2",
+      "count": 6,
+      "bytes": 95627,
+      "counts": [
+        13,
+        7,
+        13,
+        9,
+        13,
+        14,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Foreign Worship and Customs of the Nations": {
+      "digest": "5a16f03a53d9b674064f8202a9e19eae9652d0731a3ee6c571b65fc42b998a69",
+      "count": 12,
+      "bytes": 136249,
+      "counts": [
+        3,
+        10,
+        11,
+        16,
+        11,
+        10,
+        19,
+        12,
+        18,
+        6,
+        16,
+        16
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Repentance": {
+      "digest": "8ba273edb68af3f5b10c28601479557a5d0ea91dfef44939dd58d059d5af033b",
+      "count": 10,
+      "bytes": 54714,
+      "counts": [
+        4,
+        11,
+        14,
+        6,
+        5,
+        5,
+        8,
+        8,
+        2,
+        6
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Reading the Shema": {
+      "digest": "4906e913a18c8a7ef04e89c72d1c52269014fa3196cc9a130a73ff2e585dfcc8",
+      "count": 4,
+      "bytes": 61513,
+      "counts": [
+        13,
+        17,
+        19,
+        8
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Prayer and the Priestly Blessing": {
+      "digest": "02660eb38388fbf24e52e693703a58c3dc288d7208ee376bcb18db8edf191f8d",
+      "count": 15,
+      "bytes": 207118,
+      "counts": [
+        10,
+        19,
+        11,
+        19,
+        15,
+        10,
+        18,
+        12,
+        14,
+        16,
+        21,
+        24,
+        25,
+        14,
+        12
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll": {
+      "digest": "a164e683a6149d72e8deb880bfcfafbb9115a010fde38f59d0ceca78727da886",
+      "count": 10,
+      "bytes": 136177,
+      "counts": [
+        20,
+        11,
+        19,
+        26,
+        11,
+        13,
+        16,
+        4,
+        15,
+        11
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Fringes": {
+      "digest": "a61f78f1bbf687599ef704676d54135a7eb8eb5687a722107ab321c0aaddaf87",
+      "count": 3,
+      "bytes": 30503,
+      "counts": [
+        18,
+        9,
+        12
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Blessings": {
+      "digest": "3400380cbb163f45ce07736c2fc3ef82ec98eb9e6e33d09f075f7b67cf0dc5a5",
+      "count": 11,
+      "bytes": 115479,
+      "counts": [
+        20,
+        14,
+        13,
+        12,
+        17,
+        20,
+        15,
+        16,
+        9,
+        26,
+        16
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Circumcision": {
+      "digest": "ca1311c79fc6c21c3d843bf3e67a8d227220237355946e90a41c4956949cd3db",
+      "count": 3,
+      "bytes": 32555,
+      "counts": [
+        18,
+        10,
+        9
+      ],
+      "he": "torat370",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sabbath": {
+      "digest": "ac367f4f0f45be91821e555e717c1b5639980b4ff57119d50d6bdb1196c13de6",
+      "count": 30,
+      "bytes": 537477,
+      "counts": [
+        19,
+        25,
+        22,
+        6,
+        21,
+        25,
+        9,
+        16,
+        20,
+        25,
+        17,
+        19,
+        22,
+        24,
+        22,
+        24,
+        36,
+        28,
+        26,
+        14,
+        36,
+        33,
+        28,
+        13,
+        26,
+        23,
+        17,
+        19,
+        29,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Eruvin": {
+      "digest": "e02435c06130e109f69de0bb17e0123714f9d9ec5f86dd345a16e0fe5b0bd762",
+      "count": 8,
+      "bytes": 102936,
+      "counts": [
+        22,
+        16,
+        25,
+        27,
+        24,
+        24,
+        10,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Rest on the Tenth of Tishrei": {
+      "digest": "e5dfdf0b9ca181e392252674822c36646837c021ea4eabc29e3249a1d872a6ff",
+      "count": 3,
+      "bytes": 22379,
+      "counts": [
+        7,
+        11,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Rest on a Holiday": {
+      "digest": "c8286ae70b360045c264006a7da0e3860313ff14a9d1f2aaf869aabefa89ede3",
+      "count": 8,
+      "bytes": 122216,
+      "counts": [
+        24,
+        18,
+        17,
+        26,
+        20,
+        24,
+        25,
+        21
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Leavened and Unleavened Bread": {
+      "digest": "8e35a7695a6bee46eded6e3d883e9d08d0bf093efc57a68853c115785045a5a9",
+      "count": 9,
+      "bytes": 130831,
+      "counts": [
+        10,
+        19,
+        11,
+        12,
+        26,
+        12,
+        13,
+        14,
+        41
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Shofar, Sukkah and Lulav": {
+      "digest": "28f1d489c3dda827a83e5d939a157a4dcc5182824cc017dcae488c0131cf69dc",
+      "count": 8,
+      "bytes": 145202,
+      "counts": [
+        8,
+        10,
+        13,
+        16,
+        25,
+        16,
+        27,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sheqel Dues": {
+      "digest": "3a7889fe0b1b95c19ada2e6d4069abf6df4bab260f1f2d54d85600e6cd78abba",
+      "count": 4,
+      "bytes": 36472,
+      "counts": [
+        10,
+        10,
+        15,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sanctification of the New Month": {
+      "digest": "9815d2218dfbc5dc439478da76ca0304cae0230ad05cc3c367679e1dcced5589",
+      "count": 19,
+      "bytes": 134123,
+      "counts": [
+        8,
+        10,
+        19,
+        17,
+        13,
+        15,
+        8,
+        10,
+        8,
+        7,
+        17,
+        2,
+        11,
+        6,
+        9,
+        19,
+        24,
+        16,
+        16
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Fasts": {
+      "digest": "7dd8a2795bc6ad19a4c64337f538a9146106175107b7cb5a24ccecbe0908dee5",
+      "count": 5,
+      "bytes": 69048,
+      "counts": [
+        17,
+        18,
+        11,
+        19,
+        19
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Scroll of Esther and Hanukkah": {
+      "digest": "55b7309dc7f1b5dd7a752ab0c29363b9df08ddadb0abcf15fe1e5b002302f231",
+      "count": 4,
+      "bytes": 40968,
+      "counts": [
+        14,
+        18,
+        14,
+        14
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Marriage": {
+      "digest": "3f127cb41f5bf5ffa56612604d7a5d4679732cbe484c568e5d34757876927a6b",
+      "count": 25,
+      "bytes": 297085,
+      "counts": [
+        8,
+        27,
+        24,
+        22,
+        29,
+        18,
+        23,
+        6,
+        31,
+        19,
+        17,
+        24,
+        20,
+        24,
+        20,
+        31,
+        19,
+        28,
+        22,
+        14,
+        18,
+        35,
+        18,
+        25,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Divorce": {
+      "digest": "874535274715893063abd491ad9318d04bff0b08f5c5d9747789406cbae01d09",
+      "count": 13,
+      "bytes": 196044,
+      "counts": [
+        28,
+        20,
+        19,
+        25,
+        18,
+        30,
+        24,
+        24,
+        41,
+        23,
+        28,
+        24,
+        29
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Levirate Marriage and Release": {
+      "digest": "6589339c086621960226d5531472e20af9038df114e9cd92f1fbcaf20a4560b5",
+      "count": 8,
+      "bytes": 106533,
+      "counts": [
+        23,
+        21,
+        19,
+        35,
+        30,
+        31,
+        22,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Virgin Maiden": {
+      "digest": "0627b89d3be3ce76e594c27a4cf65ed2248df54fec4a1fb2514a3aa88dddbdf1",
+      "count": 3,
+      "bytes": 25267,
+      "counts": [
+        15,
+        17,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Woman Suspected of Infidelity": {
+      "digest": "3d08baf02cd1ea438ee8fe79402c4178c8cfca3efcb02847df83f8a30e81e701",
+      "count": 4,
+      "bytes": 41163,
+      "counts": [
+        20,
+        16,
+        24,
+        19
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Forbidden Intercourse": {
+      "digest": "b82927fb8328949571b79b9145f3369c82ecb212d5c7121f47b9039cc13e6c70",
+      "count": 22,
+      "bytes": 267604,
+      "counts": [
+        23,
+        14,
+        17,
+        22,
+        25,
+        23,
+        24,
+        22,
+        39,
+        21,
+        19,
+        25,
+        18,
+        19,
+        33,
+        13,
+        21,
+        30,
+        23,
+        20,
+        32,
+        21
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Forbidden Foods": {
+      "digest": "354aa2c235b38cba929999e8f8cbc971060b37c2fff06adc4c2681af4c9d9461",
+      "count": 17,
+      "bytes": 227452,
+      "counts": [
+        24,
+        24,
+        24,
+        22,
+        15,
+        21,
+        21,
+        18,
+        28,
+        24,
+        26,
+        29,
+        28,
+        19,
+        34,
+        35,
+        32
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Ritual Slaughter": {
+      "digest": "491d7349eb03a92281b4a26e68ded62a1916e8398f4853008fb80282af038bb3",
+      "count": 14,
+      "bytes": 133239,
+      "counts": [
+        29,
+        22,
+        25,
+        18,
+        12,
+        21,
+        21,
+        26,
+        21,
+        14,
+        15,
+        17,
+        21,
+        16
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Oaths": {
+      "digest": "3fd43b6b930dbb072fd5bfde44de3c6c717471a7d134a0149d1fcb31565f3b0d",
+      "count": 12,
+      "bytes": 91330,
+      "counts": [
+        13,
+        19,
+        11,
+        22,
+        22,
+        18,
+        16,
+        14,
+        19,
+        19,
+        20,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Vows": {
+      "digest": "935be75a76e4d028dd47ceeecef3e9996f90415e77fbb61b3c74185d18339eb5",
+      "count": 13,
+      "bytes": 120643,
+      "counts": [
+        30,
+        19,
+        12,
+        16,
+        16,
+        18,
+        17,
+        14,
+        23,
+        13,
+        26,
+        21,
+        25
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Nazariteship": {
+      "digest": "7ce2e8112ae2725c6ea438fcbea34bcc3cc87022ad066160cf0dfe374868377a",
+      "count": 10,
+      "bytes": 91659,
+      "counts": [
+        17,
+        22,
+        19,
+        17,
+        21,
+        20,
+        15,
+        20,
+        19,
+        14
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Appraisals and Devoted Property": {
+      "digest": "eb3a7c4225c56f8666e60293943b564a85d17fe6d7626c4afb367839e5251959",
+      "count": 8,
+      "bytes": 84125,
+      "counts": [
+        23,
+        13,
+        20,
+        28,
+        19,
+        34,
+        20,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Diverse Species": {
+      "digest": "9144d0db288180d3bea99357cdd9687e7b7cd8c6e88fccd4d6568caa899acae4",
+      "count": 10,
+      "bytes": 81186,
+      "counts": [
+        9,
+        17,
+        18,
+        16,
+        24,
+        16,
+        25,
+        14,
+        11,
+        32
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Gifts to the Poor": {
+      "digest": "f0881e3819c95bf72f2a3ec2f361b48b271388d0bae8ae74e99560b3612a67d1",
+      "count": 10,
+      "bytes": 95940,
+      "counts": [
+        15,
+        20,
+        23,
+        27,
+        27,
+        17,
+        15,
+        18,
+        19,
+        19
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Heave Offerings": {
+      "digest": "2ae33f1c56d36f81eb52839e4f2b61e5e90be59db88d145c2c4cc5be30a4faad",
+      "count": 15,
+      "bytes": 178633,
+      "counts": [
+        26,
+        17,
+        24,
+        21,
+        26,
+        19,
+        23,
+        16,
+        10,
+        26,
+        28,
+        22,
+        16,
+        21,
+        22
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Tithes": {
+      "digest": "457b97cfe89934f12a5fd867be17ea0d0bce69c32aa35deeba7b667a7fd41784",
+      "count": 14,
+      "bytes": 117254,
+      "counts": [
+        16,
+        8,
+        25,
+        18,
+        23,
+        22,
+        13,
+        9,
+        13,
+        13,
+        15,
+        18,
+        21,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Second Tithes and Fourth Year's Fruit": {
+      "digest": "7799682e427cf5d8d31be4311b4080f2dc856d0d37c1ad29ec4e395a9e4679b5",
+      "count": 11,
+      "bytes": 94910,
+      "counts": [
+        14,
+        16,
+        25,
+        22,
+        15,
+        16,
+        20,
+        15,
+        13,
+        21,
+        17
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary": {
+      "digest": "fda3914eec3ae8db5a47e1e22013d02c388b2799e4fe0f3bd30c9573d2c21e8b",
+      "count": 12,
+      "bytes": 112463,
+      "counts": [
+        16,
+        21,
+        14,
+        17,
+        15,
+        20,
+        13,
+        15,
+        22,
+        17,
+        30,
+        24
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sabbatical Year and the Jubilee": {
+      "digest": "941dc7f2f7fd8393ee22daab9ca25f83f5280f0332b165eec3ee1d4ce49aaf5d",
+      "count": 13,
+      "bytes": 121223,
+      "counts": [
+        22,
+        14,
+        11,
+        30,
+        23,
+        15,
+        22,
+        20,
+        30,
+        16,
+        21,
+        16,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, The Chosen Temple": {
+      "digest": "920ceced3b70bf2c871279f39ec2aebd65c4f1b024195bec3bd43981afa65db2",
+      "count": 8,
+      "bytes": 120039,
+      "counts": [
+        20,
+        18,
+        18,
+        13,
+        17,
+        16,
+        23,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein": {
+      "digest": "9282ed040b3a53dc2fe9fbc92c6d2bb311c3cd6f606e524bdf9458d3070ccdf1",
+      "count": 10,
+      "bytes": 86391,
+      "counts": [
+        19,
+        13,
+        11,
+        22,
+        17,
+        11,
+        20,
+        19,
+        11,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Admission into the Sanctuary": {
+      "digest": "d4feb36e2acbc03100020a339bc2f626215508fed341ba5ab6e2ed78e60ee35f",
+      "count": 9,
+      "bytes": 73527,
+      "counts": [
+        17,
+        12,
+        24,
+        18,
+        19,
+        12,
+        13,
+        17,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Things Forbidden on the Altar": {
+      "digest": "7f89a7fb68a74efa546252a34d57f67e0292580258edddb0f5b392fb0ecc7dad",
+      "count": 7,
+      "bytes": 59597,
+      "counts": [
+        12,
+        16,
+        15,
+        18,
+        13,
+        15,
+        11
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sacrificial Procedure": {
+      "digest": "185eef058b9707d5aa8a247f858fda15bda5251a2145e5c6fb1e3d9aa5d9a1a3",
+      "count": 19,
+      "bytes": 166831,
+      "counts": [
+        19,
+        15,
+        15,
+        11,
+        21,
+        23,
+        12,
+        21,
+        25,
+        23,
+        9,
+        23,
+        14,
+        17,
+        8,
+        17,
+        15,
+        18,
+        16
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Daily Offerings and Additional Offerings": {
+      "digest": "c8dd4988446f8513157c5cb42804f8e4302413857cdb357c8c9e79e2c3bc0ca5",
+      "count": 10,
+      "bytes": 92004,
+      "counts": [
+        12,
+        15,
+        22,
+        14,
+        16,
+        11,
+        25,
+        20,
+        13,
+        20
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sacrifices Rendered Unfit": {
+      "digest": "4794f6683bba1475ae3b1f01ddd026f77c8dab4b93aa328ba6c6899e3528c9dd",
+      "count": 19,
+      "bytes": 152657,
+      "counts": [
+        37,
+        26,
+        25,
+        27,
+        13,
+        24,
+        12,
+        11,
+        7,
+        5,
+        31,
+        18,
+        9,
+        10,
+        20,
+        11,
+        20,
+        24,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Service on the Day of Atonement": {
+      "digest": "bdfc32735ff342526397540586537e5269adf37ac14d3dd5571fd8dd7b22f439",
+      "count": 5,
+      "bytes": 27990,
+      "counts": [
+        8,
+        7,
+        11,
+        2,
+        28
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Trespass": {
+      "digest": "94f491787a84032e778624a07e0156f5be28ac31fa8e7048ac83dbc4c9da1d57",
+      "count": 8,
+      "bytes": 35317,
+      "counts": [
+        13,
+        16,
+        13,
+        11,
+        16,
+        13,
+        11,
+        8
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Paschal Offering": {
+      "digest": "3a7cc22b0a4fcb5bc73e0570f884c1301f440672c71e796a542ee286cf9d417d",
+      "count": 10,
+      "bytes": 45119,
+      "counts": [
+        20,
+        15,
+        9,
+        11,
+        9,
+        13,
+        9,
+        15,
+        9,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Festival Offering": {
+      "digest": "189d82430bb6a2d81e1414e9645f37b8e315a6c581e65bf6c11f582f0ccd37c8",
+      "count": 3,
+      "bytes": 14425,
+      "counts": [
+        11,
+        14,
+        7
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Firstlings": {
+      "digest": "08c99ae71dbf0c6c1ca1ed7fe2b6c24d2b555828bc784c15ae71016cf7459193",
+      "count": 8,
+      "bytes": 37716,
+      "counts": [
+        19,
+        19,
+        13,
+        21,
+        11,
+        16,
+        9,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Offerings for Unintentional Transgressions": {
+      "digest": "533bae9a16b6a516aad76b3e277d666f64b3b9d89e690c6db3da005649ac676a",
+      "count": 15,
+      "bytes": 62222,
+      "counts": [
+        5,
+        16,
+        12,
+        5,
+        7,
+        12,
+        12,
+        10,
+        13,
+        13,
+        9,
+        2,
+        6,
+        5,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Offerings for Those with Incomplete Atonement": {
+      "digest": "eba8dc61f5da4764722364b015899505cea35ed673725d4d09af398f45c4959f",
+      "count": 5,
+      "bytes": 20325,
+      "counts": [
+        13,
+        14,
+        7,
+        3,
+        11
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Substitution": {
+      "digest": "cad50170138b819a7ed3fe68aefd058fffa426e61d49398e294f97a37ee1eee2",
+      "count": 4,
+      "bytes": 16467,
+      "counts": [
+        21,
+        4,
+        7,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Defilement by a Corpse": {
+      "digest": "078e29c5c64b10ee74fee7a305a64a0fb9c58402575f40bb890f159cfe94eb80",
+      "count": 25,
+      "bytes": 99990,
+      "counts": [
+        15,
+        16,
+        15,
+        14,
+        14,
+        9,
+        7,
+        11,
+        12,
+        12,
+        12,
+        8,
+        8,
+        7,
+        5,
+        7,
+        6,
+        8,
+        6,
+        8,
+        11,
+        11,
+        4,
+        8,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Red Heifer": {
+      "digest": "f8e526e09e0865858dc7e878060085d317280bd2a34f69d0c5ca8b2f4326407c",
+      "count": 15,
+      "bytes": 62428,
+      "counts": [
+        15,
+        8,
+        4,
+        18,
+        7,
+        16,
+        11,
+        8,
+        18,
+        10,
+        7,
+        12,
+        12,
+        10,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Defilement by Leprosy": {
+      "digest": "fd129ae13c9320693f33d94aa8bbb03f21fb5916c8b8e33bd431308ddb355810",
+      "count": 16,
+      "bytes": 67542,
+      "counts": [
+        11,
+        9,
+        9,
+        11,
+        11,
+        7,
+        7,
+        14,
+        12,
+        12,
+        10,
+        13,
+        15,
+        15,
+        8,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Those Who Defile Bed or Seat": {
+      "digest": "61cf95ea64e3924ecc391425b64973ad5bd78522558e8907d2cf518067e1881b",
+      "count": 13,
+      "bytes": 54089,
+      "counts": [
+        16,
+        10,
+        9,
+        15,
+        9,
+        6,
+        8,
+        11,
+        5,
+        11,
+        12,
+        23,
+        8
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Other Sources of Defilement": {
+      "digest": "66a5f1ba8df8cdf6401092a757daa053728cdf69c1cc0e498cfc9231b92a3185",
+      "count": 20,
+      "bytes": 82961,
+      "counts": [
+        17,
+        12,
+        16,
+        14,
+        19,
+        16,
+        6,
+        13,
+        11,
+        10,
+        16,
+        16,
+        13,
+        12,
+        11,
+        10,
+        9,
+        16,
+        4,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Defilement of Foods": {
+      "digest": "0ce98e295310fdba325058e00aa1ad9182c54003b6cd18fa665edb8c267532fc",
+      "count": 16,
+      "bytes": 71821,
+      "counts": [
+        25,
+        28,
+        10,
+        16,
+        22,
+        19,
+        9,
+        19,
+        11,
+        17,
+        17,
+        12,
+        17,
+        17,
+        8,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Vessels": {
+      "digest": "6a13a96f24e47834a707d0d6edf7731943593e842ba1939cf8b4026ea5ee024c",
+      "count": 28,
+      "bytes": 111258,
+      "counts": [
+        13,
+        8,
+        8,
+        10,
+        12,
+        15,
+        15,
+        15,
+        16,
+        17,
+        24,
+        18,
+        14,
+        14,
+        19,
+        14,
+        7,
+        16,
+        16,
+        17,
+        12,
+        27,
+        11,
+        11,
+        20,
+        15,
+        18,
+        7
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Immersion Pools": {
+      "digest": "d1c6e2703c8412b8b1d29c4e9a4a435ecdb39f512107da8d969e6e6d11cd4d1d",
+      "count": 11,
+      "bytes": 47196,
+      "counts": [
+        12,
+        23,
+        26,
+        10,
+        9,
+        14,
+        12,
+        13,
+        18,
+        8,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Damages to Property": {
+      "digest": "eced922d0cc1611adf67c4512428ef1469e1a704be0cfd806db712157f70d603",
+      "count": 14,
+      "bytes": 110335,
+      "counts": [
+        11,
+        20,
+        15,
+        14,
+        10,
+        13,
+        13,
+        14,
+        14,
+        14,
+        13,
+        22,
+        27,
+        16
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Theft": {
+      "digest": "880bfe7fba1df567cb3710bb888212b3b5d35a764e008c223a15e2c666a8d4f4",
+      "count": 9,
+      "bytes": 37447,
+      "counts": [
+        18,
+        18,
+        17,
+        12,
+        12,
+        9,
+        12,
+        20,
+        13
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Robbery and Lost Property": {
+      "digest": "e74d03cc13b5492fb8fbfd87a7420b5de9a82537ea6ced97eadb8c4106c1d7d7",
+      "count": 18,
+      "bytes": 87607,
+      "counts": [
+        13,
+        16,
+        16,
+        17,
+        18,
+        16,
+        13,
+        14,
+        16,
+        12,
+        20,
+        15,
+        20,
+        13,
+        18,
+        11,
+        13,
+        14
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, One Who Injures a Person or Property": {
+      "digest": "77bf459594964ad3f315c96c3dcad1a5807ed1fb0f460ee25041b50ec22d17a6",
+      "count": 8,
+      "bytes": 43009,
+      "counts": [
+        19,
+        20,
+        11,
+        22,
+        13,
+        16,
+        19,
+        15
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Murderer and the Preservation of Life": {
+      "digest": "1c87eba5e4c896d276387c18b7f2c40b1ce29cbdd937ff2d147c2ecbef759bb6",
+      "count": 13,
+      "bytes": 57796,
+      "counts": [
+        16,
+        16,
+        13,
+        12,
+        14,
+        15,
+        15,
+        11,
+        17,
+        10,
+        16,
+        15,
+        14
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Sales": {
+      "digest": "f13ffea858939c4080b5bff23df1cc40a5860f040b9dca093a98a97a529d3051",
+      "count": 30,
+      "bytes": 122735,
+      "counts": [
+        20,
+        10,
+        18,
+        15,
+        14,
+        16,
+        14,
+        8,
+        7,
+        8,
+        18,
+        15,
+        18,
+        18,
+        13,
+        14,
+        9,
+        14,
+        10,
+        15,
+        23,
+        17,
+        15,
+        17,
+        9,
+        8,
+        11,
+        15,
+        18,
+        7
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Ownerless Property and Gifts": {
+      "digest": "c30025bdef36fbd3b2cf3d5b52c101fa46fd4b567ea217afd010ce8977236500",
+      "count": 12,
+      "bytes": 58462,
+      "counts": [
+        15,
+        18,
+        15,
+        14,
+        9,
+        24,
+        15,
+        27,
+        26,
+        15,
+        24,
+        17
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Neighbors": {
+      "digest": "ef7114c8f582d6aac45a8b58fa401b38ac06a9a5cc0505adc7d876eba06c1f0d",
+      "count": 14,
+      "bytes": 59142,
+      "counts": [
+        5,
+        18,
+        10,
+        11,
+        16,
+        14,
+        10,
+        9,
+        13,
+        8,
+        7,
+        17,
+        14,
+        5
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Agents and Partners": {
+      "digest": "6b8ab26cf8741ff995cd3bffe4a2f1b1fc5835e46ced54180a1e68d2459956b3",
+      "count": 10,
+      "bytes": 46160,
+      "counts": [
+        9,
+        9,
+        11,
+        5,
+        11,
+        5,
+        7,
+        7,
+        9,
+        6
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Slaves": {
+      "digest": "ea23ee37988c15be09d2212885e8adaba78a0c5cb064a872bb0114435a836d8a",
+      "count": 9,
+      "bytes": 43982,
+      "counts": [
+        10,
+        12,
+        15,
+        16,
+        17,
+        8,
+        9,
+        21,
+        8
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Hiring": {
+      "digest": "893d3c05e46828a322cc41e38e4401aad0683dda9c40cfcbac3d32f64ed9a6c5",
+      "count": 13,
+      "bytes": 60716,
+      "counts": [
+        6,
+        12,
+        10,
+        8,
+        8,
+        11,
+        8,
+        14,
+        11,
+        7,
+        9,
+        14,
+        7
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Borrowing and Deposit": {
+      "digest": "40e855b6c0af0b0e9891c6f67f21ea575666001082be4ca14b8d3afc0b027ec6",
+      "count": 8,
+      "bytes": 32714,
+      "counts": [
+        10,
+        11,
+        4,
+        9,
+        7,
+        5,
+        12,
+        6
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Creditor and Debtor": {
+      "digest": "163bef8a73fa3222fc8939ab18ba22452ffa8c9ff43cc69e75773e2b7adf883b",
+      "count": 27,
+      "bytes": 129418,
+      "counts": [
+        8,
+        8,
+        8,
+        14,
+        17,
+        8,
+        12,
+        15,
+        10,
+        6,
+        11,
+        11,
+        8,
+        15,
+        7,
+        12,
+        9,
+        10,
+        8,
+        5,
+        7,
+        17,
+        18,
+        11,
+        14,
+        12,
+        17
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Plaintiff and Defendant": {
+      "digest": "944a7707b2dd1eedeede107faaa2505782a98fade7507a440afa6112d8cca4ff",
+      "count": 16,
+      "bytes": 77228,
+      "counts": [
+        17,
+        12,
+        15,
+        10,
+        12,
+        8,
+        8,
+        10,
+        13,
+        6,
+        10,
+        20,
+        11,
+        14,
+        11,
+        10
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Inheritances": {
+      "digest": "9cfdac91e0e489d03d4902ac7756947a965d09b896cb8cc9dcd1376d57bfaf90",
+      "count": 11,
+      "bytes": 43169,
+      "counts": [
+        13,
+        17,
+        9,
+        8,
+        9,
+        13,
+        10,
+        2,
+        15,
+        8,
+        12
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction": {
+      "digest": "1d84475dfcc6f35696e79d136b161c8b19e6fd1deff0fd58b02257840ec5f111",
+      "count": 26,
+      "bytes": 105313,
+      "counts": [
+        10,
+        14,
+        10,
+        15,
+        18,
+        9,
+        10,
+        3,
+        3,
+        9,
+        11,
+        5,
+        8,
+        14,
+        13,
+        12,
+        9,
+        6,
+        4,
+        12,
+        11,
+        10,
+        10,
+        10,
+        11,
+        7
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Testimony": {
+      "digest": "7553b9745d228e51c100f5042593e264155ba7f0eaed75dc888dc1651bff6c79",
+      "count": 22,
+      "bytes": 69332,
+      "counts": [
+        6,
+        5,
+        12,
+        7,
+        9,
+        8,
+        7,
+        5,
+        12,
+        5,
+        10,
+        10,
+        15,
+        7,
+        6,
+        6,
+        7,
+        8,
+        3,
+        10,
+        10,
+        5
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Rebels": {
+      "digest": "1e0eaf0c92d589f0b62bb2bda419d9e7606e551f94a9cad01a25d98d200b95c3",
+      "count": 7,
+      "bytes": 31305,
+      "counts": [
+        5,
+        9,
+        8,
+        3,
+        15,
+        15,
+        14
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Mourning": {
+      "digest": "7a54d571fd523d0d707b604ccd566853b2699b75805841ce7659a1f715500efe",
+      "count": 14,
+      "bytes": 54709,
+      "counts": [
+        11,
+        15,
+        14,
+        9,
+        20,
+        13,
+        8,
+        10,
+        15,
+        10,
+        8,
+        12,
+        12,
+        26
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Mishneh Torah, Kings and Wars": {
+      "digest": "bb35541240a1e16734d83ac81ce459954bbed4aad602c299f9d8a5dd768ebda0",
+      "count": 12,
+      "bytes": 58320,
+      "counts": [
+        12,
+        6,
+        10,
+        10,
+        12,
+        15,
+        15,
+        11,
+        14,
+        12,
+        9,
+        5
+      ],
+      "he": "torat363",
+      "en": "touger"
+    },
+    "Jerusalem_Talmud_Berakhot": {
+      "digest": "09b66ed30878587bf800a10c93c95778db6cd6c4bc4c2ace15bc0f64aa33572d",
+      "count": 58,
+      "bytes": 560830,
+      "counts": [
+        6,
+        9,
+        6,
+        6,
+        5,
+        8,
+        5,
+        8,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Peah": {
+      "digest": "8d5a0579e1df28dcca92f36e3f24593dce7cad25c8e37ffd19406e662ad0870b",
+      "count": 55,
+      "bytes": 265836,
+      "counts": [
+        5,
+        5,
+        8,
+        7,
+        7,
+        8,
+        7,
+        8
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Demai": {
+      "digest": "919b59d0606b6cf9c3d38a83478fc2abca91d91bbfe38e167bdf0c170444e6b2",
+      "count": 44,
+      "bytes": 222345,
+      "counts": [
+        4,
+        5,
+        6,
+        5,
+        8,
+        8,
+        8
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Kilayim": {
+      "digest": "d50b93f99e8c4424c62719ac7aafdcbd2f79cbdc64edd983ce3c06e4b1713f98",
+      "count": 56,
+      "bytes": 387947,
+      "counts": [
+        9,
+        8,
+        6,
+        6,
+        7,
+        4,
+        6,
+        4,
+        6
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Sheviit": {
+      "digest": "0e2bb28b5048365acdc250e2dc2ef010e4d3f7c7d27e8203adf1570ae224efd0",
+      "count": 56,
+      "bytes": 260395,
+      "counts": [
+        6,
+        7,
+        7,
+        8,
+        4,
+        4,
+        2,
+        8,
+        6,
+        4
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Terumot": {
+      "digest": "3a7aa1428af5a505048caafcbfe5d9eafd9bd55182db74be488ec96a05475824",
+      "count": 48,
+      "bytes": 312342,
+      "counts": [
+        5,
+        3,
+        5,
+        8,
+        3,
+        3,
+        3,
+        4,
+        3,
+        6,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Maasrot": {
+      "digest": "d2a76cd26a807a1ec7ef4f64130d37c1f715615a37b4fed141dfe99e25003aae",
+      "count": 20,
+      "bytes": 134352,
+      "counts": [
+        5,
+        4,
+        4,
+        4,
+        3
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Maaser_Sheni": {
+      "digest": "b79b02a7b0713e3f1cac0191f5e8896662105b34abc8610eda98181130c7514e",
+      "count": 24,
+      "bytes": 166874,
+      "counts": [
+        3,
+        4,
+        6,
+        6,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Challah": {
+      "digest": "ba880d921ad5643e5ba6249e1da0e087bdd9414b79244c56e2b3d621530e36b4",
+      "count": 19,
+      "bytes": 129096,
+      "counts": [
+        6,
+        3,
+        5,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Orlah": {
+      "digest": "2b67e46f413a9d6d94b8ec52273b7505b981bc77977f9061cdebe144237cafd8",
+      "count": 21,
+      "bytes": 106490,
+      "counts": [
+        5,
+        9,
+        7
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Bikkurim": {
+      "digest": "56ec2504dcfd10226936d6d8cc98ad587b8db66a6594e0d54c3fcd89d95262d8",
+      "count": 21,
+      "bytes": 91745,
+      "counts": [
+        9,
+        6,
+        6
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Shabbat": {
+      "digest": "347eba3df4888e3e7d4a74fbdf582dbc6b8f8c7640812c305ee6b23265f76316",
+      "count": 140,
+      "bytes": 581596,
+      "counts": [
+        11,
+        7,
+        8,
+        3,
+        4,
+        9,
+        4,
+        7,
+        7,
+        6,
+        6,
+        6,
+        7,
+        4,
+        3,
+        9,
+        7,
+        3,
+        6,
+        5,
+        3,
+        6,
+        5,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Eruvin": {
+      "digest": "a15470decccaf4b6180e4410642a1b643769b29ae972391674507f389809915e",
+      "count": 94,
+      "bytes": 289437,
+      "counts": [
+        10,
+        8,
+        10,
+        10,
+        8,
+        10,
+        10,
+        9,
+        5,
+        14
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Pesachim": {
+      "digest": "51f24418d652c075977a3f7c0f31d864b1a37d274f923597fd2d2f98f8c016b4",
+      "count": 86,
+      "bytes": 385667,
+      "counts": [
+        8,
+        7,
+        8,
+        9,
+        10,
+        6,
+        13,
+        8,
+        10,
+        7
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Shekalim": {
+      "digest": "d22401afd912693b6b332aa73f0d2e543ec8896c27a2860146e6bd52b9886daf",
+      "count": 32,
+      "bytes": 194560,
+      "counts": [
+        4,
+        5,
+        3,
+        5,
+        4,
+        4,
+        3,
+        4
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Yoma": {
+      "digest": "2d00f9e0c04b6d7e3ff42c6de04133ef73131432c19ebc755ffae1ddca666c9f",
+      "count": 51,
+      "bytes": 248440,
+      "counts": [
+        8,
+        4,
+        9,
+        6,
+        7,
+        7,
+        3,
+        7
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Sukkah": {
+      "digest": "b96e9dad3ff4ffaa064287608c8b506d6467fd156157adfcb9439682be559795",
+      "count": 49,
+      "bytes": 151163,
+      "counts": [
+        12,
+        10,
+        12,
+        7,
+        8
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Beitzah": {
+      "digest": "3e630b3edf8c8619fdc042989d87d26e1f34786112309d4787ea2d94a2c5c3f4",
+      "count": 45,
+      "bytes": 129097,
+      "counts": [
+        12,
+        10,
+        9,
+        7,
+        8
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Rosh_Hashanah": {
+      "digest": "d73f9d1441a4e0ae492ab006fe2e30e12545997d1e0eda553e800eb0e29255b1",
+      "count": 36,
+      "bytes": 131711,
+      "counts": [
+        8,
+        8,
+        10,
+        10
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Taanit": {
+      "digest": "9c925cfe24c7ee4c88771767c169403a272416b7da1965ea53b535cdc69b8a93",
+      "count": 40,
+      "bytes": 209990,
+      "counts": [
+        8,
+        14,
+        11,
+        7
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Megillah": {
+      "digest": "bff051b7c0bfc34228acabb3baa8cea41dfd2ca91ab59125a27da0d2361cb652",
+      "count": 38,
+      "bytes": 212573,
+      "counts": [
+        12,
+        7,
+        7,
+        12
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Chagigah": {
+      "digest": "d8d2749759fc2c0fbc8b12deee0d3ffd5c6f7ab16193ecb19965c9d52967af66",
+      "count": 23,
+      "bytes": 140334,
+      "counts": [
+        8,
+        7,
+        8
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Moed_Katan": {
+      "digest": "610d01ad26ae69e8bb5955557dcdb32f459fc311c95984bacbb42c8cef89a319",
+      "count": 24,
+      "bytes": 120461,
+      "counts": [
+        10,
+        5,
+        9
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Yevamot": {
+      "digest": "dd490dee06e70bd995ce68cbe2a350395e08b1facb0b761fa950a29b401a3c1e",
+      "count": 143,
+      "bytes": 491839,
+      "counts": [
+        6,
+        12,
+        12,
+        16,
+        8,
+        6,
+        8,
+        6,
+        8,
+        8,
+        7,
+        6,
+        14,
+        7,
+        10,
+        9
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Ketubot": {
+      "digest": "e364b0f2ea707cd51bbd7f0542c5d28367bd4d8c668d3ec0767f5e599fb1fc9c",
+      "count": 120,
+      "bytes": 449903,
+      "counts": [
+        10,
+        10,
+        10,
+        14,
+        11,
+        7,
+        9,
+        11,
+        10,
+        6,
+        7,
+        5,
+        11
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Sotah": {
+      "digest": "2f4074522fa6168bf4cc17227256ea49f70ceae5a7fbbf8af71284975f57bc2d",
+      "count": 73,
+      "bytes": 342089,
+      "counts": [
+        10,
+        6,
+        8,
+        5,
+        6,
+        4,
+        8,
+        10,
+        16
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Nedarim": {
+      "digest": "125de07ca76a577bf759d5fb5881eb33f72a4ecb3243d2c7b75bc76d67d9ab98",
+      "count": 94,
+      "bytes": 243538,
+      "counts": [
+        4,
+        5,
+        9,
+        10,
+        6,
+        11,
+        11,
+        9,
+        9,
+        8,
+        12
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Nazir": {
+      "digest": "16456131367acffcd495a4dc6efa417f690b18b1e7ff446ccd1213ea40b99f99",
+      "count": 55,
+      "bytes": 267299,
+      "counts": [
+        5,
+        10,
+        7,
+        6,
+        4,
+        11,
+        4,
+        2,
+        6
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Gittin": {
+      "digest": "d71b88cd88b20a67e9e61b0087759755cf40e335c0456be8bee9ca8d2329b899",
+      "count": 75,
+      "bytes": 305141,
+      "counts": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        7,
+        8,
+        10,
+        11
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Kiddushin": {
+      "digest": "5209f7f34c5e993f0fd071d120525ea09cb18cd258960d50a9060451bc700f59",
+      "count": 43,
+      "bytes": 314383,
+      "counts": [
+        9,
+        9,
+        13,
+        12
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Bava_Kamma": {
+      "digest": "d677eddcf921845f3003e4cc8fbe972ba34fd5be0f6d7d158cd179d0ff70f3d7",
+      "count": 85,
+      "bytes": 200493,
+      "counts": [
+        5,
+        8,
+        11,
+        9,
+        8,
+        8,
+        7,
+        8,
+        10,
+        11
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Bava_Metzia": {
+      "digest": "4282d33d0ba30f4dc80842be1ae1260512c77d687d842155ae10600ea13cbfbb",
+      "count": 84,
+      "bytes": 191738,
+      "counts": [
+        8,
+        11,
+        9,
+        7,
+        8,
+        6,
+        7,
+        9,
+        13,
+        6
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Bava_Batra": {
+      "digest": "013153a77ebf6e4148690b5c1b43b666060d138752c1848284b432c069c27ba0",
+      "count": 76,
+      "bytes": 186572,
+      "counts": [
+        5,
+        11,
+        11,
+        8,
+        5,
+        4,
+        4,
+        9,
+        9,
+        10
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Sanhedrin": {
+      "digest": "58c8d6949db94673016ae1b75546686e633698b672f88f2c4bf8714fbd7da5cc",
+      "count": 88,
+      "bytes": 449265,
+      "counts": [
+        4,
+        6,
+        12,
+        9,
+        5,
+        10,
+        13,
+        9,
+        7,
+        8,
+        6
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Makkot": {
+      "digest": "272e89a70a65c4637bcae1bf9808007b14f936d521a755d08ae5ab738645a6db",
+      "count": 28,
+      "bytes": 59208,
+      "counts": [
+        8,
+        7,
+        13
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Shevuot": {
+      "digest": "cc655151139875b60d568ce2215e68406b95abcb4f56a887677e2070b031b2b6",
+      "count": 58,
+      "bytes": 235697,
+      "counts": [
+        7,
+        5,
+        10,
+        10,
+        6,
+        8,
+        8,
+        4
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Avodah_Zarah": {
+      "digest": "73c66941514190a86138fc433ced52cd9e44ade300cd15464f3cff476d745d05",
+      "count": 60,
+      "bytes": 261720,
+      "counts": [
+        10,
+        9,
+        14,
+        12,
+        15
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Horayot": {
+      "digest": "bb20c262b2cf9d584c29ef5b0b062e78db5d121a755eded9e7ca4c0eea9c0d1a",
+      "count": 20,
+      "bytes": 133501,
+      "counts": [
+        8,
+        7,
+        5
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    },
+    "Jerusalem_Talmud_Niddah": {
+      "digest": "79d57f812216ec1638d4028e22db1db9142b779943a39c7c4bdc2a32b9dd2a6b",
+      "count": 19,
+      "bytes": 85674,
+      "counts": [
+        6,
+        7,
+        5,
+        7
+      ],
+      "he": "gugHe",
+      "en": "gugEn"
+    }
+  }
+}

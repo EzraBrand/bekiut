@@ -9,6 +9,7 @@
 export * from './benYehudaEntry';
 export * from './benYehudaEntryContent';
 export * from './benYehudaEntryParentLexicon';
+export * from './getDafYomi200';
 export * from './getWeeklyParsha200';
 export * from './healthStatus';
 export * from './searchBenYehudaParams';

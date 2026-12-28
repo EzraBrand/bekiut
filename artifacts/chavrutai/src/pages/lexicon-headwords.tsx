@@ -8,7 +8,6 @@ import { sortJastrowHeadwords } from "@/lib/lexicon-headword-sort";
 import type { EntryDetail } from "@workspace/shared-data/jastrow-index-details";
 import {
   useLexiconIndex,
-  normalizeHebrew,
   type LexiconKey,
 } from "@/lib/lexicon-index";
 
@@ -168,9 +167,7 @@ export default function LexiconHeadwords({ lexiconKey, letter }: Props) {
           <p className="text-sm text-muted-foreground">
             {activeLetter
               ? `${letterHeadwords.length.toLocaleString()} entries starting with ${activeLetter}. Click any headword to look it up.`
-              : lexiconKey === "ben-yehuda"
-                ? `Snapshot of ${totalCount.toLocaleString()} headwords from Sefaria autocomplete. Pick a letter to browse; corpus completeness is not independently verified.`
-                : `Complete A-to-Z directory of all ${totalCount.toLocaleString()} ${meta.shortName} entries. Pick a letter to browse.`}
+              : `Browse ${totalCount.toLocaleString()} ${meta.shortName} headwords. Pick a letter to browse.`}
           </p>
           {!activeLetter && (
             <p className="text-xs text-muted-foreground mt-2">{meta.byline}</p>
@@ -269,9 +266,7 @@ export default function LexiconHeadwords({ lexiconKey, letter }: Props) {
             <SectionHeading className="mb-2">About this index</SectionHeading>
             <p className="text-sm text-muted-foreground">
               Every headword in this index links directly into the {meta.shortName} reader.
-              Headwords are sourced from Sefaria's lexicon API and refreshed periodically;
-              counts shown above each letter reflect the most recent snapshot.
-              {lexiconKey === "ben-yehuda" && " The Ben-Yehuda index is a 21,999-headword autocomplete snapshot and is not guaranteed to list every entry; search the reader for words not shown here."}
+              Headwords come from Sefaria’s dictionary records. Entries with editorial marks are grouped under their first Hebrew letter.
             </p>
           </div>
         )}

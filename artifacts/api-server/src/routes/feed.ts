@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { recordFailure } from "../lib/sefaria-guard";
 import { getDafYomi, getWeeklyParsha } from "../lib/weekly-parsha";
 
 export function createFeedRouter(): Router {
@@ -77,18 +76,18 @@ export function createFeedRouter(): Router {
 
   router.get("/api/daf-yomi", async (req, res) => {
     try {
-      res.json(await getDafYomi());
-    } catch {
-      recordFailure('calendar', 'daf-unavailable');
+      res.set("Cache-Control", "no-store").json(getDafYomi());
+    } catch (error) {
+      req.log.error({err:error}, "Local Daf Yomi calculation failed");
       res.status(503).json({ error: "Daf Yomi temporarily unavailable" });
     }
   });
 
   router.get("/api/weekly-parsha", async (_req, res) => {
     try {
-      res.json(await getWeeklyParsha());
+      res.set("Cache-Control", "no-store").json(getWeeklyParsha());
     } catch (error) {
-      recordFailure('calendar', 'parsha-unavailable');
+      _req.log.error({err:error}, "Local Torah reading calculation failed");
       res.status(502).json({ error: "Weekly Torah portion temporarily unavailable" });
     }
   });

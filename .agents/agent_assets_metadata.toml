@@ -588,3 +588,17 @@ mtime_ms = 1797779721452
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:d45a8400-c767-4411-ae94-e845d0995313/b5c1f5a2-c48a-4b5d-b317-515b8215b323/88cad470-99de-466d-8127-cacd4abc812a"
 storage_version_token = "1797779945867160"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "Xf2MqNw2LjFHWvXDQE_W_"
+uri = "file://generated-artifacts/new-dictionary-entries.csv"
+type = "table"
+title = "7,755 newly indexed dictionary entries"
+description = "Dictionary, Hebrew letter, original headword, entry ID and direct Bekiut link. UTF-8 CSV."
+logical_id = "bfa0ba00-07a7-4943-b215-881bc4563851"
+content_hash = "sha256:c1e0b67fb45ab8a92730720f6520ff56ec1eb06ffd65a767d1c9c29a18e17022"
+size = 902240
+mtime_ms = 1797838967194
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:d45a8400-c767-4411-ae94-e845d0995313/bfa0ba00-07a7-4943-b215-881bc4563851/ece0c92d-5919-4a92-8f87-b9209e8a7064"
+storage_version_token = "1797839043610595"
+content_type = "text/csv"

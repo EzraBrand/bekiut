@@ -1,3 +1,4 @@
+import { ChapterAttribution, type ChapterEditions } from "@/components/chapter-attribution";
 import { useEffect, useMemo, useCallback, useState, useTransition } from "react";
 import { useParams, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -21,6 +22,7 @@ interface RambamTextData {
   hilchot: string;
   chapter: number;
   totalChapters: number;
+  editions?: ChapterEditions;
   hebrewSections: string[];
   englishSections: string[];
   sefariaRef: string;
@@ -645,6 +647,7 @@ export default function RambamChapter() {
           </div>
         </div>
 
+        {textData?.editions && <ChapterAttribution editions={textData.editions} source={textData.sefariaRef} />}
         {textData && info && (
           <div className="mt-8 pt-6 border-t border-border" data-testid="external-links-footer">
             <div className="flex flex-wrap items-center gap-4">

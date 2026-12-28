@@ -29,5 +29,21 @@ artifacts/bekiut-demo/exports/
 /scripts/hebrew-selection-lookup-blogpost.md
 /generated-artifacts/
 
+# Local full-text downloads and snapshot archives are not runtime inputs.
+**/corpora/
+**/corpuses/
+**/corpus/
+**/corpus-exports/
+**/corpus-snapshots/
+**/sefaria-export/
+**/Sefaria-Export/
+**/*.English.json
+**/*.Hebrew.json
+**/William Davidson Edition - *.json
+**/*.json.gz
+
 # Keep node_modules, scripts, patches, talmud-data, public assets and build
 # outputs: production builds and/or running services depend on them.
+
+**/*.bson
+**/dump_small.tar.gz

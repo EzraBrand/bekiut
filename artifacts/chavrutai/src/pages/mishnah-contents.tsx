@@ -48,9 +48,9 @@ export default function MishnahContents() {
           <span dir="rtl" lang="he">משנה</span> — 26 tractates not covered by the Babylonian Talmud, with Hebrew-English text
         </p>
         <p className="text-sm text-muted-foreground mt-3">
-          English translation by Dr. Joshua Kulp, "Mishnah Yomit" (CC-BY) via{' '}
+          English: Dr. Joshua Kulp’s Mishnah Yomit (CC BY), except Shekalim (William Davidson Edition, CC BY-NC), via{' '}
           <a href="https://www.sefaria.org" target="_blank" rel="noopener noreferrer" className="text-primary dark:text-[#5b9fc5] hover:underline">Sefaria</a>.{' '}
-          Hebrew text: Torat Emet.
+          Hebrew: Torat Emet 357 (CC BY-NC), except Bikkurim 4 (vocalized Gemara version, public domain).
         </p>
       </PageHeader>
 

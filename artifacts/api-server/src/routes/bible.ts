@@ -1,9 +1,11 @@
+import { readChapter, chapterEditions } from '../lib/chapter-reader';
 import { Router } from "express";
 import { z } from "zod/v4";
 import { AsyncTtlLruCache } from "../lib/async-ttl-lru-cache";
 import { fetchSefaria as fetch, SefariaTimeoutError } from "../lib/sefaria-fetch";
 
 interface BibleTextResult {
+  editions?: ReturnType<typeof chapterEditions>;
   work: "Bible";
   book: string;
   chapter: number;
@@ -55,27 +57,34 @@ export function createBibleRouter(): Router {
       
       const cacheKey = `${bookInfo.slug}:${chapter}`;
       const load = bibleTextCache.load(cacheKey, async () => {
-        const hebrewUrl = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(sefariaRef)}`;
-        const englishUrl = `https://www.sefaria.org/api/texts/${encodeURIComponent(sefariaRef)}?lang=en&ven=${encodeURIComponent('The Koren Jerusalem Bible')}&context=0`;
-        console.log(`Fetching Bible text from Sefaria: ${sefariaRef}`);
+        const snapshot = await readChapter(bookInfo.name, chapter);
+        let hebrewVerses: string[], englishVerses: string[];
+        if (snapshot) {
+          hebrewVerses = snapshot.he;
+          englishVerses = snapshot.text;
+        } else {
+          const hebrewUrl = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(sefariaRef)}`;
+          const englishUrl = `https://www.sefaria.org/api/texts/${encodeURIComponent(sefariaRef)}?lang=en&ven=${encodeURIComponent('The Koren Jerusalem Bible')}&context=0`;
+          console.log(`Fetching Bible text from Sefaria: ${sefariaRef}`);
 
-        const [hebrewResponse, englishResponse] = await Promise.all([
-          fetch(hebrewUrl),
-          fetch(englishUrl),
-        ]);
-        if (!hebrewResponse.ok) {
-          throw new SefariaResponseError("Hebrew", hebrewResponse.status, hebrewResponse.statusText);
-        }
-        if (!englishResponse.ok) {
-          throw new SefariaResponseError("English", englishResponse.status, englishResponse.statusText);
-        }
+          const [hebrewResponse, englishResponse] = await Promise.all([
+            fetch(hebrewUrl),
+            fetch(englishUrl),
+          ]);
+          if (!hebrewResponse.ok) {
+            throw new SefariaResponseError("Hebrew", hebrewResponse.status, hebrewResponse.statusText);
+          }
+          if (!englishResponse.ok) {
+            throw new SefariaResponseError("English", englishResponse.status, englishResponse.statusText);
+          }
 
-        const [hebrewData, englishData]: any[] = await Promise.all([
-          hebrewResponse.json(),
-          englishResponse.json(),
-        ]);
-        const hebrewVerses = Array.isArray(hebrewData.versions[0]?.text) ? hebrewData.versions[0].text : [];
-        const englishVerses = Array.isArray(englishData.text) ? englishData.text : [];
+          const [hebrewData, englishData]: any[] = await Promise.all([
+            hebrewResponse.json(),
+            englishResponse.json(),
+          ]);
+          hebrewVerses = Array.isArray(hebrewData.versions[0]?.text) ? hebrewData.versions[0].text : [];
+          englishVerses = Array.isArray(englishData.text) ? englishData.text : [];
+        }
         const verses = hebrewVerses.map((hebrewVerse: string, index: number) => ({
           verseNumber: index + 1,
           hebrewSegments: processHebrewVerse(hebrewVerse),
@@ -84,6 +93,7 @@ export function createBibleRouter(): Router {
 
         return {
           work: "Bible" as const,
+          editions: snapshot ? chapterEditions(bookInfo.name, chapter) : undefined,
           book: bookInfo.slug,
           chapter,
           verses,
@@ -92,7 +102,9 @@ export function createBibleRouter(): Router {
         };
       });
       res.locals.cacheOutcome = load.outcome;
-      res.json(await load.value);
+      const result = await load.value;
+      res.set('X-Text-Source', result.editions ? 'snapshot' : 'sefaria');
+      res.json(result);
     } catch (error) {
       if (error instanceof SefariaTimeoutError) {
         res.status(504).json({ error: error.message, message: error.message });

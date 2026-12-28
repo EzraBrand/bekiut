@@ -75,7 +75,7 @@ export default function BenYehuda() {
               Hebrew across its biblical, rabbinic, medieval, and modern periods. Entries are written in
               Hebrew. The text was digitized by{" "}
               <a href="https://benyehuda.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Project Ben-Yehuda</a>{" "}
-              and is served live by Sefaria; this reader presents it with Bekiut's dictionary layout.
+              and published by Sefaria. Bekiut searches a stored copy of this public-domain edition and checks Sefaria directly for missing entries.
             </p>
             <p className="font-medium">What this reader offers:</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
@@ -83,8 +83,7 @@ export default function BenYehuda() {
               <li><strong>Previous and next entries.</strong> Step through neighboring headwords in dictionary order.</li>
               <li><strong>Collapsible notes.</strong> Footnotes stay folded until opened, or can be shown inline.</li>
               <li>
-                <strong>Browse by Hebrew letter.</strong> The headword index is a 21,999-entry autocomplete
-                snapshot; it is not guaranteed to list every entry, so search for words you do not find there.
+                <strong>Browse by Hebrew letter.</strong> Browse 22,248 headwords, including distinct entries for words with the same spelling.
               </li>
             </ul>
             <p className="text-xs text-muted-foreground">

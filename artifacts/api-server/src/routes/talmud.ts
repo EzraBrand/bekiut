@@ -7,6 +7,9 @@ import { AsyncTtlLruCache } from "../lib/async-ttl-lru-cache";
 import type { Text } from "@workspace/db";
 import { fetchSefaria as fetch, SefariaTimeoutError } from "../lib/sefaria-fetch";
 
+import { cachedBavliPage, readBavliPage } from '../lib/bavli-reader';
+
+const snapshotTexts = new WeakSet<Text>();
 const sefariaAPIBaseURL = "https://www.sefaria.org/api";
 const talmudTextLoads = new AsyncTtlLruCache<Text>(500, 6 * 60 * 60 * 1000);
 
@@ -50,10 +53,13 @@ export function createTalmudRouter(): Router {
         return;
       }
       
+      const normalizedTractate = normalizeSefariaTractateName(tractate);
+      const pageKey = `${folio}${side}`;
       let text = await storage.getText(work, tractate, chapter, folio, side);
       res.locals.cacheOutcome = text ? "hit" : "miss";
       // Speculative navigation must never spend the reader's upstream budget.
-      if (!text && req.query.cacheOnly === "1") {
+      const warmPage = cachedBavliPage(normalizedTractate, pageKey);
+      if (!text && req.query.cacheOnly === "1" && !warmPage) {
         res.set("Cache-Control", "no-store").status(204).end();
         return;
       }
@@ -63,66 +69,77 @@ export function createTalmudRouter(): Router {
         const load = talmudTextLoads.load(cacheKey, async () => {
           const stored = await storage.getText(work, tractate, chapter, folio, side);
           if (stored) return stored;
-          const normalizedTractate = normalizeSefariaTractateName(tractate);
-          const sefariaRef = `${normalizedTractate}.${folio}${side}`;
-          console.log(`Fetching from Sefaria: ${sefariaRef} (original: ${tractate})`);
-          const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
-          
-          if (response.ok) {
-            const sefariaData: any = await response.json();
-            
-            const hebrewSections = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
-            const englishSections = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];
-            
-            if (![...hebrewSections, ...englishSections].some(s => typeof s === 'string' && s.trim())) {
-              throw new SefariaTextResponseError(502, 'Empty text', null);
+          const sefariaRef = `${normalizedTractate}.${pageKey}`;
+          const snapshot = warmPage ?? await readBavliPage(normalizedTractate, pageKey);
+          let sefariaData: {he: string[] | string; text: string[] | string};
+          if (snapshot) {
+            sefariaData = snapshot;
+          } else {
+            const response = await fetch(`${sefariaAPIBaseURL}/texts/${sefariaRef}?lang=bi&commentary=0`);
+            if (!response.ok) {
+              throw new SefariaTextResponseError(response.status, response.statusText, response.headers.get("retry-after"));
             }
-            const processedHebrewSections = hebrewSections.map((section: string) => processHebrewText(section || ''));
-            const processedEnglishSections = englishSections.map((section: string) => processEnglishText(section || ''));
-            
-            const hebrewText = processedHebrewSections.join('\n\n');
-            const englishText = processedEnglishSections.join('\n\n');
-            
-            let nextPageFirstSection: { hebrew: string; english: string } | null = null;
-            
-            try {
-              const nextFolio = side === 'a' ? folio : folio + 1;
-              const nextSide = side === 'a' ? 'b' : 'a';
-              // Continuation previews are optional: never block this page on
-              // another upstream request. Use text already in local storage.
-              const nextText = await storage.getText(work, tractate, chapter, nextFolio, nextSide);
-              if (nextText) {
-                const nextHebrewSections = nextText.hebrewSections || [];
-                const nextEnglishSections = nextText.englishSections || [];
-                
-                if (nextHebrewSections[0] || nextEnglishSections[0]) {
-                  nextPageFirstSection = {
-                    hebrew: nextHebrewSections[0] || '',
-                    english: nextEnglishSections[0] || ''
-                  };
-                }
-              }
-            } catch (nextPageError) {
-              console.log('Could not fetch next page for continuation:', nextPageError);
-            }
-
-            const newText = {
-              work,
-              tractate,
-              chapter,
-              folio,
-              side,
-              hebrewText,
-              englishText,
-              hebrewSections: processedHebrewSections,
-              englishSections: processedEnglishSections,
-              sefariaRef,
-              nextPageFirstSection
-            };
-            
-            return storage.createText(newText);
+            sefariaData = await response.json() as typeof sefariaData;
           }
-          throw new SefariaTextResponseError(response.status, response.statusText, response.headers.get("retry-after"));
+
+          const hebrewSections = Array.isArray(sefariaData.he) ? sefariaData.he : [sefariaData.he || ''];
+          const englishSections = Array.isArray(sefariaData.text) ? sefariaData.text : [sefariaData.text || ''];
+
+          if (![...hebrewSections, ...englishSections].some(s => typeof s === 'string' && s.trim())) {
+            throw new SefariaTextResponseError(502, 'Empty text', null);
+          }
+          const processedHebrewSections = hebrewSections.map((section: string) => processHebrewText(section || ''));
+          const processedEnglishSections = englishSections.map((section: string) => processEnglishText(section || ''));
+
+          const hebrewText = processedHebrewSections.join('\n\n');
+          const englishText = processedEnglishSections.join('\n\n');
+
+          let nextPageFirstSection: { hebrew: string; english: string } | null = null;
+
+          try {
+            const nextFolio = side === 'a' ? folio : folio + 1;
+            const nextSide = side === 'a' ? 'b' : 'a';
+            // Continuation previews are optional: never block this page on
+            // another upstream request. Use text already in local storage.
+            const nextText = await storage.getText(work, tractate, chapter, nextFolio, nextSide);
+            const nextPage = cachedBavliPage(normalizedTractate, `${nextFolio}${nextSide}`);
+            if (nextPage) {
+              nextPageFirstSection = {
+                hebrew: processHebrewText(nextPage.he[0]),
+                english: processEnglishText(nextPage.text[0]),
+              };
+            } else if (nextText) {
+              const nextHebrewSections = nextText.hebrewSections || [];
+              const nextEnglishSections = nextText.englishSections || [];
+
+              if (nextHebrewSections[0] || nextEnglishSections[0]) {
+                nextPageFirstSection = {
+                  hebrew: nextHebrewSections[0] || '',
+                  english: nextEnglishSections[0] || ''
+                };
+              }
+            }
+          } catch (nextPageError) {
+            console.log('Could not fetch next page for continuation:', nextPageError);
+          }
+
+          const newText = {
+            work,
+            tractate,
+            chapter,
+            folio,
+            side,
+            hebrewText,
+            englishText,
+            hebrewSections: processedHebrewSections,
+            englishSections: processedEnglishSections,
+            sefariaRef,
+            nextPageFirstSection
+          };
+
+          const created = await storage.createText(newText);
+          if (snapshot) snapshotTexts.add(created);
+          return created;
         });
         res.locals.cacheOutcome = load.outcome;
         try {
@@ -150,7 +167,9 @@ export function createTalmudRouter(): Router {
         return;
       }
       
-      res.json(text);
+      const local = snapshotTexts.has(text);
+      res.set('X-Bavli-Source', local ? 'snapshot' : 'sefaria');
+      res.json(local ? { ...text, edition: 'davidson' } : text);
     } catch (error) {
       console.error('Error in /api/text:', error);
       res.status(400).json({ message: "Invalid request parameters" });

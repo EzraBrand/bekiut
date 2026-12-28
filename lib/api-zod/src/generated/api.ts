@@ -35,7 +35,20 @@ export const SearchBenYehudaResponse = zod.array(SearchBenYehudaResponseItem)
 
 
 /**
- * @summary Weekly Torah portion from Sefaria's Israel calendar
+ * @summary Daily study page for the Jerusalem civil date
+ */
+export const GetDafYomiResponse = zod.object({
+  "titleEn": zod.string(),
+  "titleHe": zod.string(),
+  "ref": zod.string(),
+  "url": zod.string(),
+  "date": zod.string(),
+  "href": zod.string()
+})
+
+
+/**
+ * @summary Upcoming Shabbat Torah reading in Israel, calculated locally
  */
 export const GetWeeklyParshaResponse = zod.object({
   "titleEn": zod.string(),

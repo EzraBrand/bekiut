@@ -70,10 +70,10 @@ describe("Ben-Yehuda source adapter and exact identity", () => {
 
 describe("snapshot, references and route contracts", () => {
   it("locks the reproducible 22-letter snapshot and representative headwords", () => {
-    expect(snapshot.headwords).toHaveLength(21999);
-    expect(new Set(snapshot.headwords).size).toBe(21999);
+    expect(snapshot.headwords).toHaveLength(22248);
+    expect(new Set(snapshot.headwords).size).toBe(22248);
     expect(Object.keys(snapshot._metadata.per_letter_counts)).toHaveLength(22);
-    expect(Object.values(snapshot._metadata.per_letter_counts).reduce((a, b) => a + b, 0)).toBe(21999);
+    expect(Object.values(snapshot._metadata.per_letter_counts).reduce((a, b) => a + b, 0)).toBe(22248);
     for (const word of ["ה", "אָב I", "אָב II", "הֵא I", "שָׁלוֹם", "תַּתְרָן"]) expect(snapshot.headwords).toContain(word);
     expect(snapshot.headwords.indexOf("אֲבִי")).toBeLessThan(snapshot.headwords.indexOf("אֱגוֹד"));
   });

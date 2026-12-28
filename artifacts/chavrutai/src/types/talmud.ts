@@ -12,6 +12,7 @@ export interface Chapter {
 }
 
 export interface TalmudText {
+  edition?: 'davidson';
   id: string;
   work: string;
   tractate: string;

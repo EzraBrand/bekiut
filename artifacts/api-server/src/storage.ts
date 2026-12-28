@@ -303,7 +303,7 @@ export class SefariaAPI {
     return transformed;
   }
 
-  private mapEntry = (entry: any): DictionaryEntry => ({
+  readonly mapEntry = (entry: any): DictionaryEntry => ({
     headword: entry.headword,
     alt_headwords: entry.alt_headwords,
     rid: entry.rid,

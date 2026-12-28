@@ -1,3 +1,4 @@
+import { localEntries } from "../lib/dictionary-reader";
 import { DictionaryCache } from "../lib/dictionary-cache";
 import { Router } from "express";
 import { storage } from "../storage";
@@ -14,7 +15,9 @@ export function createBdbRouter() {
       if (!result.success) {
         res.status(400).json({ message: "Invalid search query", errors: result.error.issues }); return;
       }
-      const entries = await cache.lookup(JSON.stringify(result.data), () => storage.searchBdbEntries(result.data));
+      const stored = await localEntries("bdb", result.data.query);
+      res.set("X-Dictionary-Source", stored ? "snapshot" : "live");
+      const entries = stored ?? await cache.lookup(JSON.stringify(result.data), () => storage.searchBdbEntries(result.data));
       res.json(entries);
     } catch (error) {
       if (error instanceof DictionaryUnavailableError) {

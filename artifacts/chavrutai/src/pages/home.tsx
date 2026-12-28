@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
-import { useGetWeeklyParsha } from "@workspace/api-client-react";
-import { getTractateSlug } from "@workspace/shared-data/tractates";
+import { useTodaysDaf, useWeeklyReading } from "@/hooks/use-study-calendar";
 import { useSEO, generateSEOData } from "@/hooks/use-seo";
 import { Footer } from "@/components/footer";
 import { DictionariesNav } from "@/components/layout/dictionaries-nav";
@@ -77,22 +75,6 @@ const TOOLS = [
   { title: "J.N. Epstein's Introductions", href: "/scholarship", description: "Academic introductions to Talmudic literature", testid: "link-tool-scholarship" },
 ];
 
-interface DafYomiData {
-  titleEn: string;
-  ref: string;
-}
-
-function parseDafYomiRef(ref: string): { tractate: string; folio: string } | null {
-  const match = ref.match(/^([A-Za-z\s]+)\s+(\d+)([ab])?$/);
-  if (match) {
-    return {
-      tractate: getTractateSlug(match[1].trim()),
-      folio: `${match[2]}${match[3] || "a"}`,
-    };
-  }
-  return null;
-}
-
 export default function Home() {
   useSEO(generateSEOData.homePage());
   const [query, setQuery] = useState("");
@@ -100,12 +82,8 @@ export default function Home() {
   const [dictionary, setDictionary] = useState<DictionaryId>("jastrow");
   const [, navigate] = useLocation();
 
-  const { data: dafYomi } = useQuery<DafYomiData>({ queryKey: ["/api/daf-yomi"] });
-  const { data: parsha, isPending: parshaLoading, isError: parshaError } = useGetWeeklyParsha({
-    query: { staleTime: 5 * 60 * 1000, refetchInterval: 5 * 60 * 1000, retry: false },
-  });
-  const parsedDaf = dafYomi ? parseDafYomiRef(dafYomi.ref) : null;
-  const dafLink = parsedDaf ? `/talmud/${parsedDaf.tractate}/${parsedDaf.folio}` : "/talmud";
+  const { data: dafYomi, isPending: dafLoading, refetch: retryDaf } = useTodaysDaf();
+  const { data: parsha, isPending: parshaLoading, isError: parshaError } = useWeeklyReading();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -266,13 +244,15 @@ export default function Home() {
                   ? `Today's page: ${dafYomi.titleEn}.`
                   : "Join the worldwide daily page of Talmud study."}
               </p>
-              <Link
-                href={dafLink}
-                className="text-sm hover:underline text-primary dark:text-[#5b9fc5]"
-                data-testid="link-daf-yomi"
-              >
-                Today's daf ›
-              </Link>
+              {dafYomi?.href ? (
+                <Link href={dafYomi.href} className="text-sm hover:underline text-primary dark:text-[#5b9fc5]" data-testid="link-daf-yomi">
+                  Today's daf ›
+                </Link>
+              ) : dafLoading ? (
+                <span className="text-sm text-muted-foreground" role="status">Loading today’s daf…</span>
+              ) : (
+                <button className="text-sm text-primary hover:underline" onClick={() => retryDaf()}>Retry today’s daf</button>
+              )}
               <div className="mt-6 pt-5 border-t border-border" data-testid="weekly-parsha-widget">
                 <h3 className="font-georgia text-lg mb-2">Weekly Parsha</h3>
                 {parsha ? (

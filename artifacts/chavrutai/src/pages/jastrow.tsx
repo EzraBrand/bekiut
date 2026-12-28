@@ -334,10 +334,8 @@ export default function Jastrow() {
                     Literature
                   </em>{" "}
                   (London / New York, 1903), the standard scholarly dictionary for Talmudic Hebrew
-                  and Aramaic. It covers the vocabulary of rabbinic literature. This reader pulls
-                  live entries from Sefaria's{" "}
-                  <code className="text-xs bg-muted px-1 rounded">/api/words</code> endpoint and
-                  renders them with a modernized presentation layer.
+                  and Aramaic. It covers the vocabulary of rabbinic literature. Bekiut searches a stored copy of Sefaria’s public-domain edition and
+                  checks Sefaria directly for entries it cannot find locally.
                 </p>
                 <p className="font-medium">What this reader adds on top of the raw text:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
@@ -362,7 +360,7 @@ export default function Jastrow() {
                   <li>
                     <strong>Browse by Hebrew letter.</strong> Each letter button shows a per-letter
                     headword count and goes straight to the full filtered headword index for that
-                    letter (30,756 entries total).
+                    letter (32,508 entries total).
                   </li>
                   <li>
                     <strong>Cognate-script transliteration.</strong> Greek, Arabic, and Syriac runs

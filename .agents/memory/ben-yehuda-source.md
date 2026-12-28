@@ -3,7 +3,13 @@ name: Ben-Yehuda dictionary source discovery
 description: Obtaining a browse index without relying on standard text exports.
 ---
 
-Use Sefaria's lexicon-scoped completion API with an explicit large positive limit to obtain Ben-Yehuda headwords by letter.
+Prefer Sefaria’s public Mongo backup over book exports or completion for full dictionary records. See `docs/dictionary-snapshots.md`.
+
+**Why:** The December 2026 backup includes all three lexicons with IDs and neighbors, even though dictionary books were absent from standard exports. Ben-Yehuda's licensing field is blank but both publishers identify the edition as public domain. Its reader annotations count the generated heading on the first paragraph, not just the raw word HTML.
+
+**How to apply:** Check the edition descriptions before refreshing. Verify citation labels at their source offsets rather than guessing links from similar text.
+
+For autocomplete-only comparisons, use Sefaria's lexicon-scoped completion API with an explicit large positive limit to obtain Ben-Yehuda headwords by letter.
 
 **Why:** The November 2026 probe found no Ben-Yehuda record in Sefaria-Export's books.json or the GCS Reference/Dictionary text directory. The default completion limit misleadingly suggested that only a few words were available. Fetching all 22 letters with `limit=100000` yielded 21,999 unique headwords, including Roman-numeral homographs. This is an autocomplete snapshot, not independently verified database completeness or a stable-ID/full-text export.
 

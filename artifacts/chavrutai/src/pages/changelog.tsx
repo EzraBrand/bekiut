@@ -35,6 +35,18 @@ export default function Changelog() {
       <div>
         <div className="py-8 border-t border-border">
           <SectionHeading className="mb-4">December 2026</SectionHeading>
+          <h3 className="font-medium text-foreground mb-2">Mishneh Torah and Yerushalmi availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Bekiut now stores 1,003 Mishneh Torah chapters and 2,201 Yerushalmi halakhot, with source credits below the text. Passages that use multiple editions still load from Sefaria.</p>
+          <h3 className="font-medium text-foreground mb-2">Expanded dictionary indexes (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Autocomplete and letter browsing now include 5,754 more BDB headwords, 1,752 more Jastrow headwords, and 249 more Ben-Yehuda headwords. Editorial marks stay visible without affecting the letter grouping.</p>
+          <h3 className="font-medium text-foreground mb-2">Dictionary availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Jastrow, BDB, and Ben-Yehuda now search stored editions first. You can look up headwords with or without vowel points even when Sefaria limits requests. Unmatched searches still check Sefaria.</p>
+          <h3 className="font-medium text-foreground mb-2">Daily and weekly study links (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Bekiut now calculates Daf Yomi and the weekly Torah reading locally with Hebcal, using Jerusalem time and the Israeli reading schedule. The links no longer depend on Sefaria’s calendar service.</p>
+          <h3 className="font-medium text-foreground mb-2">Mishnah and Tanakh availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Mishnah and Tanakh chapters now load from Bekiut’s stored editions, with Sefaria as a backup. Each chapter lists its Hebrew and English sources. The Mishnah reader uses Torat Emet 357, except for Bikkurim 4.</p>
+          <h3 className="font-medium text-foreground mb-2">Bavli text availability (December 21)</h3>
+          <p className="text-muted-foreground mb-4">Bekiut now keeps its own copy of the bilingual William Davidson edition across all 37 Bavli tractates. The reader can open 5,349 pages without a live Sefaria request. It still checks Sefaria if a page is missing or the stored copy is unavailable.</p>
           <h3 className="font-medium text-foreground mb-2">Bavli reader recovery (December 21)</h3>
           <p className="text-muted-foreground mb-4">Dictionary rate limits no longer pause the text reader. The reader prioritizes the page you open, shows the wait time when requests are limited, and retries once automatically.</p>
           <h3 className="font-medium text-foreground mb-2">Text and dictionary availability (December 20)</h3>

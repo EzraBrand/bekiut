@@ -1,3 +1,4 @@
+import { ChapterAttribution } from "@/components/chapter-attribution";
 import { useEffect, useMemo, useCallback, useState, useTransition } from "react";
 import { useParams, useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -25,6 +26,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { getMishnahSectionLinks, getMishnahChapterLinks } from "@/lib/mishnah-external-links";
 
 interface MishnahTextData {
+  editions?: import("@/components/chapter-attribution").ChapterEditions;
   tractate: string;
   chapter: number;
   totalChapters: number;
@@ -546,6 +548,7 @@ export default function MishnahChapter() {
           </div>
         </div>
 
+        {textData?.editions && <ChapterAttribution editions={textData.editions} source={textData.sefariaRef} />}
         {textData && tractateDisplayName && (
           <div className="mt-8 pt-6 border-t border-border" data-testid="external-links-footer">
             <div className="flex flex-wrap items-center gap-4">
