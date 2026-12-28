@@ -4,6 +4,7 @@ import { ChevronUp, ChevronDown } from "lucide-react";
 import { ALL_BIBLE_BOOKS } from "@workspace/shared-data/bible-books";
 import { useGazetteerData, TextHighlighter, type HighlightCategory } from "@/lib/gazetteer";
 import { usePreferences } from "@/context/preferences-context";
+import { apiRequest } from "@/lib/queryClient";
 
 interface BibleCitation {
   book: string;
@@ -135,7 +136,7 @@ export function ReferencePanel({ englishSections }: ReferencePanelProps) {
 
       await Promise.all(entries.map(async (group) => {
         try {
-          const resp = await fetch(`/api/bible/text?book=${encodeURIComponent(group.slug)}&chapter=${group.chapter}`);
+          const resp = await apiRequest("GET", `/api/bible/text?book=${encodeURIComponent(group.slug)}&chapter=${group.chapter}`);
           if (!resp.ok) return;
           const data = await resp.json();
 
