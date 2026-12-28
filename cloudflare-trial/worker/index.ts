@@ -1,5 +1,6 @@
-// Cloudflare trial of Bekiut: Talmud pages, text search and crawler pages.
-// No chatbot, no database. Routing rules come from the shared library, so they
+// Cloudflare trial of Bekiut. The texts and dictionaries are static files, so this
+// Worker does only the text search, the blog feed, redirects, 404s and crawler
+// pages. No chatbot, no database. Routing rules come from the shared library, so they
 // match the live site; the crawler content is made at build time (build.mts).
 import { CANONICAL_BASE_URL } from "../../lib/shared-data/src/brand";
 import { getPageSEO } from "../../lib/shared-data/src/seo-data";
@@ -7,6 +8,7 @@ import { injectJsonLd } from "../../lib/shared-data/src/json-ld";
 import { getNotFoundSEO, isKnownAppPath } from "../../lib/shared-data/src/route-validation";
 import { resolveLegacyRedirect } from "../../lib/shared-data/src/legacy-redirects";
 import { getTalmudPathCanonicalization } from "../../lib/shared-data/src/talmud-canonical";
+import { crawlerFragment } from "./crawler";
 import { handleSearch } from "./search";
 import { handleChapters, handleText, handleTractates } from "./text";
 import { injectBody, injectMeta } from "./html";
@@ -24,16 +26,24 @@ const CRAWLER_RE =
 const ASSET_EXTENSION_RE =
   /\.(js|mjs|css|map|png|jpg|jpeg|gif|svg|webp|ico|webmanifest|html|json|txt|xml|woff|woff2|ttf|eot)$/i;
 
-interface SeoFragment {
-  structuredData: object | null;
-  bodyContent: string;
-  shareDescription: string | null;
+const BLOG_FEED_URL = "https://www.ezrabrand.com/feed";
+
+/** The feed as it is. The browser reads the posts out of it (stored-pages.ts). */
+async function serveBlogFeed(): Promise<Response> {
+  // "cf" keeps the feed at Cloudflare for 15 minutes.
+  const options = { cf: { cacheEverything: true, cacheTtl: 900 }, signal: AbortSignal.timeout(10_000) };
+  const feed = await fetch(BLOG_FEED_URL, options as RequestInit);
+  if (!feed.ok) return json({ error: "Failed to fetch RSS feed" }, 502);
+  return new Response(feed.body, {
+    headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" },
+  });
 }
 
-async function loadFragment(env: Env, origin: string, pathname: string): Promise<SeoFragment | null> {
-  const name = pathname === "/" ? "/home" : pathname;
-  const response = await env.ASSETS.fetch(new Request(`${origin}/seo-fragments${name}.json`));
-  return response.ok ? await response.json() as SeoFragment : null;
+async function serveFile(request: Request, env: Env, url: URL, file: string): Promise<Response> {
+  const response = await env.ASSETS.fetch(new Request(url.origin + file, { headers: request.headers }));
+  const copy = new Response(response.body, response);
+  copy.headers.set("Cache-Control", "no-cache");
+  return copy;
 }
 
 async function servePage(request: Request, env: Env, url: URL): Promise<Response> {
@@ -54,13 +64,12 @@ async function servePage(request: Request, env: Env, url: URL): Promise<Response
   }
 
   const seo = getPageSEO(url.pathname, url.searchParams, CANONICAL_BASE_URL);
-  const fragment = await loadFragment(env, url.origin, url.pathname);
-  let html = injectMeta(await shell.text(), fragment?.shareDescription
+  const fragment = await crawlerFragment(env, url, seo);
+  let html = injectMeta(await shell.text(), fragment.shareDescription
     ? { ...seo, description: fragment.shareDescription, ogDescription: fragment.shareDescription }
     : seo);
-  if (fragment?.structuredData) html = injectJsonLd(html, fragment.structuredData);
-  if (fragment?.bodyContent) html = injectBody(html, fragment.bodyContent);
-  return new Response(html, { headers });
+  if (fragment.structuredData) html = injectJsonLd(html, fragment.structuredData);
+  return new Response(injectBody(html, fragment.bodyContent), { headers });
 }
 
 async function route(request: Request, env: Env, ctx: WorkerContext): Promise<Response> {
@@ -78,8 +87,11 @@ async function route(request: Request, env: Env, ctx: WorkerContext): Promise<Re
   if (url.pathname === "/api/tractates") return handleTractates(url);
   if (url.pathname === "/api/chapters") return handleChapters(url);
   if (url.pathname === "/api/search/text") return handleSearch(url, env);
+  if (url.pathname === "/api/blog-feed") return serveBlogFeed();
+  if (url.pathname === "/api/glossary") return serveFile(request, env, url, "/texts/glossary.json");
+  if (url.pathname === "/api/sitemap") return serveFile(request, env, url, "/texts/sitemap.json");
   if (url.pathname.startsWith("/api/")) {
-    return json({ error: "This function is not part of the Cloudflare trial." }, 501);
+    return json({ error: "Not found" }, 404);
   }
 
   const talmud = getTalmudPathCanonicalization(url.pathname);

@@ -9,17 +9,11 @@ import { getYerushalmiTractateInfo } from "@workspace/shared-data/yerushalmi-dat
 import { isYerushalmiHalakhahMissing } from "@workspace/shared-data/yerushalmi-missing";
 // Has no server code in it. Move it to lib/text-processing with the server's removal.
 import { processEnglishVerse, processHebrewVerse } from "../../../api-server/src/lib/bible-text-processing";
+import { readStoredFile as readFile } from "./stored-file";
 
 type Editions = { hebrew: [string, string]; english: [string, string] };
 type Sections = { hebrew: string[]; english: string[] };
 type StoredChapter = Sections & { editions?: Editions };
-
-async function readFile<T>(name: string): Promise<T | null> {
-  const response = await fetch(`/texts/${name}.json`);
-  // A server without these files can answer with the app's HTML page.
-  if (!response.ok || !response.headers.get("Content-Type")?.includes("json")) return null;
-  return response.json();
-}
 
 /** For the few passages that the build leaves out, because they mix editions. */
 async function askSefaria(ref: string): Promise<StoredChapter | null> {

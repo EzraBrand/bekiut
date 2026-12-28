@@ -2,7 +2,6 @@ import { recordFailure } from "./lib/sefaria-guard";
 import { fetchSefaria as fetch } from "./lib/sefaria-fetch";
 import { type User, type InsertUser, type Text, type InsertText, type Bookmark, type InsertBookmark, type DictionaryEntry, type SearchRequest } from "@workspace/db";
 import { hasJastrowHomograph, jastrowLookupForm, selectJastrowHomograph } from "./lib/jastrow-homograph";
-import { randomUUID } from "crypto";
 import bdbSupplementalData from "@workspace/shared-data/data/bdb-supplemental-entries.json";
 import { AsyncTtlLruCache } from "./lib/async-ttl-lru-cache";
 import { restoreBdbOccurrences } from "./lib/bdb-occurrences";
@@ -115,7 +114,7 @@ export class MemStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
+    const id = globalThis.crypto.randomUUID();
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
@@ -133,7 +132,7 @@ export class MemStorage implements IStorage {
   }
 
   async createText(insertText: InsertText): Promise<Text> {
-    const id = randomUUID();
+    const id = globalThis.crypto.randomUUID();
     const text: Text = { 
       ...insertText, 
       id,
@@ -157,7 +156,7 @@ export class MemStorage implements IStorage {
   }
 
   async createBookmark(insertBookmark: InsertBookmark): Promise<Bookmark> {
-    const id = randomUUID();
+    const id = globalThis.crypto.randomUUID();
     const bookmark: Bookmark = { 
       ...insertBookmark, 
       id,

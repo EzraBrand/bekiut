@@ -7,6 +7,7 @@ import type { AutosuggestSuggestion } from "@/lib/dictionary-format";
 import { useLexiconIndex, searchHeadwords, findFuzzyMatches } from "@/lib/lexicon-index";
 import { prepareBenYehudaHtml, benYehudaCopyText } from "@/lib/ben-yehuda-html";
 import { LatestRequest } from "@/lib/latest-request";
+import { searchDictionary } from "@/lib/stored-dictionaries";
 import { classifyDictionaryResponse, type DictionarySearchFailure } from "@/lib/dictionary-search";
 import { useReaderPreference } from "@/hooks/use-reader-preference";
 import { useBenYehudaTypography } from "@/hooks/use-ben-yehuda-typography";
@@ -115,7 +116,7 @@ export function useBenYehudaReader() {
     const differentEntry = currentParams.get("q") !== q.trim() || (currentParams.get("rid") || undefined) !== rid;
     updateURLParams({ q: q.trim(), rid }, differentEntry);
     try {
-      const response = await fetch(`/api/ben-yehuda/search?query=${encodeURIComponent(q.trim())}${rid ? `&rid=${encodeURIComponent(rid)}` : ""}`, { signal: request.signal });
+      const response = await searchDictionary("ben-yehuda", q.trim(), { rid, signal: request.signal });
       if (!response.ok) {
         const outcome = await classifyDictionaryResponse(response);
         if (!request.isCurrent()) return;

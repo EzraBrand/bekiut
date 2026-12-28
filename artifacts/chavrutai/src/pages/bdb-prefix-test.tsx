@@ -1,3 +1,4 @@
+import { apiRequest } from "@/lib/queryClient";
 import { useState } from "react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -186,8 +187,7 @@ function EntryView({ meta }: { meta: ProbeEntryMeta }) {
   const { data: entry, isLoading } = useQuery<ProbeEntry>({
     queryKey: ["/api/bdb/prefix-entry", meta.form],
     queryFn: async () => {
-      const res = await fetch(`/api/bdb/prefix-entry?form=${encodeURIComponent(meta.form)}`);
-      if (!res.ok) throw new Error("Failed to fetch entry");
+      const res = await apiRequest("GET", `/api/bdb/prefix-entry?form=${encodeURIComponent(meta.form)}`);
       return res.json();
     },
     staleTime: Infinity,

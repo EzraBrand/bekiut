@@ -14,18 +14,26 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
+/** Most data are static files, or come from Sefaria. Null: ask the server. */
+async function storedResponse(url: string): Promise<Response | null> {
+  if (/^\/api\/(bible|mishnah|yerushalmi|rambam)\//.test(url)) {
+    const { storedAnswer } = await import("./stored-texts");
+    const answer = await storedAnswer(url);
+    return answer ? Response.json(answer) : null;
+  }
+  if (/^\/api\/(sefaria-fetch|scholarship|rss-feed-full|bdb\/prefix-)/.test(url)) {
+    const { storedPage } = await import("./stored-pages");
+    return storedPage(url);
+  }
+  return null;
+}
+
 export async function apiRequest(
   method: string,
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
-  if (method === "GET" && /^\/api\/(bible|mishnah|yerushalmi|rambam)\//.test(url)) {
-    const { storedAnswer } = await import("./stored-texts");
-    const answer = await storedAnswer(url);
-    if (answer) return Response.json(answer);
-  }
-
-  const res = await fetch(url, {
+  const res = (method === "GET" && await storedResponse(url)) || await fetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
     body: data ? JSON.stringify(data) : undefined,
@@ -42,7 +50,8 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    const url = queryKey.join("/");
+    const res = await storedResponse(url) ?? await fetch(url, {
       credentials: "include",
     });
 

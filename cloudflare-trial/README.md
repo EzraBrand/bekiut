@@ -1,8 +1,19 @@
 # Cloudflare trial
 
-A trial copy of Bekiut on Cloudflare's free plan: the texts, text search and crawler pages.
-The texts of the Talmud, Bible, Mishnah, Yerushalmi and Mishneh Torah are static files, made in each
-build from Sefaria's export (`talmud-files.mts`, `chapter-files.mts`). It has no chatbot and no database. The live site and its code do not use this folder.
+A trial copy of Bekiut on Cloudflare's free plan. It has no chatbot and no database, and the live site
+does not use this folder. Each build makes static files of the data, so most pages need no server:
+
+| Data | Made by | From |
+|---|---|---|
+| Talmud | `talmud-files.mts` | Sefaria's export |
+| Bible, Mishnah, Yerushalmi, Mishneh Torah | `chapter-files.mts` | Sefaria's export |
+| Jastrow, BDB, Ben-Yehuda | `dictionary-files.mts` | Sefaria's database dump (`docs/dictionary-snapshots.md`) |
+| Study calendar (20 years), glossary, site map numbers | `small-files.mts` | this repository |
+| Crawler content of each page | `build.mts` | the live site's code |
+
+The Worker (`worker/`) does the text search, the blog feed, redirects, 404s and crawler pages. The
+reader's browser asks Sefaria directly for the rest: the two scholarship works, words that the stored
+dictionaries do not have, and four passages that mix editions.
 
 Settings in Cloudflare (Workers Builds):
 
@@ -14,6 +25,4 @@ Settings in Cloudflare (Workers Builds):
 | Deploy command | `npx wrangler@4 deploy --config cloudflare-trial/wrangler.jsonc` |
 | Build variable | `PNPM_VERSION` = `10.20.0` (the lockfile needs pnpm 10) |
 
-Not in the trial (`/api/...` answers 501): dictionaries, Sugya Viewer, scholarship, calendar, blog feed.
-Crawlers get full content for the home page and the Talmud pages, and only the title and
-description for the others.
+Not in the trial: the AI assistant of the Sugya Viewer (`VITE_NO_CHAT` in `build.sh` hides it).

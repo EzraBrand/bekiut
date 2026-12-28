@@ -24,6 +24,7 @@ import { useLexiconIndex, searchHeadwords, findFuzzyMatches } from "@/lib/lexico
 import { jastrowOrigin, jastrowDisplayHeadword, structureJastrowDefinition, normalizeJastrowAbbreviationMarkup } from "@/lib/jastrow-presentation";
 import { sanitizeJastrowHtml } from "@/lib/jastrow-html-sanitizer";
 import { LatestRequest } from "@/lib/latest-request";
+import { searchDictionary } from "@/lib/stored-dictionaries";
 import { classifyDictionaryResponse, type DictionarySearchFailure } from "@/lib/dictionary-search";
 import { DisplayOptions, DictionarySearchNotice } from "@/components/dictionary/dictionary-ui";
 import { useReaderPreference } from "@/hooks/use-reader-preference";
@@ -146,7 +147,7 @@ export default function Jastrow() {
     const differentEntry = currentParams.get("q") !== q.trim() || (currentParams.get("rid") || undefined) !== rid;
     updateURLParams({ q: q.trim(), rid }, differentEntry);
     try {
-      const response = await fetch(`/api/jastrow/search?query=${encodeURIComponent(q)}${rid ? `&rid=${encodeURIComponent(rid)}` : ""}`, { signal: request.signal });
+      const response = await searchDictionary("jastrow", q, { rid, signal: request.signal });
       const outcome = await classifyDictionaryResponse(response);
       if (!request.isCurrent()) return;
       if (outcome.kind !== "ok") {

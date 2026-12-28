@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { BdbAbbreviationPanel } from "@/components/bdb-abbreviation-panel";
 import { sanitizeBdbHtml } from "@/lib/jastrow-html-sanitizer";
 import { LatestRequest } from "@/lib/latest-request";
+import { searchDictionary } from "@/lib/stored-dictionaries";
 import { classifyDictionaryResponse, type DictionarySearchFailure } from "@/lib/dictionary-search";
 import { DisplayOptions, DictionarySearchNotice } from "@/components/dictionary/dictionary-ui";
 import { useReaderPreference } from "@/hooks/use-reader-preference";
@@ -174,7 +175,7 @@ export default function Bdb() {
     const differentEntry = new URLSearchParams(window.location.search).get("q") !== q.trim();
     updateURLParams({ q: q.trim() }, differentEntry);
     try {
-      const response = await fetch(`/api/bdb/search?query=${encodeURIComponent(q)}`, { signal: request.signal });
+      const response = await searchDictionary("bdb", q, { signal: request.signal });
       const outcome = await classifyDictionaryResponse(response);
       if (!request.isCurrent()) return;
       if (outcome.kind !== "ok") {

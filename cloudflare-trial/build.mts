@@ -1,13 +1,16 @@
-// Assembles cloudflare-trial/dist: the built app, the sitemaps, the texts, and
-// one small file of crawler content for each Talmud page. The crawler content comes from the
+// Assembles cloudflare-trial/dist: the built app, the sitemaps, the texts and
+// dictionaries, and the crawler content of the pages. The crawler content comes from the
 // live site's own code (renderSeoEnhancement), so it is not written twice, and
 // the Worker does not spend its 10 ms of CPU time on it.
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { renderSeoEnhancement } from "../artifacts/api-server/src/routes/seo";
 import { sitemapRoutes } from "../artifacts/api-server/src/routes/sitemaps";
 import { writeChapterFiles } from "./chapter-files.mts";
+import { writeBdbPrefixes, writeDictionaryFiles } from "./dictionary-files.mts";
+import { writeSmallFiles } from "./small-files.mts";
 import { writeTalmudFiles } from "./talmud-files.mts";
+import { bookLine, fragmentFile } from "./worker/fragments";
 
 const here = import.meta.dirname;
 const dist = path.join(here, "dist");
@@ -31,39 +34,53 @@ function renderSitemap(route: string): string {
   return body;
 }
 
+async function save(name: string, content: string) {
+  const file = path.join(dist, name);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, content);
+}
+
 await rm(dist, { recursive: true, force: true });
 await cp(app, dist, { recursive: true });
-await writeTalmudFiles(dist);
-await writeChapterFiles(dist);
+await Promise.all([
+  writeTalmudFiles(dist).then(() => writeChapterFiles(dist)),
+  writeBdbPrefixes(dist),
+  writeSmallFiles(dist),
+]);
+await writeDictionaryFiles(dist);
 
-const talmudPaths = new Set<string>(["/", "/talmud"]);
+const biblicalIndex: { books: { displayName: string }[] } =
+  JSON.parse(await readFile(path.join(dist, "data/biblical-index/index.json"), "utf8"));
+const pages = new Set<string>(biblicalIndex.books
+  .map(book => `/biblical-index/book/${encodeURIComponent(book.displayName.toLowerCase().replace(/ /g, "_"))}`));
 for (const route of Object.keys(sitemapRoutes)) {
   const xml = renderSitemap(route);
   await writeFile(path.join(dist, route), xml);
-  for (const [, location] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
-    const { pathname } = new URL(location);
-    const page = pathname.match(/^\/talmud\/([A-Za-z_]+)(\/\d+[ab])?$/);
-    if (page) {
-      talmudPaths.add(pathname).add(`/talmud/${page[1]}`);
-    }
-  }
+  // The older spelling still works on the live site.
+  if (route === "/sitemap-seder-taharot.xml") await writeFile(path.join(dist, "sitemap-seder-tohorot.xml"), xml);
+  if (route === "/sitemap.xml") continue; // It lists the other sitemaps.
+  for (const [, location] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) pages.add(new URL(location).pathname);
 }
 
 let done = 0;
 const incomplete: string[] = [];
-for (const pathname of talmudPaths) {
+const books = new Map<string, string>();
+for (const pathname of pages) {
   const { structuredData, bodyContent, shareDescription, complete } = await renderSeoEnhancement(pathname);
   if (!complete) incomplete.push(pathname);
-  const file = path.join(dist, "seo-fragments", `${pathname === "/" ? "home" : pathname}.json`);
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, JSON.stringify({ structuredData, bodyContent, shareDescription }));
-  if (++done % 500 === 0) console.log(`Crawler pages: ${done}/${talmudPaths.size}`);
+  const fragment = { structuredData, bodyContent, shareDescription };
+  const { file, book } = fragmentFile(pathname);
+  if (book) books.set(file, (books.get(file) ?? "") + bookLine(pathname, fragment));
+  else await save(file, JSON.stringify(fragment));
+  if (++done % 1000 === 0) console.log(`Crawler pages: ${done}/${pages.size}`);
 }
-console.log(`Crawler pages: ${done}/${talmudPaths.size}; without a text excerpt: ${incomplete.length}`);
+for (const [file, content] of books) await save(file, content);
+console.log(`Crawler pages: ${done}/${pages.size}; without a text excerpt: ${incomplete.length}`);
 if (incomplete.length) console.log(incomplete.slice(0, 40).join(" "));
-if (done < 5_000) throw new Error("Too few Talmud pages: check the sitemaps.");
+// 28-Dec-2026: about 5,350 Talmud pages and 4,700 others.
+if (done < 9_500) throw new Error("Too few pages: check the sitemaps.");
 // The excerpt manifest lists 642 known gaps (28-Dec-2026).
-if (incomplete.length > 700) throw new Error("Too many Talmud pages have no text excerpt.");
+if (incomplete.length > 700) throw new Error("Too many pages have no text excerpt.");
 
 // File names in /assets/ contain a hash, so browsers can keep them.
 await writeFile(path.join(dist, "_headers"), [

@@ -149,11 +149,17 @@ export default defineConfig({
     },
   },
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "src"),
-      "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
-      "@shared": path.resolve(import.meta.dirname, "src", "shared"),
-    },
+    alias: [
+      { find: "@", replacement: path.resolve(import.meta.dirname, "src") },
+      { find: "@assets", replacement: path.resolve(import.meta.dirname, "..", "..", "attached_assets") },
+      { find: "@shared", replacement: path.resolve(import.meta.dirname, "src", "shared") },
+      // The app runs the server's dictionary code (src/lib/stored-dictionaries.ts),
+      // but not the part that counts all calls in the server's database.
+      {
+        find: /^\.{1,2}\/(?:lib\/)?sefaria-(?:fetch|guard)$/,
+        replacement: path.resolve(import.meta.dirname, "src", "lib", "browser-sefaria-fetch.ts"),
+      },
+    ],
     dedupe: ["react", "react-dom"],
   },
   root: path.resolve(import.meta.dirname),

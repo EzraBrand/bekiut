@@ -1,3 +1,4 @@
+import { searchDictionary } from "./stored-dictionaries";
 import { classifyDictionaryResponse, dictionaryQueryHref, type DictionaryId } from "./dictionary-search";
 
 export interface DictionaryPreview { headword: string; excerpt: string; href: string; identity?: string; label?: string }
@@ -17,7 +18,7 @@ export async function fetchSelectionDictionary(id: DictionaryId, query: string, 
   const key = `${id}:${query}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < 300_000) return hit.entries;
-  const response = await fetch(`/api/${id}/search?query=${encodeURIComponent(query)}`, { signal });
+  const response = await searchDictionary(id, query, { signal });
   if (!response.ok) {
     const outcome = await classifyDictionaryResponse(response);
     throw new Error(outcome.kind === "ok" ? "Unexpected response." : outcome.message);

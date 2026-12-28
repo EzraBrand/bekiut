@@ -1,3 +1,4 @@
+import { apiRequest } from "@/lib/queryClient";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
@@ -17,6 +18,9 @@ import { ChatPanel } from "@/components/sefaria/chat-panel";
 import type { ChatContext } from "@/hooks/use-chat";
 import { useSEO } from "@/hooks/use-seo";
 import { getStaticSEO } from "@workspace/shared-data/seo-data";
+
+// The Cloudflare build has no AI assistant (cloudflare-trial/build.sh).
+const HAS_CHAT = !import.meta.env.VITE_NO_CHAT;
 
 const tractates = TRACTATE_LISTS["Talmud Bavli"];
 const pages = Array.from({ length: 180 }, (_, i) => i + 2).flatMap(num => [`${num}a`, `${num}b`]);
@@ -185,11 +189,7 @@ export default function SefariaFetchPage() {
         section: fetchParams.section,
         url: fetchParams.url
       });
-      const response = await fetch(`/api/sefaria-fetch?${params}`);
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        throw new Error(errorData.error || 'Failed to fetch text');
-      }
+      const response = await apiRequest('GET', `/api/sefaria-fetch?${params}`);
       return response.json();
     },
     enabled: fetchParams !== null,
@@ -658,9 +658,9 @@ ${cleanHtml}
                 <p>
                   You can also use the <strong>Dropdown Selection</strong> to pick a tractate and page. Press <strong>Enter</strong> or click <strong>Fetch Text</strong> to load.
                 </p>
-                <p>
+                {HAS_CHAT && <p>
                   Use the AI assistant (at the bottom on mobile, on the right side on desktop) to explore the text. The AI assistant will see the displayed Talmud text (Hebrew and English), and has access to 125 published Talmud & Tech blog posts.
-                </p>
+                </p>}
             </div>
           )}
         </section>
@@ -986,7 +986,7 @@ ${cleanHtml}
         )}
 
         {data && !data.error && (
-          <section className="py-8 border-t border-border grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section className={`py-8 border-t border-border grid grid-cols-1 gap-6 ${HAS_CHAT ? "lg:grid-cols-2" : ""}`}>
             <div className="space-y-4">
                 <div className="flex flex-wrap gap-4 text-sm">
                   <button
@@ -1042,9 +1042,9 @@ ${cleanHtml}
                 </div>
             </div>
 
-            <div className="lg:sticky lg:top-4 lg:h-[calc(100vh-8rem)]">
+            {HAS_CHAT && <div className="lg:sticky lg:top-4 lg:h-[calc(100vh-8rem)]">
               <ChatPanel context={chatContext} />
-            </div>
+            </div>}
           </section>
         )}
     </PageShell>
