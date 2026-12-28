@@ -12,6 +12,8 @@ import {
 } from "./runtime";
 
 const CACHE_SECONDS = 6 * 60 * 60;
+const HEBREW_VERSION = "William Davidson Edition - Vocalized Aramaic";
+const ENGLISH_VERSION = "William Davidson Edition - English";
 
 declare const caches: { default: Cache };
 
@@ -35,7 +37,7 @@ export async function handleText(url: URL, env: Env, ctx: WorkerContext): Promis
   }
 
   const key = new URL("/api/text", url.origin);
-  key.search = new URLSearchParams({ work, tractate, chapter: String(chapter), folio: String(folio), side, format: "unprocessed" }).toString();
+  key.search = new URLSearchParams({ work, tractate, chapter: String(chapter), folio: String(folio), side, format: "unprocessed-2" }).toString();
   const cacheKey = new Request(key.toString());
   const cached = await caches.default.match(cacheKey);
   if (cached) return browserCopy(cached, "hit");
@@ -46,7 +48,7 @@ export async function handleText(url: URL, env: Env, ctx: WorkerContext): Promis
   if (await overLimit(env.TEXT_LIMIT, "sefaria-text")) return tooManyRequests();
 
   const sefariaRef = `${normalizeSefariaTractateName(tractate)}.${folio}${side}`;
-  let data: { he?: unknown; text?: unknown };
+  let data: { he?: unknown; text?: unknown; heVersionTitle?: unknown; versionTitle?: unknown };
   try {
     const response = await fetch(
       `https://www.sefaria.org/api/texts/${sefariaRef}?lang=bi&commentary=0`,
@@ -68,12 +70,17 @@ export async function handleText(url: URL, env: Env, ctx: WorkerContext): Promis
     return json({ error: "Failed to fetch text from Sefaria" }, 502);
   }
 
+  // The page shows the edition credit only for this mark, so send it only when
+  // Sefaria names this edition for both languages.
+  const isDavidson = data.heVersionTitle === HEBREW_VERSION && data.versionTitle === ENGLISH_VERSION;
+
   const result = json({
     id: sefariaRef, work, tractate, chapter, folio, side,
     unprocessed: true, hebrewSections, englishSections, sefariaRef,
     // The live server fills this only when the next page is already in its
     // memory. The page works without it.
     nextPageFirstSection: null,
+    ...(isDavidson && { edition: "davidson" }),
   }, 200, { "Cache-Control": `public, max-age=${CACHE_SECONDS}` });
   ctx.waitUntil(caches.default.put(cacheKey, result.clone()));
   return browserCopy(result, "miss");
