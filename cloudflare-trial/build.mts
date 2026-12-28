@@ -82,9 +82,10 @@ if (done < 9_500) throw new Error("Too few pages: check the sitemaps.");
 // The excerpt manifest lists 642 known gaps (28-Dec-2026).
 if (incomplete.length > 700) throw new Error("Too many pages have no text excerpt.");
 
-// File names in /assets/ contain a hash, so browsers can keep them.
+// These headers also go out with a 404. For a minute after a deploy, a location can
+// lack a new file, so a long time here would keep the app broken for that reader.
 await writeFile(path.join(dist, "_headers"), [
-  "/assets/*", "  Cache-Control: public, max-age=31536000, immutable",
+  "/assets/*", "  Cache-Control: public, max-age=300, must-revalidate",
   "/data/*", "  Cache-Control: public, max-age=3600, must-revalidate",
   // Data for the app, not a page for search engines.
   "/texts/*", "  Cache-Control: public, max-age=3600, must-revalidate", "  X-Robots-Tag: noindex", "",
