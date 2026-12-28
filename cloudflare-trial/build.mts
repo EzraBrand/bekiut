@@ -1,11 +1,12 @@
-// Assembles cloudflare-trial/dist: the built app, the sitemaps, and one small
-// file of crawler content for each Talmud page. The content comes from the
+// Assembles cloudflare-trial/dist: the built app, the sitemaps, the text of each
+// Talmud page, and one small file of crawler content for each. The crawler content comes from the
 // live site's own code (renderSeoEnhancement), so it is not written twice, and
 // the Worker does not spend its 10 ms of CPU time on it.
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { renderSeoEnhancement } from "../artifacts/api-server/src/routes/seo";
 import { sitemapRoutes } from "../artifacts/api-server/src/routes/sitemaps";
+import { writeTalmudFiles } from "./talmud-files.mts";
 
 const here = import.meta.dirname;
 const dist = path.join(here, "dist");
@@ -31,6 +32,7 @@ function renderSitemap(route: string): string {
 
 await rm(dist, { recursive: true, force: true });
 await cp(app, dist, { recursive: true });
+await writeTalmudFiles(dist);
 
 const talmudPaths = new Set<string>(["/", "/talmud"]);
 for (const route of Object.keys(sitemapRoutes)) {
@@ -60,10 +62,15 @@ if (incomplete.length) console.log(incomplete.slice(0, 40).join(" "));
 if (done < 5_000) throw new Error("Too few Talmud pages: check the sitemaps.");
 // The excerpt manifest lists 642 known gaps (28-Dec-2026).
 if (incomplete.length > 700) throw new Error("Too many Talmud pages have no text excerpt.");
-if (done + 1_000 > FREE_PLAN_FILE_LIMIT) throw new Error("Too near the free plan's file limit.");
 
 // File names in /assets/ contain a hash, so browsers can keep them.
 await writeFile(path.join(dist, "_headers"), [
   "/assets/*", "  Cache-Control: public, max-age=31536000, immutable",
-  "/data/*", "  Cache-Control: public, max-age=3600, must-revalidate", "",
+  "/data/*", "  Cache-Control: public, max-age=3600, must-revalidate",
+  // Data for the app, not a page for search engines.
+  "/texts/*", "  Cache-Control: public, max-age=3600, must-revalidate", "  X-Robots-Tag: noindex", "",
 ].join("\n"));
+
+const files = (await readdir(dist, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).length;
+console.log(`Files in total: ${files} of ${FREE_PLAN_FILE_LIMIT}`);
+if (files + 1_000 > FREE_PLAN_FILE_LIMIT) throw new Error("Too near the free plan's file limit.");

@@ -1,7 +1,8 @@
 # Cloudflare trial
 
 A trial copy of Bekiut on Cloudflare's free plan: Talmud pages, text search and crawler pages.
-It has no chatbot and no database. The live site and its code do not use this folder.
+The Talmud text is static files, made in each build from Sefaria's export (`talmud-files.mts`);
+the Worker asks Sefaria only for a page that has no file. It has no chatbot and no database. The live site and its code do not use this folder.
 
 Settings in Cloudflare (Workers Builds):
 

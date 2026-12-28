@@ -1,4 +1,5 @@
 import { processEnglishText, processHebrewTextCore } from "@workspace/text-processing";
+import { getTractateSlug } from "@workspace/shared-data/tractates";
 import { apiRequest } from "./queryClient";
 import type { TalmudText, Chapter, TalmudLocation } from "@/types/talmud";
 
@@ -38,7 +39,7 @@ export function textRetryDelay(attempt: number, error: Error) {
   return Math.max(initial * 2 ** attempt, error instanceof TextLoadError ? error.wait : 0);
 }
 
-// The Cloudflare Worker sends the sections as Sefaria gives them, because the
+// The Cloudflare build and its Worker send the sections as Sefaria gives them, because the
 // clean-up can use more CPU time than its free plan allows. The Express server
 // sends clean text without the mark, and that text passes through unchanged.
 type TextResponse = TalmudText & { unprocessed?: true };
@@ -48,11 +49,34 @@ function cleanText(response: TextResponse | null): TalmudText | null {
   const { unprocessed: _, ...text } = response;
   const hebrewSections = (text.hebrewSections ?? []).map(s => processHebrewTextCore(s));
   const englishSections = (text.englishSections ?? []).map(s => processEnglishText(s));
+  const next = text.nextPageFirstSection;
   return {
     ...text, hebrewSections, englishSections,
+    nextPageFirstSection: next
+      ? { hebrew: processHebrewTextCore(next.hebrew), english: processEnglishText(next.english) }
+      : null,
     hebrewText: hebrewSections.join("\n\n"),
     englishText: englishSections.join("\n\n"),
   };
+}
+
+/** The page as a static file. Null when there is none: then ask the server. */
+async function getStoredText(location: TalmudLocation): Promise<TalmudText | null> {
+  if (location.work !== "Talmud Bavli") return null;
+  const page = `${location.folio}${location.side}`;
+  try {
+    const response = await fetch(`/texts/talmud/${getTractateSlug(location.tractate)}/${page}.json`);
+    // A server without these files can answer with the app's HTML page.
+    if (!response.ok || !response.headers.get("Content-Type")?.includes("json")) return null;
+    const stored = await response.json();
+    return cleanText({
+      ...location, id: stored.ref, sefariaRef: stored.ref, edition: "davidson", unprocessed: true,
+      hebrewText: "", englishText: "",
+      hebrewSections: stored.hebrew, englishSections: stored.english, nextPageFirstSection: stored.next,
+    });
+  } catch {
+    return null;
+  }
 }
 
 export interface SefariaAPI {
@@ -65,6 +89,8 @@ class SefariaAPIClient implements SefariaAPI {
   getText(location: TalmudLocation): Promise<TalmudText>;
   getText(location: TalmudLocation, cacheOnly: true): Promise<TalmudText | null>;
   async getText(location: TalmudLocation, cacheOnly = false): Promise<TalmudText | null> {
+    const stored = await getStoredText(location);
+    if (stored) return stored;
     const params = new URLSearchParams({
       work: location.work, tractate: location.tractate,
       chapter: String(location.chapter), folio: String(location.folio), side: location.side,

@@ -11,7 +11,7 @@
     "html_handling": "none",
     // Pages need the Worker (redirects, real 404s, crawler content).
     // Files under these folders do not, so they cost no Worker requests.
-    "run_worker_first": ["/*", "!/assets/*", "!/data/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/data/*", "!/texts/*"]
   },
   // Same budgets as api-server/src/lib/sefaria-guard.ts, but counted per
   // Cloudflare location and not across the whole site.
