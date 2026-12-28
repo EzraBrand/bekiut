@@ -1,10 +1,12 @@
 // Port of /api/text, /api/tractates and /api/chapters from
-// artifacts/api-server/src/routes/talmud.ts.
+// artifacts/api-server/src/routes/talmud.ts. One difference: the text goes out as
+// Sefaria gives it, marked "unprocessed", and the browser cleans it
+// (artifacts/chavrutai/src/lib/sefaria.ts). The clean-up alone can use more than
+// the 10 ms of CPU time that the free plan allows for a request.
 import {
   TRACTATE_FOLIO_RANGES, TRACTATE_LISTS, isValidTractate, normalizeSefariaTractateName,
 } from "../../lib/shared-data/src/tractates";
 import { isValidPage } from "../../lib/shared-data/src/talmud-navigation";
-import { processEnglishText, processHebrewTextCore } from "../../lib/text-processing/src/text-processing";
 import {
   isTimeout, json, overLimit, tooManyRequests, upstreamError, type Env, type WorkerContext,
 } from "./runtime";
@@ -33,7 +35,7 @@ export async function handleText(url: URL, env: Env, ctx: WorkerContext): Promis
   }
 
   const key = new URL("/api/text", url.origin);
-  key.search = new URLSearchParams({ work, tractate, chapter: String(chapter), folio: String(folio), side }).toString();
+  key.search = new URLSearchParams({ work, tractate, chapter: String(chapter), folio: String(folio), side, format: "unprocessed" }).toString();
   const cacheKey = new Request(key.toString());
   const cached = await caches.default.match(cacheKey);
   if (cached) return browserCopy(cached, "hit");
@@ -60,19 +62,15 @@ export async function handleText(url: URL, env: Env, ctx: WorkerContext): Promis
     return json({ error: "Failed to fetch text from Sefaria" }, 502);
   }
 
-  const hebrew = sections(data.he);
-  const english = sections(data.text);
-  if (![...hebrew, ...english].some(s => s.trim())) {
+  const hebrewSections = sections(data.he);
+  const englishSections = sections(data.text);
+  if (![...hebrewSections, ...englishSections].some(s => s.trim())) {
     return json({ error: "Failed to fetch text from Sefaria" }, 502);
   }
-  const hebrewSections = hebrew.map(s => processHebrewTextCore(s));
-  const englishSections = english.map(s => processEnglishText(s));
 
   const result = json({
     id: sefariaRef, work, tractate, chapter, folio, side,
-    hebrewText: hebrewSections.join("\n\n"),
-    englishText: englishSections.join("\n\n"),
-    hebrewSections, englishSections, sefariaRef,
+    unprocessed: true, hebrewSections, englishSections, sefariaRef,
     // The live server fills this only when the next page is already in its
     // memory. The page works without it.
     nextPageFirstSection: null,

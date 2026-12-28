@@ -1,3 +1,4 @@
+import { processEnglishText, processHebrewTextCore } from "@workspace/text-processing";
 import { apiRequest } from "./queryClient";
 import type { TalmudText, Chapter, TalmudLocation } from "@/types/talmud";
 
@@ -37,6 +38,23 @@ export function textRetryDelay(attempt: number, error: Error) {
   return Math.max(initial * 2 ** attempt, error instanceof TextLoadError ? error.wait : 0);
 }
 
+// The Cloudflare Worker sends the sections as Sefaria gives them, because the
+// clean-up can use more CPU time than its free plan allows. The Express server
+// sends clean text without the mark, and that text passes through unchanged.
+type TextResponse = TalmudText & { unprocessed?: true };
+
+function cleanText(response: TextResponse | null): TalmudText | null {
+  if (!response?.unprocessed) return response;
+  const { unprocessed: _, ...text } = response;
+  const hebrewSections = (text.hebrewSections ?? []).map(s => processHebrewTextCore(s));
+  const englishSections = (text.englishSections ?? []).map(s => processEnglishText(s));
+  return {
+    ...text, hebrewSections, englishSections,
+    hebrewText: hebrewSections.join("\n\n"),
+    englishText: englishSections.join("\n\n"),
+  };
+}
+
 export interface SefariaAPI {
   getText(location: TalmudLocation): Promise<TalmudText>;
   getTractates(work: string): Promise<string[]>;
@@ -61,7 +79,7 @@ class SefariaAPIClient implements SefariaAPI {
       }
       throw new TextLoadError(response.status, wait);
     }
-    const data: TalmudText | null = await response.json();
+    const data = cleanText(await response.json() as TextResponse | null);
     if (!data || !(data.englishText?.trim() || data.hebrewText?.trim())) {
       throw new TextLoadError(502, 0);
     }
